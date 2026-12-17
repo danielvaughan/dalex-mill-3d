@@ -4,13 +4,13 @@ Walk round Dalex Software's games house in your browser: Unit 3, Mercury Mill, A
 1987. Three storeys of red-brick Victorian mill, every room and its furniture at real size, the cobbled courtyard and
 the walled garden, built with [three.js](https://threejs.org/).
 
-[![Open the mill](https://img.shields.io/badge/open-the%20mill-ffc94d.svg)](https://danielvaughan.github.io/dalex-mill-3d/)
+[![Open the mill](https://img.shields.io/badge/open-the%20mill-ffc94d.svg)](https://danielvaughan.com/dalex-mill-3d/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![License (model): CC BY-NC 4.0](https://img.shields.io/badge/License%20(model)-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE-ASSETS.md)
 [![three.js 0.187](https://img.shields.io/badge/three.js-0.187-black.svg)](vendor/three/)
 [![No build step](https://img.shields.io/badge/build-none-2ea44f.svg)](#run-it-yourself)
 
-**[Open the mill](https://danielvaughan.github.io/dalex-mill-3d/)**
+**[Open the mill](https://danielvaughan.com/dalex-mill-3d/)**
 
 ![The mill from the walled garden in the golden hour](docs/images/mill-outside.jpg)
 
