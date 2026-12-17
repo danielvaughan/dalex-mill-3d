@@ -1,0 +1,98 @@
+# Dalex Software's mill in 3D
+
+Walk round Dalex Software's games house in your browser: Unit 3, Mercury Mill, Ancoats, Manchester, as it was in
+1987. Three storeys of red-brick Victorian mill, every room and its furniture at real size, the cobbled courtyard and
+the walled garden, built with [three.js](https://threejs.org/).
+
+[![Open the mill](https://img.shields.io/badge/open-the%20mill-ffc94d.svg)](https://danielvaughan.github.io/dalex-mill-3d/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License (model): CC BY-NC 4.0](https://img.shields.io/badge/License%20(model)-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE-ASSETS.md)
+[![three.js 0.187](https://img.shields.io/badge/three.js-0.187-black.svg)](vendor/three/)
+[![No build step](https://img.shields.io/badge/build-none-2ea44f.svg)](#run-it-yourself)
+
+**[Open the mill](https://danielvaughan.github.io/dalex-mill-3d/)**
+
+![The mill from the walled garden in the golden hour](docs/images/mill-outside.jpg)
+
+Dalex Software is a fictional 1987 software studio that makes ZX Spectrum games. This is its building, empty, so you
+can see how the rooms fit together.
+
+## What you can do
+
+- **Orbit** round the mill: drag to turn, right-drag to pan, scroll to zoom.
+- **Show** the whole mill, or lift the floors off down to the second, first or ground floor to look inside.
+- **Go to a room**: pick it from the list and the camera flies there.
+- **Name anything**: hover over a desk, a shelf or a Spectrum and its name appears.
+- **Change the light**: day, golden hour, dusk and night. At dusk and night the rooms' lamps come on and the
+  windows glow.
+- **Walk**: press Walk, then move with W, A, S and D and look with the mouse, at eye height on the floor that is shown.
+  Esc stops. (You can walk through walls.)
+- **Plan**: look straight down on a floor.
+
+![The first floor with the floors above lifted off](docs/images/mill-first-floor.jpg)
+
+## What is in the building
+
+| Floor | Rooms |
+| --- | --- |
+| Ground | Production (the programmers' room), the Break room, Dalex Press (the book office) |
+| First | The Assets landing, the Art office, the Audio room, the Meeting room |
+| Second | The Management landing, Accounts, Commissioning and design, the Founder's office, a light well |
+| Outside | The courtyard and the street door, the alley, the walled garden with its lawn and shed |
+
+There are 155 pieces of furniture and equipment, each at the size and in the place the studio's floor plan gives it:
+desks, chairs, filing cabinets, bookshelves, Spectrum +2s and portable TVs, the hi-fi, the kitchen, the easels and
+the pinboards. They are simple shapes, so you can see the layout, not every detail.
+
+![Production at eye height, the stair up to the first floor behind the shelves](docs/images/mill-production.jpg)
+
+## Run it yourself
+
+The page is plain HTML and JavaScript with three.js included, so there is nothing to install or build. Serve the
+folder with any static web server and open it:
+
+```sh
+git clone https://github.com/danielvaughan/dalex-mill-3d.git
+cd dalex-mill-3d
+python3 -m http.server 8000 -b 127.0.0.1
+```
+
+Then open <http://127.0.0.1:8000/>. It needs a browser with WebGL 2. Opening `index.html` straight from the disk does
+not work, because browsers will not load the model file from `file://`.
+
+## How it is made
+
+Nothing is a downloaded model or a photograph. The browser builds the whole mill when the page opens:
+
+- **`data/mill.json`** is the building: the size of every room and where it is, the partitions and their doors, the
+  windows, the stair, the light well, the courtyard and the garden, and every item with its size, place and the way it
+  faces. Positions are in metres from the south-west inside corner of the ground floor, x east, y north, z up.
+- **`src/main.js`** turns it into geometry: walls with their window and door openings cut out, floor slabs with the
+  stairwell cut through, ceiling beams, the slate roof, glazing bars and sills. It merges everything into one mesh
+  per material and per floor, so the whole mill draws in about 270 calls, and lifting a floor off is one switch.
+- **`src/items.js`** makes each item from its kind: a desk is a top with legs or pedestals, a chair a seat and a
+  back, a monitor a cabinet with its glass facing the way the item faces, a bookshelf shelves of books in random
+  colours (the same on every load).
+- **`src/textures.js`** draws the brick (stretcher bond, 75 mm courses), the floorboards, the Welsh slate, the
+  cobbles, the granite setts, the York stone flags and the striped lawn on canvases in code.
+
+The light is a sun that casts shadows, a sky light and three.js's room environment for reflections, with AgX tone
+mapping. Room sizes and positions follow the studio's own floor plan; where the plan marks a size as a judgement,
+this model uses its numbers as they are.
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | the page and its controls |
+| `src/` | the code that builds and shows the mill |
+| `data/mill.json` | the building, as data |
+| `vendor/three/` | three.js 0.187.0 and the add-ons it uses (orbit and pointer-lock controls, geometry merging, the room environment) |
+| `docs/images/` | the pictures in this README |
+
+## Licence and credits
+
+Made by Daniel Vaughan. Dalex Software is a fictional 1987 software studio.
+
+- **Code** (`index.html`, `src/`): [MIT](LICENSE).
+- **The model, the pictures and the text** (`data/mill.json`, `docs/`, this README): [CC BY-NC 4.0](LICENSE-ASSETS.md).
+- **three.js** (`vendor/three/`): MIT, copyright the three.js authors ([licence](vendor/three/LICENSE)).
+- **Not covered by either licence**: the Dalex Software name and logo, and its characters. All rights reserved.

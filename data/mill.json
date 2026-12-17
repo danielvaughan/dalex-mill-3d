@@ -1,0 +1,2433 @@
+{
+ "title": "Dalex Software, Unit 3, Mercury Mill, Ancoats, Manchester, 1987",
+ "frame": "metres from the south-west interior corner of the ground floor; x east, y north, z up",
+ "building": {
+  "w": 13.4,
+  "d": 9.0,
+  "wall": 0.45,
+  "partition": 0.15,
+  "storey": 3.5,
+  "floors": 3,
+  "ceiling": 3.2,
+  "roof_rise": 3.2,
+  "ridge": "x"
+ },
+ "rooms": [
+  {
+   "id": "production",
+   "name": "Production",
+   "floor": 0,
+   "x0": 0.0,
+   "y0": 0.0,
+   "w": 8.0,
+   "d": 9.0,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Desk",
+     "kind": "box",
+     "cat": "desk",
+     "x": 1.35,
+     "y": 1.6,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 1.9,
+     "d": 0.8,
+     "h": 0.72
+    },
+    {
+     "name": "Cub-type 14-inch monitor",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 1.6,
+     "y": 1.78,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.352,
+     "d": 0.415,
+     "h": 0.3
+    },
+    {
+     "name": "Spectrum +2, keys",
+     "kind": "box",
+     "cat": "computer",
+     "x": 1.0,
+     "y": 1.45,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.439,
+     "d": 0.174,
+     "h": 0.056
+    },
+    {
+     "name": "Tape stack and data recorder",
+     "kind": "box",
+     "cat": "other",
+     "x": 0.6,
+     "y": 1.7,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.14,
+     "d": 0.25,
+     "h": 0.1
+    },
+    {
+     "name": "Desk",
+     "kind": "box",
+     "cat": "desk",
+     "x": 6.75,
+     "y": 1.6,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 2.1,
+     "d": 0.8,
+     "h": 0.72
+    },
+    {
+     "name": "Terminal",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 6.3,
+     "y": 1.78,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.352,
+     "d": 0.415,
+     "h": 0.3
+    },
+    {
+     "name": "Spectrum +2 and small beige drive unit",
+     "kind": "box",
+     "cat": "computer",
+     "x": 6.85,
+     "y": 1.45,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.439,
+     "d": 0.174,
+     "h": 0.056
+    },
+    {
+     "name": "Ledger",
+     "kind": "box",
+     "cat": "desk",
+     "x": 7.5,
+     "y": 1.65,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.3,
+     "d": 0.22,
+     "h": 0.08
+    },
+    {
+     "name": "Red beanbag",
+     "kind": "round",
+     "cat": "seat",
+     "x": 0.8,
+     "y": 5.7,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.9,
+     "d": 0.9,
+     "h": 0.45
+    },
+    {
+     "name": "TV bench",
+     "kind": "box",
+     "cat": "desk",
+     "x": 1.25,
+     "y": 7.1,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 1.5,
+     "d": 0.42,
+     "h": 0.42
+    },
+    {
+     "name": "Playtest TV",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 1.25,
+     "y": 7.1,
+     "z0": 0.42,
+     "faces": "s",
+     "w": 0.7,
+     "d": 0.45,
+     "h": 0.52
+    },
+    {
+     "name": "Cassette rack",
+     "kind": "wall",
+     "cat": "other",
+     "x": 0.55,
+     "y": 7.5,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 0.35,
+     "d": 0.1,
+     "h": 0.4
+    },
+    {
+     "name": "DALEX poster",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 1.5,
+     "y": 7.5,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 0.6,
+     "d": 0.02,
+     "h": 0.85
+    },
+    {
+     "name": "Bookshelf behind the stair",
+     "kind": "box",
+     "cat": "shelf",
+     "x": 3.3,
+     "y": 8.82,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 1.8,
+     "d": 0.3,
+     "h": 2.0
+    },
+    {
+     "name": "Framed print",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 3.6,
+     "y": 9.0,
+     "z0": 1.6,
+     "faces": "s",
+     "w": 0.35,
+     "d": 0.02,
+     "h": 0.45
+    },
+    {
+     "name": "Hi-fi cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 4.7,
+     "y": 8.72,
+     "z0": 0.345,
+     "faces": "s",
+     "w": 0.8,
+     "d": 0.45,
+     "h": 0.6
+    },
+    {
+     "name": "Compact hi-fi on the cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 4.7,
+     "y": 8.76,
+     "z0": 0.945,
+     "faces": "s",
+     "w": 0.57,
+     "d": 0.23,
+     "h": 0.345
+    },
+    {
+     "name": "Milestone board",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 5.45,
+     "y": 9.0,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 2.3,
+     "d": 0.04,
+     "h": 1.5
+    },
+    {
+     "name": "Trestle bench",
+     "kind": "box",
+     "cat": "desk",
+     "x": 6.1,
+     "y": 8.5,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 1.6,
+     "d": 0.7,
+     "h": 0.74
+    },
+    {
+     "name": "Monitor",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 5.65,
+     "y": 8.6,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.352,
+     "d": 0.415,
+     "h": 0.3
+    },
+    {
+     "name": "Spectrum and small test unit with screen",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 6.55,
+     "y": 8.55,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.3,
+     "d": 0.22,
+     "h": 0.15
+    },
+    {
+     "name": "Gate desk",
+     "kind": "box",
+     "cat": "desk",
+     "x": 7.5,
+     "y": 8.62,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.75,
+     "d": 0.55,
+     "h": 0.72
+    },
+    {
+     "name": "Monitor on two stacked units",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 7.5,
+     "y": 8.65,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.352,
+     "d": 0.415,
+     "h": 0.55
+    },
+    {
+     "name": "Quota meter and clock",
+     "kind": "wall",
+     "cat": "other",
+     "x": 7.15,
+     "y": 9.0,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 0.55,
+     "d": 0.08,
+     "h": 0.6
+    },
+    {
+     "name": "Bed and bowl",
+     "kind": "round",
+     "cat": "other",
+     "x": 0.45,
+     "y": 3.0,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.5,
+     "d": 0.5,
+     "h": 0.15
+    },
+    {
+     "name": "Hanging plant",
+     "kind": "round",
+     "cat": "plant",
+     "x": 2.3,
+     "y": 7.25,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.35,
+     "d": 0.35,
+     "h": 0.4
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "break-room",
+   "name": "Break room",
+   "floor": 0,
+   "x0": 8.15,
+   "y0": 4.5,
+   "w": 5.25,
+   "d": 4.5,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Kitchen counter with sink",
+     "kind": "box",
+     "cat": "other",
+     "x": 9.55,
+     "y": 8.7,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 2.8,
+     "d": 0.6,
+     "h": 0.9
+    },
+    {
+     "name": "Under-counter fridge",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.45,
+     "y": 8.7,
+     "z0": 0.9,
+     "faces": "s",
+     "w": 0.55,
+     "d": 0.6,
+     "h": 0.85
+    },
+    {
+     "name": "Electric kettle and teapot",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.65,
+     "y": 8.8,
+     "z0": 1.75,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.18,
+     "h": 0.25
+    },
+    {
+     "name": "Mug shelf, six mugs on hooks",
+     "kind": "wall",
+     "cat": "shelf",
+     "x": 9.35,
+     "y": 9.0,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 1.7,
+     "d": 0.2,
+     "h": 0.3
+    },
+    {
+     "name": "Noticeboard: tea rota, chart and postcard",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 11.8,
+     "y": 9.0,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 1.5,
+     "d": 0.03,
+     "h": 0.9
+    },
+    {
+     "name": "Holiday board",
+     "kind": "wall",
+     "cat": "shelf",
+     "x": 9.35,
+     "y": 9.0,
+     "z0": 1.6,
+     "faces": "s",
+     "w": 1.9,
+     "d": 0.03,
+     "h": 0.5
+    },
+    {
+     "name": "Sofa",
+     "kind": "box",
+     "cat": "seat",
+     "x": 11.7,
+     "y": 8.48,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 1.8,
+     "d": 0.85,
+     "h": 0.85
+    },
+    {
+     "name": "Arcade cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 13.0,
+     "y": 8.35,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.65,
+     "d": 0.8,
+     "h": 1.75
+    },
+    {
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 13.4,
+     "y": 6.8,
+     "z0": 1.2,
+     "faces": "w",
+     "w": 0.8,
+     "d": 0.15,
+     "h": 0.7
+    },
+    {
+     "name": "Dartboard",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 13.4,
+     "y": 6.45,
+     "z0": 1.2,
+     "faces": "w",
+     "w": 0.45,
+     "d": 0.04,
+     "h": 0.45
+    },
+    {
+     "name": "Doormat",
+     "kind": "box",
+     "cat": "rug",
+     "x": 13.0,
+     "y": 5.3,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 0.5,
+     "d": 0.9,
+     "h": 0.02
+    },
+    {
+     "name": "Round table with jigsaw and framed photo",
+     "kind": "round",
+     "cat": "desk",
+     "x": 10.45,
+     "y": 6.5,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.9,
+     "d": 0.9,
+     "h": 0.74
+    },
+    {
+     "name": "Chair",
+     "kind": "box",
+     "cat": "desk",
+     "x": 9.75,
+     "y": 6.6,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.42,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair",
+     "kind": "box",
+     "cat": "desk",
+     "x": 10.5,
+     "y": 7.25,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.42,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair",
+     "kind": "box",
+     "cat": "desk",
+     "x": 10.5,
+     "y": 5.8,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.42,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Exercise mat",
+     "kind": "box",
+     "cat": "rug",
+     "x": 11.95,
+     "y": 5.7,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.6,
+     "d": 1.8,
+     "h": 0.01
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "dalex-press-book-office",
+   "name": "Dalex Press (book office)",
+   "floor": 0,
+   "x0": 8.15,
+   "y0": 0.0,
+   "w": 5.25,
+   "d": 4.35,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Desk: pencil pot",
+     "kind": "box",
+     "cat": "desk",
+     "x": 9.15,
+     "y": 1.1,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 1.5,
+     "d": 0.75,
+     "h": 0.74
+    },
+    {
+     "name": "PCW-type word processor",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 9.05,
+     "y": 1.25,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.405,
+     "d": 0.32,
+     "h": 0.345
+    },
+    {
+     "name": "Key-system desk phone, keys",
+     "kind": "box",
+     "cat": "desk",
+     "x": 9.7,
+     "y": 1.25,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07
+    },
+    {
+     "name": "Second desk: squared paper, for running listings",
+     "kind": "box",
+     "cat": "desk",
+     "x": 11.05,
+     "y": 1.1,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 1.5,
+     "d": 0.75,
+     "h": 0.74
+    },
+    {
+     "name": "Key-system desk phone, keys",
+     "kind": "box",
+     "cat": "desk",
+     "x": 11.6,
+     "y": 1.25,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07
+    },
+    {
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "seat",
+     "x": 11.05,
+     "y": 0.5,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9
+    },
+    {
+     "name": "Long collation table along the east wall: page proofs laid out in order",
+     "kind": "box",
+     "cat": "desk",
+     "x": 13.0,
+     "y": 2.2,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 2.4,
+     "d": 0.75,
+     "h": 0.74
+    },
+    {
+     "name": "Spectrum +2, keys",
+     "kind": "box",
+     "cat": "computer",
+     "x": 10.75,
+     "y": 1.25,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.439,
+     "d": 0.174,
+     "h": 0.056
+    },
+    {
+     "name": "Cub-type 14-inch monitor",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 11.15,
+     "y": 1.32,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.352,
+     "d": 0.415,
+     "h": 0.3
+    },
+    {
+     "name": "Black Dalex mugs, one on each desk",
+     "kind": "round",
+     "cat": "desk",
+     "x": 10.35,
+     "y": 1.2,
+     "z0": 0.74,
+     "faces": "",
+     "w": 0.083,
+     "d": 0.083,
+     "h": 0.095
+    },
+    {
+     "name": "Proof rack: wooden pigeonholes for galleys",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.35,
+     "y": 3.0,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 1.2,
+     "d": 0.35,
+     "h": 1.5
+    },
+    {
+     "name": "Reference bookshelf: dictionaries, the style guide, the house style sheet, Spectrum manuals",
+     "kind": "box",
+     "cat": "computer",
+     "x": 9.05,
+     "y": 4.17,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 1.2,
+     "d": 0.35,
+     "h": 2.0
+    },
+    {
+     "name": "4-drawer filing cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 11.75,
+     "y": 4.04,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.47,
+     "d": 0.62,
+     "h": 1.32
+    },
+    {
+     "name": "Pinboard with the chapter schedule",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 8.15,
+     "y": 1.9,
+     "z0": 1.2,
+     "faces": "e",
+     "w": 1.5,
+     "d": 0.03,
+     "h": 1.0
+    },
+    {
+     "name": "Phone system control unit",
+     "kind": "wall",
+     "cat": "chest",
+     "x": 12.85,
+     "y": 4.35,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 0.6,
+     "d": 0.25,
+     "h": 0.45
+    },
+    {
+     "name": "Data recorder",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.75,
+     "y": 1.0,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.14,
+     "d": 0.25,
+     "h": 0.05
+    },
+    {
+     "name": "BS 5261C proof-correction card, propped by the PCW-type",
+     "kind": "box",
+     "cat": "computer",
+     "x": 9.5,
+     "y": 1.35,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.15,
+     "d": 0.02,
+     "h": 0.21
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "meeting-room",
+   "name": "Meeting room",
+   "floor": 1,
+   "x0": 0.0,
+   "y0": 0.0,
+   "w": 6.85,
+   "d": 4.25,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Meeting table",
+     "kind": "box",
+     "cat": "desk",
+     "x": 3.55,
+     "y": 2.1,
+     "z0": 0.0,
+     "faces": "",
+     "w": 4.6,
+     "d": 1.1,
+     "h": 0.74
+    },
+    {
+     "name": "Chair, south side 1",
+     "kind": "box",
+     "cat": "seat",
+     "x": 1.58,
+     "y": 1.3,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, south side 2",
+     "kind": "box",
+     "cat": "seat",
+     "x": 2.24,
+     "y": 1.3,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, south side 3",
+     "kind": "box",
+     "cat": "seat",
+     "x": 2.9,
+     "y": 1.3,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, south side 4",
+     "kind": "box",
+     "cat": "seat",
+     "x": 3.56,
+     "y": 1.3,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, south side 5",
+     "kind": "box",
+     "cat": "seat",
+     "x": 4.22,
+     "y": 1.3,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, south side 6",
+     "kind": "box",
+     "cat": "seat",
+     "x": 4.88,
+     "y": 1.3,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, south side 7",
+     "kind": "box",
+     "cat": "seat",
+     "x": 5.54,
+     "y": 1.3,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, north side 1",
+     "kind": "box",
+     "cat": "seat",
+     "x": 1.58,
+     "y": 2.9,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, north side 2",
+     "kind": "box",
+     "cat": "seat",
+     "x": 2.24,
+     "y": 2.9,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, north side 3",
+     "kind": "box",
+     "cat": "seat",
+     "x": 2.9,
+     "y": 2.9,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, north side 4",
+     "kind": "box",
+     "cat": "seat",
+     "x": 3.56,
+     "y": 2.9,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, north side 5",
+     "kind": "box",
+     "cat": "seat",
+     "x": 4.22,
+     "y": 2.9,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, north side 6",
+     "kind": "box",
+     "cat": "seat",
+     "x": 4.88,
+     "y": 2.9,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, north side 7",
+     "kind": "box",
+     "cat": "seat",
+     "x": 5.54,
+     "y": 2.9,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, west end",
+     "kind": "box",
+     "cat": "seat",
+     "x": 0.95,
+     "y": 2.1,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Chair, east end",
+     "kind": "box",
+     "cat": "seat",
+     "x": 6.15,
+     "y": 2.1,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9
+    },
+    {
+     "name": "Whiteboard on an easel",
+     "kind": "box",
+     "cat": "easel",
+     "x": 0.4,
+     "y": 2.1,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 1.2,
+     "d": 0.6,
+     "h": 1.9
+    },
+    {
+     "name": "Overhead projector on a trolley",
+     "kind": "box",
+     "cat": "trolley",
+     "x": 0.5,
+     "y": 3.5,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.6,
+     "d": 0.45,
+     "h": 0.85
+    },
+    {
+     "name": "Cork pinboards: storyboards, inlays",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 4.6,
+     "y": 4.25,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 2.6,
+     "d": 0.03,
+     "h": 1.1
+    },
+    {
+     "name": "Wall clock",
+     "kind": "wall",
+     "cat": "other",
+     "x": 6.2,
+     "y": 4.25,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 0.3,
+     "d": 0.05,
+     "h": 0.3
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "assets-landing",
+   "name": "Assets landing",
+   "floor": 1,
+   "x0": 0.0,
+   "y0": 4.4,
+   "w": 8.3,
+   "d": 4.6,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Print",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 8.3,
+     "y": 8.4,
+     "z0": 1.2,
+     "faces": "w",
+     "w": 0.35,
+     "d": 0.02,
+     "h": 0.6
+    },
+    {
+     "name": "Print",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 8.3,
+     "y": 1.6,
+     "z0": 1.2,
+     "faces": "w",
+     "w": 0.35,
+     "d": 0.02,
+     "h": 0.6
+    },
+    {
+     "name": "Houseplant",
+     "kind": "round",
+     "cat": "plant",
+     "x": 8.0,
+     "y": 1.2,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.5,
+     "d": 0.5,
+     "h": 0.9
+    },
+    {
+     "name": "Plant on the window sill",
+     "kind": "round",
+     "cat": "plant",
+     "x": 4.9,
+     "y": 8.8,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.4,
+     "d": 0.3,
+     "h": 0.5
+    },
+    {
+     "name": "Rug",
+     "kind": "box",
+     "cat": "rug",
+     "x": 5.6,
+     "y": 5.4,
+     "z0": 0.0,
+     "faces": "",
+     "w": 2.4,
+     "d": 1.6,
+     "h": 0.01
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "art-office",
+   "name": "Art office",
+   "floor": 1,
+   "x0": 8.45,
+   "y0": 4.9,
+   "w": 4.95,
+   "d": 4.1,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Plan chest",
+     "kind": "box",
+     "cat": "chest",
+     "x": 8.93,
+     "y": 5.85,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 1.35,
+     "d": 0.95,
+     "h": 0.75
+    },
+    {
+     "name": "Pinboard above the chest",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 8.45,
+     "y": 5.85,
+     "z0": 1.3,
+     "faces": "e",
+     "w": 1.25,
+     "d": 0.03,
+     "h": 1.0
+    },
+    {
+     "name": "Reference bookshelf",
+     "kind": "box",
+     "cat": "shelf",
+     "x": 8.6,
+     "y": 5.03,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.25,
+     "d": 0.3,
+     "h": 2.0
+    },
+    {
+     "name": "Bookshelves",
+     "kind": "box",
+     "cat": "shelf",
+     "x": 8.63,
+     "y": 8.55,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.9,
+     "d": 0.35,
+     "h": 2.0
+    },
+    {
+     "name": "Rubber plant",
+     "kind": "round",
+     "cat": "plant",
+     "x": 9.05,
+     "y": 8.1,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 1.2
+    },
+    {
+     "name": "Studio easel with blank canvas",
+     "kind": "box",
+     "cat": "easel",
+     "x": 9.95,
+     "y": 7.9,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.6,
+     "d": 0.7,
+     "h": 1.9
+    },
+    {
+     "name": "Stool",
+     "kind": "round",
+     "cat": "seat",
+     "x": 10.5,
+     "y": 8.4,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.4,
+     "d": 0.4,
+     "h": 0.65
+    },
+    {
+     "name": "Rug",
+     "kind": "box",
+     "cat": "rug",
+     "x": 10.35,
+     "y": 8.2,
+     "z0": 0.0,
+     "faces": "",
+     "w": 2.0,
+     "d": 1.3,
+     "h": 0.01
+    },
+    {
+     "name": "Display easel with screens and inlays",
+     "kind": "box",
+     "cat": "easel",
+     "x": 12.05,
+     "y": 8.7,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 1.2,
+     "d": 0.5,
+     "h": 1.7
+    },
+    {
+     "name": "Taboret trolley",
+     "kind": "box",
+     "cat": "trolley",
+     "x": 12.7,
+     "y": 7.95,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 0.5,
+     "d": 0.9,
+     "h": 0.9
+    },
+    {
+     "name": "Framed abstract print",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 11.05,
+     "y": 9.0,
+     "z0": 1.6,
+     "faces": "s",
+     "w": 0.5,
+     "d": 0.02,
+     "h": 0.7
+    },
+    {
+     "name": "Desk",
+     "kind": "box",
+     "cat": "desk",
+     "x": 11.85,
+     "y": 5.9,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 1.8,
+     "d": 0.8,
+     "h": 0.74
+    },
+    {
+     "name": "14-inch portable colour TV",
+     "kind": "box",
+     "cat": "desk",
+     "x": 11.81,
+     "y": 5.35,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.39,
+     "d": 0.37,
+     "h": 0.38
+    },
+    {
+     "name": "Grey Spectrum +2, in front of the TV, keys facing the chair; its power supply behind it and a joystick in JOYSTICK 1 on its left side",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 12.14,
+     "y": 5.35,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.439,
+     "d": 0.174,
+     "h": 0.05
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "audio-room",
+   "name": "Audio room",
+   "floor": 1,
+   "x0": 8.45,
+   "y0": 0.0,
+   "w": 4.95,
+   "d": 4.75,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Low record cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 8.67,
+     "y": 0.95,
+     "z0": 0.345,
+     "faces": "e",
+     "w": 1.9,
+     "d": 0.45,
+     "h": 0.6
+    },
+    {
+     "name": "Compact hi-fi in the cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 8.7,
+     "y": 1.0,
+     "z0": 0.945,
+     "faces": "e",
+     "w": 0.57,
+     "d": 0.23,
+     "h": 0.345
+    },
+    {
+     "name": "Chalk board",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 8.45,
+     "y": 0.9,
+     "z0": 1.3,
+     "faces": "e",
+     "w": 1.3,
+     "d": 0.03,
+     "h": 0.9
+    },
+    {
+     "name": "Shelf: manuals, C90s, speech unit, joystick interface; shared manuals",
+     "kind": "box",
+     "cat": "shelf",
+     "x": 8.63,
+     "y": 4.05,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 1.1,
+     "d": 0.35,
+     "h": 2.0
+    },
+    {
+     "name": "Workbench",
+     "kind": "box",
+     "cat": "desk",
+     "x": 10.0,
+     "y": 4.35,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 2.1,
+     "d": 0.8,
+     "h": 0.74
+    },
+    {
+     "name": "ST-type computer",
+     "kind": "box",
+     "cat": "computer",
+     "x": 9.7,
+     "y": 4.2,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.49,
+     "d": 0.235,
+     "h": 0.06
+    },
+    {
+     "name": "Mono monitor on the bench",
+     "kind": "box",
+     "cat": "desk",
+     "x": 9.35,
+     "y": 4.5,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.36,
+     "d": 0.33,
+     "h": 0.33
+    },
+    {
+     "name": "Mixing desk and rack unit",
+     "kind": "box",
+     "cat": "desk",
+     "x": 10.6,
+     "y": 4.45,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.55,
+     "d": 0.45,
+     "h": 0.15
+    },
+    {
+     "name": "K1-type synth on an X-stand, keys",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.65,
+     "y": 3.8,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.936,
+     "d": 0.26,
+     "h": 0.9
+    },
+    {
+     "name": "Stool",
+     "kind": "round",
+     "cat": "seat",
+     "x": 10.05,
+     "y": 3.3,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.5,
+     "d": 0.5,
+     "h": 0.6
+    },
+    {
+     "name": "Gig posters and gold disc",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 11.85,
+     "y": 4.75,
+     "z0": 1.6,
+     "faces": "s",
+     "w": 1.3,
+     "d": 0.02,
+     "h": 0.6
+    },
+    {
+     "name": "Patch cables on a hook",
+     "kind": "wall",
+     "cat": "other",
+     "x": 12.95,
+     "y": 4.75,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 0.3,
+     "d": 0.1,
+     "h": 0.6
+    },
+    {
+     "name": "Manuscript desk: manuscript paper, tape box, cassettes",
+     "kind": "box",
+     "cat": "desk",
+     "x": 12.45,
+     "y": 1.05,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 1.7,
+     "d": 0.8,
+     "h": 0.74
+    },
+    {
+     "name": "Rug under the workbench",
+     "kind": "box",
+     "cat": "desk",
+     "x": 10.35,
+     "y": 3.6,
+     "z0": 0.0,
+     "faces": "",
+     "w": 2.8,
+     "d": 1.9,
+     "h": 0.01
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "management-landing",
+   "name": "Management landing",
+   "floor": 2,
+   "x0": 0.0,
+   "y0": 3.9,
+   "w": 8.3,
+   "d": 5.1,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Visitors' bench",
+     "kind": "box",
+     "cat": "desk",
+     "x": 8.05,
+     "y": 4.8,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 1.7,
+     "d": 0.45,
+     "h": 0.85
+    },
+    {
+     "name": "Landing clock",
+     "kind": "wall",
+     "cat": "other",
+     "x": 8.3,
+     "y": 3.75,
+     "z0": 1.6,
+     "faces": "w",
+     "w": 0.35,
+     "d": 0.05,
+     "h": 0.35
+    },
+    {
+     "name": "Potted palm",
+     "kind": "round",
+     "cat": "other",
+     "x": 8.0,
+     "y": 3.45,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.5,
+     "d": 0.5,
+     "h": 1.4
+    },
+    {
+     "name": "Umbrella stand",
+     "kind": "round",
+     "cat": "other",
+     "x": 8.1,
+     "y": 2.9,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.25,
+     "d": 0.25,
+     "h": 0.6
+    },
+    {
+     "name": "Red runner carpet",
+     "kind": "box",
+     "cat": "other",
+     "x": 6.0,
+     "y": 4.6,
+     "z0": 0.0,
+     "faces": "",
+     "w": 4.2,
+     "d": 1.3,
+     "h": 0.01
+    },
+    {
+     "name": "Potted plant by the window",
+     "kind": "round",
+     "cat": "plant",
+     "x": 4.6,
+     "y": 8.75,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.4,
+     "d": 0.4,
+     "h": 0.8
+    },
+    {
+     "name": "Framed pictures beside each door",
+     "kind": "wall",
+     "cat": "other",
+     "x": 8.3,
+     "y": 8.0,
+     "z0": 1.2,
+     "faces": "w",
+     "w": 0.35,
+     "d": 0.02,
+     "h": 0.45
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "accounts",
+   "name": "Accounts",
+   "floor": 2,
+   "x0": 8.45,
+   "y0": 5.55,
+   "w": 4.95,
+   "d": 3.45,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "4-drawer filing cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 8.76,
+     "y": 5.8,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.47,
+     "d": 0.62,
+     "h": 1.32
+    },
+    {
+     "name": "4-drawer filing cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 8.76,
+     "y": 6.28,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.47,
+     "d": 0.62,
+     "h": 1.32
+    },
+    {
+     "name": "4-drawer filing cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 8.76,
+     "y": 6.76,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.47,
+     "d": 0.62,
+     "h": 1.32
+    },
+    {
+     "name": "Corkboard, graph-paper sheet",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 8.45,
+     "y": 8.4,
+     "z0": 1.4,
+     "faces": "e",
+     "w": 1.1,
+     "d": 0.03,
+     "h": 0.7
+    },
+    {
+     "name": "Low cabinet with books and plant",
+     "kind": "box",
+     "cat": "chest",
+     "x": 8.68,
+     "y": 8.4,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 1.0,
+     "d": 0.45,
+     "h": 0.8
+    },
+    {
+     "name": "Bookcase of box files",
+     "kind": "box",
+     "cat": "other",
+     "x": 12.3,
+     "y": 8.82,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 2.0,
+     "d": 0.35,
+     "h": 2.1
+    },
+    {
+     "name": "Pedestal desk",
+     "kind": "box",
+     "cat": "desk",
+     "x": 11.35,
+     "y": 7.55,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 1.6,
+     "d": 0.8,
+     "h": 0.74
+    },
+    {
+     "name": "PCW-type word processor",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 11.3,
+     "y": 7.1,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.405,
+     "d": 0.32,
+     "h": 0.345
+    },
+    {
+     "name": "Green accounts ledger",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.55,
+     "y": 7.5,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.3,
+     "d": 0.42,
+     "h": 0.06
+    },
+    {
+     "name": "Adding machine",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.35,
+     "y": 8.05,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.25,
+     "d": 0.32,
+     "h": 0.15
+    },
+    {
+     "name": "Visitor's armchair",
+     "kind": "box",
+     "cat": "seat",
+     "x": 12.15,
+     "y": 6.15,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.8,
+     "d": 0.8,
+     "h": 0.85
+    },
+    {
+     "name": "Side table with lamp",
+     "kind": "round",
+     "cat": "desk",
+     "x": 13.05,
+     "y": 5.85,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.4,
+     "d": 0.4,
+     "h": 0.6
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "commissioning-and-design",
+   "name": "Commissioning and design",
+   "floor": 2,
+   "x0": 8.45,
+   "y0": 0.0,
+   "w": 4.95,
+   "d": 4.05,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Desk",
+     "kind": "box",
+     "cat": "desk",
+     "x": 9.65,
+     "y": 0.85,
+     "z0": 0.0,
+     "faces": "w",
+     "w": 1.5,
+     "d": 0.75,
+     "h": 0.74
+    },
+    {
+     "name": "Computer",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 9.65,
+     "y": 0.85,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.352,
+     "d": 0.4,
+     "h": 0.3
+    },
+    {
+     "name": "Bookshelf: old magazines and game boxes",
+     "kind": "box",
+     "cat": "shelf",
+     "x": 8.63,
+     "y": 0.6,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.9,
+     "d": 0.35,
+     "h": 2.0
+    },
+    {
+     "name": "Rug under desk",
+     "kind": "box",
+     "cat": "desk",
+     "x": 9.75,
+     "y": 1.0,
+     "z0": 0.0,
+     "faces": "",
+     "w": 2.4,
+     "d": 1.8,
+     "h": 0.01
+    },
+    {
+     "name": "Software boxes",
+     "kind": "box",
+     "cat": "other",
+     "x": 9.0,
+     "y": 2.35,
+     "z0": 0.0,
+     "faces": "",
+     "w": 0.3,
+     "d": 0.25,
+     "h": 0.3
+    },
+    {
+     "name": "Whiteboard",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 8.45,
+     "y": 3.05,
+     "z0": 1.0,
+     "faces": "e",
+     "w": 1.2,
+     "d": 0.03,
+     "h": 0.9
+    },
+    {
+     "name": "Low drawer cabinet under the whiteboard",
+     "kind": "box",
+     "cat": "chest",
+     "x": 8.68,
+     "y": 3.05,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 1.2,
+     "d": 0.45,
+     "h": 0.8
+    },
+    {
+     "name": "Table",
+     "kind": "box",
+     "cat": "desk",
+     "x": 11.95,
+     "y": 3.4,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 1.8,
+     "d": 0.9,
+     "h": 0.74
+    },
+    {
+     "name": "QL-type computer, keys",
+     "kind": "box",
+     "cat": "computer",
+     "x": 11.85,
+     "y": 3.2,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.472,
+     "d": 0.138,
+     "h": 0.046
+    },
+    {
+     "name": "Monitor",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 11.85,
+     "y": 3.55,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.352,
+     "d": 0.4,
+     "h": 0.3
+    },
+    {
+     "name": "Card index boxes",
+     "kind": "box",
+     "cat": "other",
+     "x": 12.5,
+     "y": 3.6,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.3,
+     "d": 0.35,
+     "h": 0.25
+    },
+    {
+     "name": "Framed poster",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 12.85,
+     "y": 4.05,
+     "z0": 1.6,
+     "faces": "s",
+     "w": 0.4,
+     "d": 0.02,
+     "h": 0.7
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "founder-s-office",
+   "name": "Founder's office",
+   "floor": 2,
+   "x0": 0.0,
+   "y0": 0.0,
+   "w": 6.0,
+   "d": 3.75,
+   "h": 3.2,
+   "items": [
+    {
+     "name": "Pedestal desk, facing the door",
+     "kind": "box",
+     "cat": "desk",
+     "x": 3.4,
+     "y": 1.45,
+     "z0": 0.0,
+     "faces": "n",
+     "w": 1.8,
+     "d": 0.85,
+     "h": 0.74
+    },
+    {
+     "name": "Cub-type 14-inch monitor: the games portfolio, live",
+     "kind": "box",
+     "cat": "monitor",
+     "x": 2.75,
+     "y": 1.65,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.352,
+     "d": 0.415,
+     "h": 0.3
+    },
+    {
+     "name": "Spectrum +2, keys",
+     "kind": "box",
+     "cat": "computer",
+     "x": 3.1,
+     "y": 1.25,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.439,
+     "d": 0.174,
+     "h": 0.056
+    },
+    {
+     "name": "Key-system desk phone, keys",
+     "kind": "box",
+     "cat": "desk",
+     "x": 4.05,
+     "y": 1.4,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07
+    },
+    {
+     "name": "Dalex tea mug",
+     "kind": "round",
+     "cat": "other",
+     "x": 3.75,
+     "y": 1.2,
+     "z0": 0.74,
+     "faces": "",
+     "w": 0.083,
+     "d": 0.083,
+     "h": 0.095
+    },
+    {
+     "name": "Visitor chair",
+     "kind": "box",
+     "cat": "seat",
+     "x": 2.95,
+     "y": 2.4,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.5,
+     "d": 0.5,
+     "h": 0.85
+    },
+    {
+     "name": "Visitor chair",
+     "kind": "box",
+     "cat": "seat",
+     "x": 3.85,
+     "y": 2.4,
+     "z0": 0.0,
+     "faces": "s",
+     "w": 0.5,
+     "d": 0.5,
+     "h": 0.85
+    },
+    {
+     "name": "Bookshelf",
+     "kind": "box",
+     "cat": "shelf",
+     "x": 0.18,
+     "y": 2.3,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.9,
+     "d": 0.35,
+     "h": 2.0
+    },
+    {
+     "name": "4-drawer filing cabinet",
+     "kind": "box",
+     "cat": "chest",
+     "x": 0.31,
+     "y": 0.7,
+     "z0": 0.0,
+     "faces": "e",
+     "w": 0.47,
+     "d": 0.62,
+     "h": 1.32
+    },
+    {
+     "name": "Pinboard with the game milestones: each game's current milestone as a card, live",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 2.2,
+     "y": 3.75,
+     "z0": 1.2,
+     "faces": "s",
+     "w": 1.5,
+     "d": 0.03,
+     "h": 1.0
+    },
+    {
+     "name": "Framed print",
+     "kind": "wall",
+     "cat": "wallpiece",
+     "x": 6.0,
+     "y": 1.9,
+     "z0": 1.6,
+     "faces": "w",
+     "w": 0.5,
+     "d": 0.02,
+     "h": 0.7
+    }
+   ],
+   "openings": []
+  }
+ ],
+ "areas": [
+  {
+   "name": "Assets lobby",
+   "floor": 1,
+   "x0": 7.0,
+   "y0": 0.0,
+   "w": 1.3,
+   "d": 4.4
+  },
+  {
+   "name": "Management lobby",
+   "floor": 2,
+   "x0": 6.15,
+   "y0": 0.0,
+   "w": 2.15,
+   "d": 3.9
+  }
+ ],
+ "light_well": {
+  "floor": 2,
+  "x0": 8.45,
+  "y0": 4.2,
+  "w": 4.95,
+  "d": 1.2
+ },
+ "partitions": [
+  {
+   "floor": 0,
+   "axis": "y",
+   "at": 8.075,
+   "from": 0.0,
+   "to": 9.0,
+   "openings": [
+    {
+     "a": 5.8,
+     "b": 6.8,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door"
+    }
+   ]
+  },
+  {
+   "floor": 0,
+   "axis": "x",
+   "at": 4.425,
+   "from": 8.15,
+   "to": 13.4,
+   "openings": [
+    {
+     "a": 10.2,
+     "b": 11.0,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door"
+    }
+   ]
+  },
+  {
+   "floor": 0,
+   "axis": "x",
+   "at": 7.425,
+   "from": 0.0,
+   "to": 2.6,
+   "openings": []
+  },
+  {
+   "floor": 1,
+   "axis": "y",
+   "at": 8.375,
+   "from": 0.0,
+   "to": 9.0,
+   "openings": [
+    {
+     "a": 6.9,
+     "b": 7.8,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door"
+    },
+    {
+     "a": 2.0,
+     "b": 2.9,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door"
+    }
+   ]
+  },
+  {
+   "floor": 1,
+   "axis": "x",
+   "at": 4.825,
+   "from": 8.45,
+   "to": 13.4,
+   "openings": []
+  },
+  {
+   "floor": 1,
+   "axis": "x",
+   "at": 4.325,
+   "from": 0.0,
+   "to": 7.0,
+   "openings": []
+  },
+  {
+   "floor": 1,
+   "axis": "y",
+   "at": 6.925,
+   "from": 0.0,
+   "to": 4.4,
+   "openings": [
+    {
+     "a": 1.5,
+     "b": 2.9,
+     "z0": 0,
+     "z1": 2.2,
+     "kind": "double door"
+    }
+   ]
+  },
+  {
+   "floor": 2,
+   "axis": "y",
+   "at": 8.375,
+   "from": 0.0,
+   "to": 9.0,
+   "openings": [
+    {
+     "a": 7.05,
+     "b": 7.8,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door"
+    },
+    {
+     "a": 1.35,
+     "b": 2.15,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door"
+    },
+    {
+     "a": 4.35,
+     "b": 5.25,
+     "z0": 0.9,
+     "z1": 2.6,
+     "kind": "arched window"
+    }
+   ]
+  },
+  {
+   "floor": 2,
+   "axis": "x",
+   "at": 4.125,
+   "from": 8.45,
+   "to": 13.4,
+   "openings": []
+  },
+  {
+   "floor": 2,
+   "axis": "x",
+   "at": 5.475,
+   "from": 8.45,
+   "to": 13.4,
+   "openings": [
+    {
+     "a": 9.9,
+     "b": 11.9,
+     "z0": 0.9,
+     "z1": 2.6,
+     "kind": "window"
+    }
+   ]
+  },
+  {
+   "floor": 2,
+   "axis": "x",
+   "at": 3.825,
+   "from": 0.0,
+   "to": 6.15,
+   "openings": [
+    {
+     "a": 4.9,
+     "b": 5.8,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door"
+    }
+   ]
+  },
+  {
+   "floor": 2,
+   "axis": "y",
+   "at": 6.075,
+   "from": 0.0,
+   "to": 3.9,
+   "openings": []
+  }
+ ],
+ "windows": [
+  {
+   "face": "s",
+   "floor": 0,
+   "a": 9.6,
+   "b": 10.6,
+   "z0": 0.8,
+   "z1": 3.0
+  },
+  {
+   "face": "s",
+   "floor": 0,
+   "a": 11.8,
+   "b": 12.8,
+   "z0": 0.8,
+   "z1": 3.0
+  },
+  {
+   "face": "s",
+   "floor": 1,
+   "a": 1.0,
+   "b": 1.9,
+   "z0": 0.8,
+   "z1": 3.1
+  },
+  {
+   "face": "s",
+   "floor": 1,
+   "a": 3.0,
+   "b": 3.9,
+   "z0": 0.8,
+   "z1": 3.1
+  },
+  {
+   "face": "s",
+   "floor": 1,
+   "a": 5.0,
+   "b": 5.9,
+   "z0": 0.8,
+   "z1": 3.1
+  },
+  {
+   "face": "s",
+   "floor": 1,
+   "a": 10.2,
+   "b": 12.2,
+   "z0": 0.8,
+   "z1": 3.0
+  },
+  {
+   "face": "s",
+   "floor": 2,
+   "a": 2.0,
+   "b": 3.4,
+   "z0": 0.8,
+   "z1": 2.9
+  },
+  {
+   "face": "s",
+   "floor": 2,
+   "a": 10.2,
+   "b": 12.2,
+   "z0": 0.8,
+   "z1": 2.9
+  },
+  {
+   "face": "w",
+   "floor": 0,
+   "a": 2.0,
+   "b": 6.5,
+   "z0": 0.8,
+   "z1": 3.0
+  },
+  {
+   "face": "n",
+   "floor": 1,
+   "a": 4.4,
+   "b": 5.4,
+   "z0": 0.8,
+   "z1": 3.0
+  },
+  {
+   "face": "n",
+   "floor": 2,
+   "a": 4.1,
+   "b": 5.1,
+   "z0": 0.8,
+   "z1": 2.9
+  },
+  {
+   "face": "e",
+   "floor": 0,
+   "a": 7.6,
+   "b": 8.6,
+   "z0": 0.8,
+   "z1": 3.0
+  },
+  {
+   "face": "e",
+   "floor": 0,
+   "a": 2.0,
+   "b": 3.0,
+   "z0": 0.8,
+   "z1": 3.0
+  },
+  {
+   "face": "e",
+   "floor": 1,
+   "a": 5.5,
+   "b": 6.5,
+   "z0": 0.9,
+   "z1": 2.7
+  },
+  {
+   "face": "e",
+   "floor": 1,
+   "a": 7.4,
+   "b": 8.4,
+   "z0": 0.9,
+   "z1": 2.7
+  },
+  {
+   "face": "e",
+   "floor": 2,
+   "a": 6.6,
+   "b": 7.6,
+   "z0": 0.9,
+   "z1": 2.7
+  }
+ ],
+ "street_door": {
+  "face": "e",
+  "floor": 0,
+  "a": 4.8,
+  "b": 5.8,
+  "z0": 0.0,
+  "z1": 2.2
+ },
+ "stair": [
+  {
+   "floor": 0,
+   "x0": 4.2,
+   "x1": 0.9,
+   "y0": 8.1,
+   "y1": 9.0,
+   "treads": 15
+  },
+  {
+   "floor": 1,
+   "x0": 0.9,
+   "x1": 4.2,
+   "y0": 6.6,
+   "y1": 7.5,
+   "treads": 15
+  }
+ ],
+ "stair_landing": {
+  "x0": 0.0,
+  "x1": 0.9,
+  "y0": 6.6,
+  "y1": 9.0
+ },
+ "outside": {
+  "courtyard": {
+   "x0": 13.85,
+   "x1": 23.85,
+   "y0": -10.45,
+   "y1": 9.45,
+   "surface": "cobbles"
+  },
+  "alley": {
+   "x0": -4.45,
+   "x1": 23.85,
+   "y0": 9.45,
+   "y1": 12.45,
+   "surface": "setts"
+  },
+  "garden": {
+   "x0": -0.45,
+   "x1": 13.85,
+   "y0": -9.45,
+   "y1": -0.45,
+   "walls": {
+    "w": 1.0,
+    "s": 1.5,
+    "e": 2.0
+   },
+   "lawn": [
+    0.6,
+    12.8,
+    -8.0,
+    -1.65
+   ],
+   "path": [
+    -0.45,
+    13.85,
+    -1.65,
+    -0.45
+   ],
+   "door": {
+    "y0": -2.4,
+    "y1": -1.4
+   },
+   "shed": [
+    11.3,
+    13.7,
+    -9.3,
+    -7.6,
+    2.1
+   ]
+  }
+ },
+ "source": "Dalex Software's floor plan (15 November 2026) and its garden ruling (15 December 2026)"
+}

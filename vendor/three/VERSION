@@ -1,0 +1,2 @@
+three 0.187.0 from the npm registry (MIT licence, LICENSE): three.module.js, three.core.js and addons/controls, addons/utils.
+addons/environments/RoomEnvironment.js is from three 0.180.0 (MIT); it uses only core classes and runs unchanged on 0.187.
