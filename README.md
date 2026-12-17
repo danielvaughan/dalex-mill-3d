@@ -15,7 +15,7 @@ the walled garden, built with [three.js](https://threejs.org/).
 ![The mill from the walled garden in the golden hour](docs/images/mill-outside.jpg)
 
 Dalex Software is a fictional 1987 software studio that makes ZX Spectrum games. This is its building, furnished but with
-nobody in it, so you can see how the rooms fit together. **[See it as an estate agent's listing](docs/listing.md)**: 19
+nobody in it, so you can see how the rooms fit together. **[See it as an estate agent's listing](docs/listing.md)**: 20
 pictures, from the street to the floor plans.
 
 ## What you can do

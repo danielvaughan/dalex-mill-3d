@@ -58,11 +58,16 @@ const MATERIALS = {
   screen: () => new THREE.MeshStandardMaterial({ color: 0x0b1410, roughness: 0.15, emissive: 0x1d3a2c, emissiveIntensity: 0.6 }),
   lawn2: () => tex(TEX.lawn, { color: 0xc9e4a4 }), grass: () => tex(TEX.lawn, { color: 0x8a9a70, roughness: 1 }),
   bluebrick: () => tex(TEX.brick, { color: 0x4a4e66 }),
+  // the outside faces as they stood in 1987, a century of coal soot on the red brick: the unrestored Ancoats gable
+  // photographed in 1992 samples (81, 65, 63) (ancoats-mill-exterior source commons-ancoats-mills-1992)
+  soot: () => tex(TEX.brick, { color: 0x8a7570 }),
+  outframe: () => new THREE.MeshStandardMaterial({ color: 0x2f302d, roughness: 0.55 }),   // sashes painted dark, as on Jersey Street
+  boarded: () => new THREE.MeshStandardMaterial({ color: 0x23241f, roughness: 0.8 }),   // taking-in doors, black-painted boards
   brick2: () => tex(TEX.brick, { color: 0xb8a89a }), kerb: () => new THREE.MeshStandardMaterial({ color: 0x8d8a84, roughness: 0.9 }),
   flowers: () => new THREE.MeshStandardMaterial({ map: TEX.flowers.map, roughness: 0.9 }), dock: () => new THREE.MeshStandardMaterial({ color: 0xd9a60d, roughness: 0.4 }),
   sign: () => new THREE.MeshStandardMaterial({ map: TEX.sign.map, roughness: 0.6 }), lantern: () => new THREE.MeshStandardMaterial({ color: 0x1a1a1a, emissive: 0xffd08a, emissiveIntensity: 0 }),
   pot: () => new THREE.MeshStandardMaterial({ color: 0x9a4a2a, roughness: 0.85 }), ridge: () => new THREE.MeshStandardMaterial({ color: 0x6b3a2a, roughness: 0.8 }),
-  gauged: () => new THREE.MeshStandardMaterial({ color: 0xa34c33, roughness: 0.85 }),
+  gauged: () => new THREE.MeshStandardMaterial({ color: 0x6e3f33, roughness: 0.85 }),   // sooted like the walls
   paint: () => new THREE.MeshStandardMaterial({ color: 0xe8e1cf, roughness: 0.55 }), paintdark: () => new THREE.MeshStandardMaterial({ color: 0xd6cdb6, roughness: 0.55 }),
   plank: () => new THREE.MeshStandardMaterial({ color: 0x7a5230, roughness: 0.75 }), brass: () => new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: 0.3, metalness: 0.9 }),
   frosted: () => new THREE.MeshStandardMaterial({ color: 0xe9eef0, roughness: 0.35, transparent: true, opacity: 0.75 }),
@@ -141,6 +146,10 @@ for (let f = 0; f < B.floors; f++) {
   wall(L, 'brick', 'x', D, D + T, -T, W + T, z, z1, ops('n'));
   wall(L, 'brick', 'y', -T, 0, 0, D, z, z1, ops('w'));
   wall(L, 'brick', 'y', W, W + T, 0, D, z, z1, ops('e'));
+  // a sooted skin on the outer faces, so the rooms keep their cleaned brick
+  wall(L, 'soot', 'x', -T - 0.01, -T, -T - 0.01, W + T + 0.01, z, z1, ops('s')); wall(L, 'soot', 'x', D + T, D + T + 0.01, -T - 0.01, W + T + 0.01, z, z1, ops('n'));
+  wall(L, 'soot', 'y', -T - 0.01, -T, -T, D + T, z, z1, ops('w')); wall(L, 'soot', 'y', W + T, W + T + 0.01, -T, D + T, z, z1, ops('e'));
+  if (f > 0) takingIn(L, z);
   for (const face of ['s', 'n', 'w', 'e']) for (const o of ops(face)) { windowFrame(L, face, o, o.z1 - o.z0 < 2.3 && o.z0 === z); if (o.arch) archHead(L, face, o); }
   for (const w of mill.windows.filter((w) => w.floor === f && !w.arch)) segHead(L, w.face, { a: w.a, b: w.b, z1: z + w.z1 });
   // ceiling timbers: beams across the building, under the slab above
@@ -207,12 +216,12 @@ function windowFrame(L, face, o, isDoor) {
   }
   const top = o.arch ? o.z1 - (o.b - o.a) / 2 : o.z1;   // an arched light's bars stop at the springing
   b(o.a, o.b, mid - 0.01, mid + 0.01, o.z0, o.z1, 'glass');
-  b(o.a, o.a + 0.06, t0, t1, o.z0, top, 'frame'); b(o.b - 0.06, o.b, t0, t1, o.z0, top, 'frame');
-  b(o.a, o.b, t0, t1, o.z0, o.z0 + 0.06, 'frame'); b(o.a, o.b, t0, t1, top - 0.06, top, 'frame');
-  b(o.a, o.b, t0 - 0.015, t1 + 0.015, (o.z0 + top) / 2 - 0.04, (o.z0 + top) / 2 + 0.04, 'frame');   // the meeting rail of the sashes
+  b(o.a, o.a + 0.06, t0, t1, o.z0, top, 'outframe'); b(o.b - 0.06, o.b, t0, t1, o.z0, top, 'outframe');
+  b(o.a, o.b, t0, t1, o.z0, o.z0 + 0.06, 'outframe'); b(o.a, o.b, t0, t1, top - 0.06, top, 'outframe');
+  b(o.a, o.b, t0 - 0.015, t1 + 0.015, (o.z0 + top) / 2 - 0.04, (o.z0 + top) / 2 + 0.04, 'outframe');   // the meeting rail of the sashes
   const nV = Math.max(1, Math.round((o.b - o.a) / 0.42)), nH = Math.max(2, Math.round((top - o.z0) / 0.38));
-  for (let k = 1; k < nV; k++) { const x = o.a + ((o.b - o.a) * k) / nV; b(x - 0.012, x + 0.012, mid - 0.02, mid + 0.02, o.z0, top, 'frame'); }
-  for (let k = 1; k < nH; k++) { const z = o.z0 + ((top - o.z0) * k) / nH; b(o.a, o.b, mid - 0.02, mid + 0.02, z - 0.012, z + 0.012, 'frame'); }
+  for (let k = 1; k < nV; k++) { const x = o.a + ((o.b - o.a) * k) / nV; b(x - 0.012, x + 0.012, mid - 0.02, mid + 0.02, o.z0, top, 'outframe'); }
+  for (let k = 1; k < nH; k++) { const z = o.z0 + ((top - o.z0) * k) / nH; b(o.a, o.b, mid - 0.02, mid + 0.02, z - 0.012, z + 0.012, 'outframe'); }
   const ins = { s: [-T + 0.1, 0.03], n: [D - 0.03, D + T - 0.1], w: [-T + 0.1, 0.03], e: [W - 0.03, W + T - 0.1] }[face];
   b(o.a - 0.05, o.b + 0.05, ins[0], ins[1], o.z0 - 0.035, o.z0, 'frame');   // the inside sill board
   const out = { s: [-T - 0.06, -T + 0.02], n: [D + T - 0.02, D + T + 0.06], w: [-T - 0.06, -T + 0.02], e: [W + T - 0.02, W + T + 0.06] }[face];
@@ -257,16 +266,32 @@ box('f0', 'bluebrick', -T - 0.015, -T, -T, D + T, 0, 0.45); box('f0', 'bluebrick
     const sh = new THREE.Shape([new THREE.Vector2(-T, 0), new THREE.Vector2(D + T, 0), new THREE.Vector2(ym, rise)]);
     const g = new THREE.ExtrudeGeometry(sh, { depth: T, bevelEnabled: false });
     g.rotateY(Math.PI / 2); g.translate(x, TOP, 0);   // shape x -> -z (plan y), extrusion -> +x
-    add('roof', 'brick', g);
+    add('roof', 'soot', g);
   }
-  box('roof', 'brick', 11.6, 12.4, 2.0, 2.8, TOP + 1.2, TOP + rise + 1.2);   // the chimney stack
-  for (const [k, e] of [[0, 0.03], [1, 0.06]]) box('roof', 'brick', 11.6 - e, 12.4 + e, 2.0 - e, 2.8 + e, TOP + rise + 0.95 + k * 0.075, TOP + rise + 1.025 + k * 0.075);   // corbelled courses under the cap
+  box('roof', 'soot', 11.6, 12.4, 2.0, 2.8, TOP + 1.2, TOP + rise + 1.2);   // the chimney stack
+  for (const [k, e] of [[0, 0.03], [1, 0.06]]) box('roof', 'soot', 11.6 - e, 12.4 + e, 2.0 - e, 2.8 + e, TOP + rise + 0.95 + k * 0.075, TOP + rise + 1.025 + k * 0.075);   // corbelled courses under the cap
   box('roof', 'coping', 11.55, 12.45, 1.95, 2.85, TOP + rise + 1.2, TOP + rise + 1.3);
   for (const px of [11.8, 12.2]) { const g = new THREE.CylinderGeometry(0.11, 0.14, 0.6, 14); g.translate(px, TOP + rise + 1.6, -2.4); add('roof', 'pot', g); }
 }
 
 // a segmental brick arch over a rectangular window: rise a span/8, a ring two courses deep, proud of the face, brick
 // filling under it down to the frame's flat head (ancoats-mill-exterior; the Ancoats photographs of Jersey Street)
+// the old taking-in doors, one above another in the street gable over the entrance, boarded and fixed shut since the
+// offices came, with the timber lifting beam under the apex (ancoats-mill-exterior: commons-albion-mill-1983,
+// commons-jacksons-4522)
+function takingIn(L, z) {
+  const ya = D / 2 - 0.6, yb = D / 2 + 0.6, z0 = z + 0.15, z1 = z + 2.25, x0 = W + T + 0.01, x1 = W + T + 0.04;
+  box(L, 'boarded', x0, x1, ya, yb, z0, z1);
+  for (let y = ya + 0.15; y < yb - 0.05; y += 0.15) box(L, 'outframe', x1, x1 + 0.005, y - 0.006, y + 0.006, z0, z1);   // the boards' joints
+  box(L, 'outframe', x0, x1 + 0.02, ya - 0.08, ya, z0, z1 + 0.04); box(L, 'outframe', x0, x1 + 0.02, yb, yb + 0.08, z0, z1 + 0.04);   // the frame
+  box(L, 'sill', x0, x1 + 0.06, ya - 0.12, yb + 0.12, z0 - 0.1, z0);   // a stone threshold
+  segHead(L, 'e', { a: ya - 0.08, b: yb + 0.08, z1: z1 + 0.04 });
+  if (z + ST >= TOP - 1e-6) {
+    box('roof', 'timber', W + T, W + T + 1.15, D / 2 - 0.11, D / 2 + 0.11, TOP + 0.55, TOP + 0.8);   // the beam, through the gable
+    const hook = new THREE.TorusGeometry(0.06, 0.012, 6, 12, Math.PI * 1.4); hook.rotateY(Math.PI / 2); hook.translate(W + T + 1.0, TOP + 0.38, -D / 2); add('roof', 'iron', hook);
+    const ch = new THREE.CylinderGeometry(0.008, 0.008, 0.12, 6); ch.translate(W + T + 1.0, TOP + 0.49, -D / 2); add('roof', 'iron', ch);
+  }
+}
 function segHead(L, face, o) {
   const sp = o.b - o.a, h = sp / 8, R = (sp * sp / 4 + h * h) / (2 * h), cx = (o.a + o.b) / 2, zc = o.z1 + h - R, t = 0.15;
   const th = Math.asin((R - h) / R), sh = new THREE.Shape();
@@ -414,8 +439,8 @@ for (let f = 1; f < B.floors; f++) {
   box('out', 'plants', lx1 + 0.12, g.x1 - 0.05, -7.5, -2.6, 0.02, 0.32);   // the east border
   // the raised beds along the south wall and the brick sitting wall in front, stone-capped (L3, L4)
   box('out', 'soil', 0.2, 10.8, g.y0, -8.45, 0, 0.45); box('out', 'flowers', 0.2, 10.8, g.y0, -8.5, 0.45, 0.7);
-  box('out', 'brick', 0.2, 10.8, -8.6, -8.3, 0, 0.45); box('out', 'sill', 0.17, 10.83, -8.63, -8.27, 0.45, 0.5);
-  box('out', 'brick', -0.1, 0.2, g.y0, -8.3, 0, 0.5); box('out', 'brick', 10.8, 11.1, g.y0, -8.3, 0, 0.5);
+  box('out', 'soot', 0.2, 10.8, -8.6, -8.3, 0, 0.45); box('out', 'sill', 0.17, 10.83, -8.63, -8.27, 0.45, 0.5);
+  box('out', 'soot', -0.1, 0.2, g.y0, -8.3, 0, 0.5); box('out', 'soot', 10.8, 11.1, g.y0, -8.3, 0, 0.5);
   box('out', 'dock', 10.4, 11.0, -8.25, -7.75, 0, 0.15);   // the mower's dock (L6)
   box('out', 'green', 11.28, 11.3, -8.9, -8.1, 0, 1.85);   // the shed door, facing west
   // the garden-party lights (L7): coloured bulbs on a sagging cable, mill corner to the south-west post to the shed
@@ -430,19 +455,19 @@ for (let f = 1; f < B.floors; f++) {
   box('out', 'plants', g.x0 + 0.05, g.lawn[0] - 0.12, -8.0, -1.75, 0.02, 0.32);
   box('out', 'plants', 0.2, 10.8, -9.3, -8.3, 0.02, 0.4);
   const wt = 0.35;
-  box('out', 'brick', g.x0 - wt, g.x0, g.y0, g.y1, 0, g.walls.w);   // the west dwarf wall and its railings
+  box('out', 'soot', g.x0 - wt, g.x0, g.y0, g.y1, 0, g.walls.w);   // the west dwarf wall and its railings
   for (let y = g.y0 + 0.06; y < g.y1; y += 0.14) box('out', 'iron', g.x0 - wt / 2 - 0.01, g.x0 - wt / 2 + 0.01, y, y + 0.02, g.walls.w, g.walls.w + 0.9);
   box('out', 'iron', g.x0 - wt / 2 - 0.02, g.x0 - wt / 2 + 0.02, g.y0, g.y1, g.walls.w + 0.86, g.walls.w + 0.9);
-  box('out', 'brick', g.x0 - wt, g.x1, g.y0 - wt, g.y0, 0, g.walls.s);
-  wall('out', 'brick', 'y', g.x1, g.x1 + wt, g.y0 - wt, g.y1, 0, g.walls.e, [{ a: g.door.y0, b: g.door.y1, z0: 0, z1: 2.0 }]);
+  box('out', 'soot', g.x0 - wt, g.x1, g.y0 - wt, g.y0, 0, g.walls.s);
+  wall('out', 'soot', 'y', g.x1, g.x1 + wt, g.y0 - wt, g.y1, 0, g.walls.e, [{ a: g.door.y0, b: g.door.y1, z0: 0, z1: 2.0 }]);
   box('out', 'green', g.x1 + 0.05, g.x1 + 0.1, g.door.y0, g.door.y1, 0, 2.0);
   const [sx0, sx1, sy0, sy1, sh] = g.shed;
   box('out', 'shed', sx0, sx1, sy0, sy1, 0, sh); box('out', 'felt', sx0 - 0.1, sx1 + 0.1, sy0 - 0.1, sy1 + 0.1, sh, sh + 0.06);
   // neighbours, plain: the terrace across the side street, the building across the alley, the courtyard's east range
-  box('out', 'brick', -T - 14, -T - 6, -0.5, 30, 0, 7.5); box('out', 'slate', -T - 14.3, -T - 5.7, -0.8, 30.3, 7.5, 7.7);
-  box('out', 'brick', -T - 4, c.x1, a.y1, a.y1 + 7, 0, 7.0); box('out', 'slate', -T - 4.2, c.x1 + 0.2, a.y1 - 0.2, a.y1 + 7.2, 7.0, 7.2);
-  box('out', 'brick', c.x1, c.x1 + 4, c.y0, c.y1, 0, 3.6); box('out', 'felt', c.x1 - 0.1, c.x1 + 4.1, c.y0 - 0.1, c.y1 + 0.1, 3.6, 3.7);
-  box('out', 'brick', W + T, c.x1, c.y0 - 0.35, c.y0, 0, 2.0);
+  box('out', 'soot', -T - 14, -T - 6, -0.5, 30, 0, 7.5); box('out', 'slate', -T - 14.3, -T - 5.7, -0.8, 30.3, 7.5, 7.7);
+  box('out', 'soot', -T - 4, c.x1, a.y1, a.y1 + 7, 0, 7.0); box('out', 'slate', -T - 4.2, c.x1 + 0.2, a.y1 - 0.2, a.y1 + 7.2, 7.0, 7.2);
+  box('out', 'soot', c.x1, c.x1 + 4, c.y0, c.y1, 0, 3.6); box('out', 'felt', c.x1 - 0.1, c.x1 + 4.1, c.y0 - 0.1, c.y1 + 0.1, 3.6, 3.7);
+  box('out', 'soot', W + T, c.x1, c.y0 - 0.35, c.y0, 0, 2.0);
   // the company sign over the street door and a stone step (the courtyard paintings); a cast-iron lamp post
   { const e = W + T, d = mill.street_door; box('out', 'coping', e, e + 0.03, d.a - 0.45, d.b + 0.45, 2.42, 2.98);
     const sg = new THREE.PlaneGeometry(d.b - d.a + 0.8, 0.5); sg.rotateY(Math.PI / 2); sg.translate(e + 0.032, 2.7, -(d.a + d.b) / 2); add('out', 'sign', sg); box('out', 'sill', e, e + 0.4, d.a - 0.1, d.b + 0.1, -0.02, 0.06);

@@ -12,6 +12,13 @@ Every picture is a render of the model on [the live page](https://danielvaughan.
 ![The street front: the company sign over the door to the courtyard](images/listing/01-front.jpg)
 
 **The street front.** The door from the cobbled courtyard, under the company's sign, with a cast-iron lamp post.
+The brick is darkened by a century of coal soot, as Ancoats mills were before they were cleaned, and the sashes are
+painted dark under segmental brick arches.
+
+![The street gable: the old taking-in doors over the entrance and the lifting beam](images/listing/20-street-gable.jpg)
+
+**The street gable.** The mill's old taking-in doors, one above another over the entrance, boarded and fixed shut since
+the offices came, with the timber lifting beam and its hook under the apex.
 
 ![The south front from the garden, golden hour](images/listing/02-garden.jpg)
 
