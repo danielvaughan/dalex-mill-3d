@@ -57,6 +57,7 @@ const MATERIALS = {
   dado: () => new THREE.MeshStandardMaterial({ color: 0x2f4a33, roughness: 0.6 }),
   screen: () => new THREE.MeshStandardMaterial({ color: 0x0b1410, roughness: 0.15, emissive: 0x1d3a2c, emissiveIntensity: 0.6 }),
   lawn2: () => tex(TEX.lawn, { color: 0xc9e4a4 }), grass: () => tex(TEX.lawn, { color: 0x8a9a70, roughness: 1 }),
+  bluebrick: () => tex(TEX.brick, { color: 0x4a4e66 }),
   brick2: () => tex(TEX.brick, { color: 0xb8a89a }), kerb: () => new THREE.MeshStandardMaterial({ color: 0x8d8a84, roughness: 0.9 }),
   flowers: () => new THREE.MeshStandardMaterial({ map: TEX.flowers.map, roughness: 0.9 }), dock: () => new THREE.MeshStandardMaterial({ color: 0xd9a60d, roughness: 0.4 }),
   sign: () => new THREE.MeshStandardMaterial({ map: TEX.sign.map, roughness: 0.6 }), lantern: () => new THREE.MeshStandardMaterial({ color: 0x1a1a1a, emissive: 0xffd08a, emissiveIntensity: 0 }),
@@ -141,6 +142,7 @@ for (let f = 0; f < B.floors; f++) {
   wall(L, 'brick', 'y', -T, 0, 0, D, z, z1, ops('w'));
   wall(L, 'brick', 'y', W, W + T, 0, D, z, z1, ops('e'));
   for (const face of ['s', 'n', 'w', 'e']) for (const o of ops(face)) { windowFrame(L, face, o, o.z1 - o.z0 < 2.3 && o.z0 === z); if (o.arch) archHead(L, face, o); }
+  for (const w of mill.windows.filter((w) => w.floor === f && !w.arch)) segHead(L, w.face, { a: w.a, b: w.b, z1: z + w.z1 });
   // ceiling timbers: beams across the building, under the slab above
   const zc = z + B.ceiling;
   for (let x = 1.6; x < W; x += 2.2) box(`beams${f}`, 'timber', x - 0.1, x + 0.1, 0, D, zc - 0.28, zc);   // lifted off with the floor above
@@ -217,6 +219,10 @@ function windowFrame(L, face, o, isDoor) {
   b(o.a - 0.08, o.b + 0.08, out[0], out[1], o.z0 - 0.1, o.z0, 'sill');
 }
 
+// a blue-brick plinth band round the base (ancoats-mill-exterior)
+box('f0', 'bluebrick', -T - 0.015, W + T + 0.015, -T - 0.015, -T, 0, 0.45); box('f0', 'bluebrick', -T - 0.015, W + T + 0.015, D + T, D + T + 0.015, 0, 0.45);
+box('f0', 'bluebrick', -T - 0.015, -T, -T, D + T, 0, 0.45); box('f0', 'bluebrick', W + T, W + T + 0.015, -T, mill.street_door.a, 0, 0.45); box('f0', 'bluebrick', W + T, W + T + 0.015, mill.street_door.b, D + T, 0, 0.45);   // stopped at the street door
+
 // the roof: Welsh slate in two pitches, the ridge west-east, brick gables, a chimney stack and the well's lantern
 {
   const rise = B.roof_rise, y0 = -T - 0.3, y1 = D + T + 0.3, ym = (y0 + y1) / 2, run = ym - y0, len = Math.hypot(run, rise), ang = Math.atan2(rise, run);
@@ -242,7 +248,8 @@ function windowFrame(L, face, o, isDoor) {
     const g = new THREE.CylinderGeometry(0.06, 0.06, xb - xa, 12, 1, false, 0, Math.PI); g.rotateZ(Math.PI / 2); g.rotateX(Math.PI); g.translate(W / 2, TOP + 0.02, -gy); add('roof', 'iron', g);
     for (const px of [-T + 0.25, W + T - 0.25]) {
       const d = new THREE.CylinderGeometry(0.04, 0.04, TOP, 10); d.translate(px, TOP / 2, -py); add('out', 'iron', d);
-      box('out', 'iron', px - 0.12, px + 0.12, py - 0.08, py + 0.08, TOP - 0.35, TOP - 0.05);
+      const hh = new THREE.CylinderGeometry(0.19, 0.08, 0.3, 4); hh.rotateY(Math.PI / 4); hh.translate(px, TOP - 0.2, -py); add('out', 'iron', hh);   // a tapered hopper head
+      for (let zb = 1.2; zb < TOP - 0.5; zb += 1.8) box('out', 'iron', px - 0.06, px + 0.06, py - 0.05, py + 0.05, zb, zb + 0.05);   // pipe brackets
       box('out', 'iron', px - 0.06, px + 0.06, py - 0.06, py + 0.06, 0, 0.12);
     }
   }
@@ -253,8 +260,22 @@ function windowFrame(L, face, o, isDoor) {
     add('roof', 'brick', g);
   }
   box('roof', 'brick', 11.6, 12.4, 2.0, 2.8, TOP + 1.2, TOP + rise + 1.2);   // the chimney stack
+  for (const [k, e] of [[0, 0.03], [1, 0.06]]) box('roof', 'brick', 11.6 - e, 12.4 + e, 2.0 - e, 2.8 + e, TOP + rise + 0.95 + k * 0.075, TOP + rise + 1.025 + k * 0.075);   // corbelled courses under the cap
   box('roof', 'coping', 11.55, 12.45, 1.95, 2.85, TOP + rise + 1.2, TOP + rise + 1.3);
   for (const px of [11.8, 12.2]) { const g = new THREE.CylinderGeometry(0.11, 0.14, 0.6, 14); g.translate(px, TOP + rise + 1.6, -2.4); add('roof', 'pot', g); }
+}
+
+// a segmental brick arch over a rectangular window: rise a span/8, a ring two courses deep, proud of the face, brick
+// filling under it down to the frame's flat head (ancoats-mill-exterior; the Ancoats photographs of Jersey Street)
+function segHead(L, face, o) {
+  const sp = o.b - o.a, h = sp / 8, R = (sp * sp / 4 + h * h) / (2 * h), cx = (o.a + o.b) / 2, zc = o.z1 + h - R, t = 0.15;
+  const th = Math.asin((R - h) / R), sh = new THREE.Shape();
+  sh.moveTo(cx + R * Math.cos(th), zc + R * Math.sin(th)); sh.absarc(cx, zc, R, th, Math.PI - th, false);
+  sh.lineTo(cx - (R + t) * Math.cos(th), zc + (R + t) * Math.sin(th)); sh.absarc(cx, zc, R + t, Math.PI - th, th, true); sh.closePath();
+  const [ra, rb] = { s: [-T - 0.015, -T + 0.01], n: [D + T - 0.01, D + T + 0.015], w: [-T - 0.015, -T + 0.01], e: [W + T - 0.01, W + T + 0.015] }[face];
+  const g = new THREE.ExtrudeGeometry(sh, { depth: rb - ra, bevelEnabled: false, curveSegments: 12 });
+  if (face === 's' || face === 'n') g.translate(0, 0, -rb); else { g.rotateY(Math.PI / 2); g.translate(ra, 0, 0); }
+  add(L, 'gauged', g);
 }
 
 // an arched head: brick spandrels fill the corners above a semicircle through the wall, a gauged-brick arch ring
@@ -287,7 +308,7 @@ const cellAt = (f, x, y) => cells.find((c) => c.floor === f && x > c.x0 - 1e-3 &
 const doorsOn = [];   // { floor, axis, at, a, b } door openings, for the skirting to stop at
 for (const p of mill.partitions) for (const o of p.openings) if (o.z0 === 0) doorsOn.push({ floor: p.floor, axis: p.axis, at: p.at, a: o.a, b: o.b });
 doorsOn.push({ floor: 0, axis: 'y', at: W + T / 2, a: mill.street_door.a, b: mill.street_door.b });
-// door leaves, each in its plan style, standing open into the smaller of the two spaces it joins
+// door leaves, each in its plan style, standing open into the smaller of the two spaces it joins (or the larger, ':out')
 const LEAF = { panel: 'paint', plank: 'plank', frosted: 'paint', glazed: 'paint', white: 'frame' };
 function leaf(L, style, hx, hy, ang, w, z0, z1) {   // a leaf of width w hinged at (hx, hy), turned ang from plan +x
   const parts = [[0, w, 0, z1 - z0, LEAF[style] || 'paint', 0.045]];
@@ -305,7 +326,8 @@ for (const p of mill.partitions) for (const o of p.openings) {
   if (!o.kind.includes('door')) continue;
   const style = o.kind.split(':')[1] || 'panel', z = p.floor * ST, h = PT / 2, L = `f${p.floor}`;
   const side = (sgn) => (p.axis === 'x' ? cellAt(p.floor, (o.a + o.b) / 2, p.at + sgn * 0.3) : cellAt(p.floor, p.at + sgn * 0.3, (o.a + o.b) / 2));
-  const lo = side(-1), hi = side(1), into = !lo ? 1 : !hi ? -1 : lo.w * lo.d < hi.w * hi.d ? -1 : 1;
+  const lo = side(-1), hi = side(1), smaller = !lo ? 1 : !hi ? -1 : lo.w * lo.d < hi.w * hi.d ? -1 : 1;
+  const into = o.kind.endsWith(':out') ? -smaller : smaller;   // ':out' opens into the larger space (a toilet's door, the meeting room's)
   const leaves = o.kind.startsWith('double') ? [[o.a, 1], [o.b, -1]] : [[o.a, 1]], lw = (o.b - o.a) / leaves.length;
   for (const [u, dir] of leaves) {   // turned 80 degrees into the room
     const t = 80 * Math.PI / 180;
@@ -340,6 +362,10 @@ const pendants = [];
 for (const r of mill.rooms) {
   const z = r.floor * ST + B.ceiling, L = `f${r.floor}`, long = Math.max(r.w, r.d) > 5.5;
   const pts = long ? (r.w > r.d ? [[r.x0 + r.w * 0.28, r.y0 + r.d / 2], [r.x0 + r.w * 0.72, r.y0 + r.d / 2]] : [[r.x0 + r.w / 2, r.y0 + r.d * 0.28], [r.x0 + r.w / 2, r.y0 + r.d * 0.72]]) : [[r.x0 + r.w / 2, r.y0 + r.d / 2]];
+  if (r.id.startsWith('wc-')) {   // a toilet has a flush opal ceiling light (office-washroom-1980s)
+    const x = r.x0 + r.w * 0.62, y = r.y0 + r.d * 0.85, g = new THREE.CylinderGeometry(0.14, 0.15, 0.08, 20);   // over the door end g.translate(x, z - 0.04, -y); add(L, 'opal', g);
+    pendants.push({ floor: r.floor, room: r, x, y, z: z - 0.2 }); continue;
+  }
   for (const [x, y] of pts) {
     const drop = 0.75, g = new THREE.CylinderGeometry(0.004, 0.004, drop, 6); g.translate(x, z - drop / 2, -y); add(L, 'iron', g);
     const rose = new THREE.CylinderGeometry(0.05, 0.05, 0.02, 16); rose.translate(x, z - 0.01, -y); add(L, 'frame', rose);
@@ -420,8 +446,10 @@ for (let f = 1; f < B.floors; f++) {
   // the company sign over the street door and a stone step (the courtyard paintings); a cast-iron lamp post
   { const e = W + T, d = mill.street_door; box('out', 'coping', e, e + 0.03, d.a - 0.45, d.b + 0.45, 2.42, 2.98);
     const sg = new THREE.PlaneGeometry(d.b - d.a + 0.8, 0.5); sg.rotateY(Math.PI / 2); sg.translate(e + 0.032, 2.7, -(d.a + d.b) / 2); add('out', 'sign', sg); box('out', 'sill', e, e + 0.4, d.a - 0.1, d.b + 0.1, -0.02, 0.06);
-    const lp = new THREE.CylinderGeometry(0.05, 0.08, 3.6, 10); lp.translate(e + 3.2, 1.8, -(d.a - 2.5)); add('out', 'iron', lp);
-    box('out', 'lantern', e + 3.0, e + 3.4, d.a - 2.7, d.a - 2.3, 3.6, 4.1); }
+    const lp = new THREE.CylinderGeometry(0.06, 0.1, 4.6, 10); lp.translate(e + 3.2, 2.3, -(d.a - 2.5)); add('out', 'iron', lp);   // a slim cast-iron column
+    const bs = new THREE.CylinderGeometry(0.16, 0.2, 0.5, 10); bs.translate(e + 3.2, 0.25, -(d.a - 2.5)); add('out', 'iron', bs);
+    box('out', 'iron', e + 2.55, e + 3.22, d.a - 2.53, d.a - 2.47, 4.4, 4.46);   // the bracket arm over the courtyard
+    box('out', 'iron', e + 2.45, e + 2.75, d.a - 2.65, d.a - 2.35, 4.32, 4.36); box('out', 'lantern', e + 2.48, e + 2.72, d.a - 2.62, d.a - 2.38, 3.95, 4.32); }
   // the wider town: terraces and mills beyond, their rooflines at different heights
   for (const [x0, x1, y0, y1, h] of [[-58, -34, -40, 25, 8], [-20, 40, -50, -30, 11], [32, 44, -14, 30, 13], [-30, 40, 22, 34, 15], [44, 60, -40, 40, 10]]) {
     box('out', 'brick2', x0, x1, y0, y1, 0, h); box('out', 'slate', x0 - 0.3, x1 + 0.3, y0 - 0.3, y1 + 0.3, h, h + 0.25);

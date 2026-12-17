@@ -26,9 +26,11 @@ festoon of bulbs, and the arched windows of the first-floor meeting room.
 
 ![Production, the programmers' room, looking north-west](images/listing/03-production.jpg)
 
-**Production**, 8.0 x 9.0 m. The programmers' room: four tall windows to the west, desks with their computers and
-monitors, the milestone board, a play-test corner with a television and a beanbag, the hi-fi, and the stair to the
-first floor.
+**Production**, 8.0 x 9.0 m. The programmers' room: four tall windows to the west and a desk for each of its six
+people, with their computers and monitors: two at the front, the producer's desk facing down the room in front of the
+milestone board, the play-tester's by the window beside the television and beanbag, a test bench and a gate desk at the
+back. A printer and the filing cabinet stand on the south wall; the hi-fi and the stair to the first floor are at the
+back.
 
 ![Production, looking across to the stair and the pinboards](images/listing/04-production-stair.jpg)
 
@@ -59,6 +61,11 @@ windows to the garden, with an overhead projector and a whiteboard easel.
 **Audio room**, 4.95 x 4.75 m. The hi-fi, a record cabinet, a mixer, a synthesiser on its stand and the cassette
 rack.
 
+![The ladies' toilet off the first-floor lobby, from above](images/listing/18-ladies.jpg)
+
+**Ladies' toilet**, 1.3 x 1.2 m, off the first-floor lobby: a close-coupled WC, a pedestal basin with a tiled
+splashback, a mirror, a water heater, a roller towel and an extractor fan.
+
 ## Second floor
 
 ![Accounts, with its pedestal desk and filing cabinets](images/listing/10-accounts.jpg)
@@ -78,6 +85,11 @@ lamp table and a bookcase.
 
 **Management landing.** The top of the stair, a runner, a visitors' bench, a palm and the umbrella stand.
 
+![The gents' toilet and shower off the second-floor lobby, from above](images/listing/19-gents-shower.jpg)
+
+**Gents' toilet and shower**, 2.15 x 1.2 m, off the second-floor lobby: a WC, a basin, a tiled shower with an electric
+shower and a curtain.
+
 ## Floor plans
 
 ![Ground floor plan, from above](images/listing/15-plan-ground.jpg)
@@ -87,12 +99,12 @@ lamp table and a bookcase.
 ![First floor plan, from above](images/listing/16-plan-first.jpg)
 
 **First floor.** The assets landing and the stair (north-west), the meeting room (south-west), the art office
-(north-east), the audio room (south-east).
+(north-east), the audio room (south-east), the ladies' toilet at the end of the lobby.
 
 ![Second floor plan, from above](images/listing/17-plan-second.jpg)
 
 **Second floor.** The management landing (north-west), the founder's office (south-west), accounts (north-east), the
-light well, commissioning and design (south-east).
+light well, commissioning and design (south-east), the gents' toilet and shower at the end of the lobby.
 
 Sizes are internal, from the studio's floor plan. Where the plan marks a size as a judgement, the model uses it as it
 is.

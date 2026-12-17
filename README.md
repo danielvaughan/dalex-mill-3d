@@ -15,7 +15,7 @@ the walled garden, built with [three.js](https://threejs.org/).
 ![The mill from the walled garden in the golden hour](docs/images/mill-outside.jpg)
 
 Dalex Software is a fictional 1987 software studio that makes ZX Spectrum games. This is its building, furnished but with
-nobody in it, so you can see how the rooms fit together. **[See it as an estate agent's listing](docs/listing.md)**: 17
+nobody in it, so you can see how the rooms fit together. **[See it as an estate agent's listing](docs/listing.md)**: 19
 pictures, from the street to the floor plans.
 
 ## What you can do
@@ -37,13 +37,13 @@ pictures, from the street to the floor plans.
 | Floor | Rooms |
 | --- | --- |
 | Ground | Production (the programmers' room), the Break room, Dalex Press (the book office) |
-| First | The Assets landing, the Art office, the Audio room, the Meeting room |
-| Second | The Management landing, Accounts, Commissioning and design, the Founder's office, a light well |
+| First | The Assets landing, the Art office, the Audio room, the Meeting room, the ladies' toilet |
+| Second | The Management landing, Accounts, Commissioning and design, the Founder's office, a light well, the gents' toilet and shower |
 | Outside | The courtyard and the street door, the alley, the walled garden with its lawn and shed |
 
-There are 199 pieces of furniture and equipment, each at the size and in the place the studio's floor plan gives it:
+There are 225 pieces of furniture and equipment, each at the size and in the place the studio's floor plan gives it:
 desks, chairs, telephones, filing cabinets, bookshelves, Spectrum +2s and portable TVs, the hi-fi, the tea point, the
-easels and the pinboards. Each is drawn from the studio's reference sheets for that kind of object (`refs` in
+easels and the pinboards, and the two toilets' fittings. Each is drawn from the studio's reference sheets for that kind of object (`refs` in
 `data/mill.json`), at its measured size, and none overlaps another. The building has its doors, skirting, sockets,
 switches, pendant lights, radiators, the old steam pipes, gutters and downpipes, and a glazed lantern over the light
 well.
@@ -73,7 +73,7 @@ Nothing is a downloaded model or a photograph. The browser builds the whole mill
   faces. Positions are in metres from the south-west inside corner of the ground floor, x east, y north, z up.
 - **`src/main.js`** turns it into geometry: walls with their window and door openings cut out, floor slabs with the
   stairwell cut through, ceiling beams, the slate roof, glazing bars and sills. It merges everything into one mesh
-  per material and per floor, so the whole mill draws in about 850 calls with its shadows, and lifting a floor off is one switch.
+  per material and per floor, so the whole mill draws in about 900 calls with its shadows, and lifting a floor off is one switch.
 - **`src/items.js`** makes each item from its shape (`mesh`): a desk is a top, a pedestal of drawers and a modesty
   panel; a swivel chair a seat, a back and a five-star base; a monitor a cased tube with its glass facing the way the
   item faces; a bookshelf bays of books in random colours (the same on every load). Each shape follows the reference

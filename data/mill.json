@@ -609,23 +609,255 @@
      ]
     },
     {
+     "no": "G36",
+     "name": "Producer's desk",
+     "kind": "box",
+     "cat": "other",
+     "x": 3.2,
+     "y": 5.9,
+     "z0": 0,
+     "faces": "s",
+     "w": 1.6,
+     "d": 0.8,
+     "h": 0.72,
+     "mesh": "desk",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:office-desk"
+     ]
+    },
+    {
+     "no": "G36c",
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 3.2,
+     "y": 6.62,
+     "z0": 0,
+     "faces": "s",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9,
+     "mesh": "swivel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:swivel-chair"
+     ]
+    },
+    {
+     "no": "G36p",
+     "name": "PCW-type word processor",
+     "kind": "box",
+     "cat": "other",
+     "x": 2.8,
+     "y": 5.72,
+     "z0": 0.72,
+     "faces": "n",
+     "w": 0.405,
+     "d": 0.32,
+     "h": 0.345,
+     "mesh": "pcw",
+     "on": "G36",
+     "added": true,
+     "refs": [
+      "period:pcw-8256",
+      "prop:pcw-8256"
+     ]
+    },
+    {
+     "no": "G36k",
+     "name": "Keyboard",
+     "kind": "box",
+     "cat": "other",
+     "x": 2.85,
+     "y": 6.1,
+     "z0": 0.72,
+     "faces": "n",
+     "w": 0.355,
+     "d": 0.15,
+     "h": 0.03,
+     "mesh": "pcw-keyboard",
+     "on": "G36",
+     "added": true,
+     "refs": [
+      "period:pcw-8256"
+     ]
+    },
+    {
      "no": "T20",
      "name": "Answering telephone",
      "kind": "box",
      "cat": "other",
-     "x": 4.45,
-     "y": 8.75,
-     "z0": 0.6,
-     "faces": "s",
+     "x": 3.75,
+     "y": 6.08,
+     "z0": 0.72,
+     "faces": "n",
      "w": 0.33,
      "d": 0.21,
      "h": 0.07,
      "mesh": "answering-phone",
-     "on": "G21",
+     "on": "G36",
      "added": true,
      "refs": [
       "prop:answering-telephone",
       "period:office-telephone-1987"
+     ]
+    },
+    {
+     "no": "G37",
+     "name": "Play-tester's desk",
+     "kind": "box",
+     "cat": "other",
+     "x": 1.25,
+     "y": 4.3,
+     "z0": 0,
+     "faces": "n",
+     "w": 1.5,
+     "d": 0.75,
+     "h": 0.72,
+     "mesh": "desk",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:office-desk"
+     ]
+    },
+    {
+     "no": "G37c",
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 1.25,
+     "y": 3.55,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9,
+     "mesh": "swivel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:swivel-chair"
+     ]
+    },
+    {
+     "no": "G37m",
+     "name": "Colour monitor",
+     "kind": "box",
+     "cat": "other",
+     "x": 1.45,
+     "y": 4.5,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.352,
+     "d": 0.415,
+     "h": 0.3,
+     "mesh": "monitor",
+     "on": "G37",
+     "added": true,
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
+    },
+    {
+     "no": "G37p",
+     "name": "Spectrum +2",
+     "kind": "box",
+     "cat": "other",
+     "x": 1.25,
+     "y": 4.1,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.439,
+     "d": 0.174,
+     "h": 0.056,
+     "mesh": "plus2",
+     "on": "G37",
+     "added": true,
+     "refs": [
+      "period:zx-spectrum-plus2",
+      "prop:zx-spectrum-plus2"
+     ]
+    },
+    {
+     "no": "G37t",
+     "name": "Data recorder and tapes",
+     "kind": "box",
+     "cat": "other",
+     "x": 0.75,
+     "y": 4.45,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.14,
+     "d": 0.25,
+     "h": 0.1,
+     "mesh": "tapes",
+     "on": "G37",
+     "added": true,
+     "refs": [
+      "period:cassette-case",
+      "period:data-recorder"
+     ]
+    },
+    {
+     "no": "G38",
+     "name": "Low drawer cabinet",
+     "kind": "box",
+     "cat": "other",
+     "x": 2.95,
+     "y": 0.25,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.8,
+     "d": 0.45,
+     "h": 0.7,
+     "mesh": "drawers",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-storage-1980s"
+     ]
+    },
+    {
+     "no": "G38p",
+     "name": "Dot-matrix printer",
+     "kind": "box",
+     "cat": "other",
+     "x": 3.08,
+     "y": 0.25,
+     "z0": 0.7,
+     "faces": "n",
+     "w": 0.42,
+     "d": 0.347,
+     "h": 0.1,
+     "mesh": "printer",
+     "on": "G38",
+     "added": true,
+     "refs": [
+      "period:dot-matrix-printer"
+     ]
+    },
+    {
+     "no": "G39",
+     "name": "4-drawer filing cabinet",
+     "kind": "box",
+     "cat": "other",
+     "x": 5.05,
+     "y": 0.33,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.47,
+     "d": 0.62,
+     "h": 1.32,
+     "mesh": "filing",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:filing-cabinet"
      ]
     },
     {
@@ -1924,13 +2156,14 @@
      "name": "Houseplant",
      "kind": "round",
      "cat": "plant",
-     "x": 8.0,
-     "y": 1.2,
+     "x": 7.95,
+     "y": 3.25,
      "z0": 0.0,
      "faces": "",
      "w": 0.5,
      "d": 0.5,
      "h": 0.9,
+     "fixed": "stood in the new ladies' toilet doorway (ADR-0111); still by the Audio door",
      "mesh": "rubber-plant",
      "refs": [
       "period:office-houseplants-1980s"
@@ -2243,6 +2476,25 @@
      "refs": [
       "period:zx-spectrum-plus2",
       "prop:zx-spectrum-plus2"
+     ]
+    },
+    {
+     "no": "A20",
+     "name": "Drafting stool",
+     "kind": "box",
+     "cat": "other",
+     "x": 9.8,
+     "y": 5.85,
+     "z0": 0,
+     "faces": "w",
+     "w": 0.4,
+     "d": 0.4,
+     "h": 0.65,
+     "mesh": "stool",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:drafting-stool"
      ]
     },
     {
@@ -3764,6 +4016,283 @@
     }
    ],
    "openings": []
+  },
+  {
+   "id": "wc-first",
+   "name": "Toilet (ladies)",
+   "floor": 1,
+   "x0": 7.0,
+   "y0": 0.0,
+   "w": 1.3,
+   "d": 1.2,
+   "h": 3.2,
+   "items": [
+    {
+     "no": "W1",
+     "name": "WC",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.35,
+     "y": 0.42,
+     "z0": 0,
+     "faces": "e",
+     "w": 0.4,
+     "d": 0.7,
+     "h": 0.8,
+     "mesh": "wc",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "W2",
+     "name": "Wash basin",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.98,
+     "y": 0.21,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.5,
+     "d": 0.4,
+     "h": 0.85,
+     "mesh": "basin",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "W3",
+     "name": "Mirror",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.98,
+     "y": 0.01,
+     "z0": 1.15,
+     "faces": "n",
+     "w": 0.35,
+     "d": 0.02,
+     "h": 0.45,
+     "mesh": "mirror",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "W4",
+     "name": "Water heater",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.24,
+     "y": 0.45,
+     "z0": 1.0,
+     "faces": "w",
+     "w": 0.18,
+     "d": 0.12,
+     "h": 0.3,
+     "mesh": "water-heater",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s",
+      "period:kitchenette-1980s"
+     ]
+    },
+    {
+     "no": "W5",
+     "name": "Roller towel",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.24,
+     "y": 0.75,
+     "z0": 1.0,
+     "faces": "w",
+     "w": 0.3,
+     "d": 0.12,
+     "h": 0.6,
+     "mesh": "towel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "W6",
+     "name": "Extractor fan",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.3,
+     "y": 0.025,
+     "z0": 2.55,
+     "faces": "n",
+     "w": 0.2,
+     "d": 0.05,
+     "h": 0.2,
+     "mesh": "extractor",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s",
+      "period:office-electrics-1987"
+     ]
+    }
+   ],
+   "openings": []
+  },
+  {
+   "id": "wc-second",
+   "name": "Toilet and shower (gents)",
+   "floor": 2,
+   "x0": 6.15,
+   "y0": 0.0,
+   "w": 2.15,
+   "d": 1.2,
+   "h": 3.2,
+   "items": [
+    {
+     "no": "X1",
+     "name": "Shower",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.9,
+     "y": 0.4,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.8,
+     "d": 0.8,
+     "h": 2.0,
+     "mesh": "shower",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "X2",
+     "name": "WC",
+     "kind": "box",
+     "cat": "other",
+     "x": 6.5,
+     "y": 0.42,
+     "z0": 0,
+     "faces": "e",
+     "w": 0.4,
+     "d": 0.7,
+     "h": 0.8,
+     "mesh": "wc",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "X3",
+     "name": "Wash basin",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.1,
+     "y": 0.21,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.5,
+     "d": 0.4,
+     "h": 0.85,
+     "mesh": "basin",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "X4",
+     "name": "Mirror",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.1,
+     "y": 0.01,
+     "z0": 1.15,
+     "faces": "n",
+     "w": 0.35,
+     "d": 0.02,
+     "h": 0.45,
+     "mesh": "mirror",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "X5",
+     "name": "Water heater",
+     "kind": "box",
+     "cat": "other",
+     "x": 6.8,
+     "y": 0.06,
+     "z0": 1.0,
+     "faces": "n",
+     "w": 0.18,
+     "d": 0.12,
+     "h": 0.3,
+     "mesh": "water-heater",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s",
+      "period:kitchenette-1980s"
+     ]
+    },
+    {
+     "no": "X6",
+     "name": "Roller towel",
+     "kind": "box",
+     "cat": "other",
+     "x": 6.21,
+     "y": 0.95,
+     "z0": 1.0,
+     "faces": "e",
+     "w": 0.3,
+     "d": 0.12,
+     "h": 0.6,
+     "mesh": "towel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s"
+     ]
+    },
+    {
+     "no": "X7",
+     "name": "Extractor fan",
+     "kind": "box",
+     "cat": "other",
+     "x": 6.5,
+     "y": 0.025,
+     "z0": 2.55,
+     "faces": "n",
+     "w": 0.2,
+     "d": 0.05,
+     "h": 0.2,
+     "mesh": "extractor",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:office-washroom-1980s",
+      "period:office-electrics-1987"
+     ]
+    }
+   ],
+   "openings": []
   }
  ],
  "areas": [
@@ -3771,17 +4300,17 @@
    "name": "Assets lobby",
    "floor": 1,
    "x0": 7.0,
-   "y0": 0.0,
+   "y0": 1.35,
    "w": 1.3,
-   "d": 4.4
+   "d": 3.05
   },
   {
    "name": "Management lobby",
    "floor": 2,
    "x0": 6.15,
-   "y0": 0.0,
+   "y0": 1.35,
    "w": 2.15,
-   "d": 3.9
+   "d": 2.55
   }
  ],
  "light_well": {
@@ -3883,7 +4412,7 @@
      "b": 2.8,
      "z0": 0,
      "z1": 2.2,
-     "kind": "double door:white"
+     "kind": "double door:white:out"
     }
    ]
   },
@@ -3964,6 +4493,38 @@
    "from": 0.0,
    "to": 3.9,
    "openings": []
+  },
+  {
+   "floor": 1,
+   "axis": "x",
+   "at": 1.275,
+   "from": 6.925,
+   "to": 8.375,
+   "openings": [
+    {
+     "a": 7.55,
+     "b": 8.25,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door:panel:out"
+    }
+   ]
+  },
+  {
+   "floor": 2,
+   "axis": "x",
+   "at": 1.275,
+   "from": 6.075,
+   "to": 8.375,
+   "openings": [
+    {
+     "a": 6.9,
+     "b": 7.6,
+     "z0": 0,
+     "z1": 2.05,
+     "kind": "door:panel:out"
+    }
+   ]
   }
  ],
  "windows": [

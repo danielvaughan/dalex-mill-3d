@@ -330,6 +330,49 @@ S['card-index'] = (m, it, r) => { const { w, d, h } = it; for (const cx of [-w /
 S['game-boxes'] = (m, it, r) => { const { w, d } = it; for (let k = 0; k < 4; k++) { const z = k * 0.075; m.box(pick(r, ['#1a3a8a', '#c33', '#111', '#2a7a3a', '#e8b13a']), -w / 2 + r() * 0.02, w / 2 - r() * 0.02, -d / 2, d / 2, z, z + 0.07); STRIPE.forEach((s, j) => m.box(s, -w / 2 + 0.03 + j * 0.02, -w / 2 + 0.05 + j * 0.02, d / 2, d / 2 + 0.002, z + 0.01, z + 0.06)); } };
 S['adding-machine'] = (m, it) => { const { w, d, h } = it; m.tilt('#cfc8b6', 0, 0, h * 0.4, w, d, h * 0.8, -8); for (let row = 0; row < 4; row++) for (let k = 0; k < 4; k++) m.box('#3a3a3a', -0.06 + k * 0.03, -0.04 + k * 0.03, d / 2 - 0.05 - row * 0.03, d / 2 - 0.03 - row * 0.03, h * 0.65, h * 0.78); m.cyl(C.paper, 0, -d / 2 + 0.04, 0.035, h * 0.8, h * 0.8 + 0.06, 12); };
 S['proof-card'] = (m) => { m.tilt('#f6f2e4', 0, 0, 0.105, 0.148, 0.002, 0.21, 14); for (let l = 0; l < 9; l++) m.box('#9a968e', -0.06, 0.03, 0.002 - l * 0.004, 0.004 - l * 0.004, 0.03 + l * 0.018, 0.033 + l * 0.018); m.box(C.dark, -0.06, 0.06, -0.06, -0.04, 0, 0.03); };
+S.printer = (m, it) => {   // a 9-pin dot-matrix printer, 420 x 347 x 100: beige case, smoked lid, platen knob, fanfold paper (dot-matrix-printer)
+  const { w, d, h } = it;
+  m.box('#cfc6ae', -w / 2, w / 2, -d / 2, d / 2, 0, h); m.tilt('#5a5550', 0, -d / 2 + 0.11, h + 0.02, w - 0.06, 0.2, 0.01, 12);
+  const k = new THREE.CylinderGeometry(0.022, 0.022, 0.03, 12); k.rotateZ(Math.PI / 2); m.geo('#3a3a3a', k, w / 2 + 0.015, -0.02, h * 0.7);
+  m.tilt(C.paper, 0, -d / 2 + 0.05, h + 0.09, 0.24, 0.002, 0.18, -15);
+  for (let k2 = 0; k2 < 8; k2++) m.box(k2 % 2 ? C.paper : '#e6e0cf', -w / 2 - 0.29, -w / 2 - 0.05, -0.15, 0.13, k2 * 0.012, k2 * 0.012 + 0.011);   // the fanfold stack beside it
+};
+// ---------------------------------------------------------------- the toilets (office-washroom-1980s)
+function tiles(m, x0, x1, y, z0, z1, alongX = true) {   // white 152 mm tiles with grey grout on a wall face (y, or x when !alongX)
+  const T = '#f1f0ea', G = '#b9b6ad';
+  if (alongX) { m.box(T, x0, x1, y, y + 0.008, z0, z1); for (let z = z0 + 0.152; z < z1; z += 0.152) m.box(G, x0, x1, y + 0.008, y + 0.009, z - 0.002, z); for (let x = x0 + 0.152; x < x1; x += 0.152) m.box(G, x - 0.002, x, y + 0.008, y + 0.009, z0, z1); }
+  else { m.box(T, y - 0.008, y, x0, x1, z0, z1); for (let z = z0 + 0.152; z < z1; z += 0.152) m.box(G, y - 0.009, y - 0.008, x0, x1, z - 0.002, z); for (let x = x0 + 0.152; x < x1; x += 0.152) m.box(G, y - 0.009, y - 0.008, x - 0.002, x, z0, z1); }
+}
+S.wc = (m, it) => {   // close-coupled pan and cistern in white vitreous china, a black seat, the roll holder beside it
+  const { w, d } = it, y0 = -d / 2, china = '#f4f3ee';
+  m.box(china, -w / 2 + 0.02, w / 2 - 0.02, y0, y0 + 0.17, 0.4, 0.78); m.box(china, -w / 2, w / 2, y0 - 0.005, y0 + 0.18, 0.78, 0.8);
+  m.box(C.chrome, w / 2 - 0.08, w / 2 - 0.02, y0 + 0.17, y0 + 0.19, 0.7, 0.715);
+  m.cyl(china, 0, y0 + 0.3, 0.12, 0, 0.36, 18, 0.1); const bowl = new THREE.CylinderGeometry(0.18, 0.15, 0.06, 24); bowl.scale(1, 1, 1.3); m.geo(china, bowl, 0, y0 + 0.43, 0.35);
+  const seat = new THREE.TorusGeometry(0.15, 0.025, 6, 24); seat.rotateX(Math.PI / 2); seat.scale(1, 1, 1.25); m.geo('#1c1c1c', seat, 0, y0 + 0.44, 0.405);
+  m.box('#1c1c1c', -w / 2 + 0.03, w / 2 - 0.03, y0 + 0.16, y0 + 0.2, 0.4, 0.75);   // the lid, raised against the cistern
+  m.cyl(C.chrome, -w / 2 - 0.12, y0 + 0.02, 0.012, 0.6, 0.62, 8); m.cyl(C.paper, -w / 2 - 0.12, y0 + 0.09, 0.055, 0.56, 0.66, 14);
+};
+S.basin = (m, it) => {   // a pedestal wash basin, rim at 850 mm, two chrome pillar taps, a tiled splashback
+  const { w, d, h } = it, y0 = -d / 2, china = '#f4f3ee';
+  m.cyl(china, 0, y0 + 0.14, 0.09, 0, h - 0.12, 16, 0.07);
+  m.box(china, -w / 2, w / 2, y0, d / 2, h - 0.14, h); m.box('#d8d7d0', -w / 2 + 0.05, w / 2 - 0.05, y0 + 0.1, d / 2 - 0.05, h - 0.002, h + 0.001);
+  for (const x of [-0.1, 0.1]) { m.cyl(C.chrome, x, y0 + 0.05, 0.012, h, h + 0.09, 8); m.cyl(x < 0 ? '#c33' : '#36c', x, y0 + 0.05, 0.02, h + 0.09, h + 0.11, 8); }
+  m.box('#e9e2c8', 0.12, 0.2, y0 + 0.1, y0 + 0.16, h, h + 0.02);   // soap
+  tiles(m, -w / 2 - 0.1, w / 2 + 0.1, y0 - 0.008, h - 0.1, h + 0.36);
+};
+S.mirror = (m, it) => { const { w, d, h } = it; m.box(C.chrome, -w / 2, w / 2, -d / 2, d / 2, 0, h); m.box('#aebfc6', -w / 2 + 0.015, w / 2 - 0.015, d / 2, d / 2 + 0.002, 0.015, h - 0.015); };
+S['water-heater'] = (m, it) => { const { w, d, h } = it; m.box('#f2f0ea', -w / 2, w / 2, -d / 2, d / 2, 0, h); m.box('#9a9890', -w / 2 + 0.03, w / 2 - 0.03, d / 2, d / 2 + 0.003, h - 0.08, h - 0.05); m.box(C.chrome, -0.008, 0.008, 0, d / 2 + 0.12, -0.02, 0); };
+S.towel = (m, it) => { const { w, d, h } = it; m.box('#f2f0ea', -w / 2, w / 2, -d / 2, d / 2, h - 0.22, h); m.box('#e9edf2', -w / 2 + 0.03, w / 2 - 0.03, d / 2 - 0.03, d / 2 - 0.02, 0, h - 0.22); for (let k = 0; k < 3; k++) m.box('#8fa6c4', -w / 2 + 0.03, w / 2 - 0.03, d / 2 - 0.02, d / 2 - 0.018, 0.08 + k * 0.03, 0.09 + k * 0.03); };
+S.extractor = (m, it) => { const { w, d, h } = it; m.box('#efeee8', -w / 2, w / 2, -d / 2, d / 2, 0, h); for (let k = 0; k < 6; k++) m.box('#9a9890', -w / 2 + 0.02, w / 2 - 0.02, d / 2, d / 2 + 0.004, 0.025 + k * 0.028, 0.035 + k * 0.028); };
+S.shower = (m, it) => {   // a white tray, white tiles to 2 m on its two walls, an electric shower unit and a riser rail, a curtain
+  const { w, d } = it, x0 = -w / 2, x1 = w / 2, y0 = -d / 2, y1 = d / 2, H = it.h;
+  m.box('#f4f3ee', x0, x1, y0, y1, 0, 0.08); m.box('#dcdbd4', x0 + 0.05, x1 - 0.05, y0 + 0.05, y1 - 0.05, 0.079, 0.081); m.cyl(C.chrome, 0, 0, 0.03, 0.081, 0.083, 12);
+  tiles(m, x0, x1, y0 - 0.008, 0.08, H); tiles(m, y0, y1, x1 + 0.008, 0.08, H, false);
+  m.box('#f2f0ea', -0.1, 0.1, y0, y0 + 0.08, 1.2, 1.5); m.box('#9a9890', -0.06, 0.06, y0 + 0.08, y0 + 0.083, 1.38, 1.46);
+  m.box(C.chrome, 0.2, 0.22, y0 + 0.01, y0 + 0.03, 1.1, 1.9); m.box('#d8d8d2', 0.18, 0.24, y0 + 0.03, y0 + 0.11, 1.8, 1.86);
+  m.box(C.chrome, x0, x1, y1 - 0.015, y1 - 0.005, H - 0.02, H); m.box(C.chrome, x0, x0 + 0.01, y0, y1, H - 0.02, H);   // the curtain rail
+  for (let k = 0; k < 7; k++) m.box(k % 2 ? '#7fa9c9' : '#9cbfd8', x0 + 0.002, x0 + 0.03, y0 + 0.02 + k * 0.1, y0 + 0.12 + k * 0.1, 0.15, H - 0.03);   // the curtain, gathered down the open side
+};
 S.joystick = (m) => { m.box(C.black, -0.05, 0.05, -0.05, 0.05, 0, 0.04); m.cyl(C.black, 0, 0, 0.012, 0.04, 0.16, 8); m.ball('#c33', 0, 0, 0.165, 0.02); };
 S.psu = (m) => { m.box('#222', -0.06, 0.06, -0.06, 0.06, 0, 0.06); };
 S['drawing-board'] = (m, it, r) => {   // a drawing board raised 20 degrees on the desk, graph paper and a sprite sketch on it (the Art set's desk)
