@@ -140,15 +140,17 @@ for (let f = 0; f < B.floors; f++) {
   else { slab(L, 'boards', 0, W, 0, D, z - 0.02, z, holes); slab(L, 'plaster', 0, W, 0, D, z - (ST - B.ceiling), z - 0.02, holes); }
   // exterior walls of this storey, with its windows (and the street door)
   const z1 = f === B.floors - 1 ? TOP : z + ST;
-  const ops = (face) => mill.windows.filter((w) => w.face === face && w.floor === f).flatMap((w) => lights({ a: w.a, b: w.b, z0: z + w.z0, z1: z + w.z1, arch: w.arch }))
+  const ops = (face, blind = false) => mill.windows.filter((w) => w.face === face && w.floor === f && (blind || !w.blind)).flatMap((w) => lights({ a: w.a, b: w.b, z0: z + w.z0, z1: z + w.z1, arch: w.arch }))
     .concat(mill.street_door.face === face && mill.street_door.floor === f ? [{ a: mill.street_door.a, b: mill.street_door.b, z0: z, z1: z + mill.street_door.z1 }] : []);
   wall(L, 'brick', 'x', -T, 0, -T, W + T, z, z1, ops('s'));
   wall(L, 'brick', 'x', D, D + T, -T, W + T, z, z1, ops('n'));
   wall(L, 'brick', 'y', -T, 0, 0, D, z, z1, ops('w'));
   wall(L, 'brick', 'y', W, W + T, 0, D, z, z1, ops('e'));
   // a sooted skin on the outer faces, so the rooms keep their cleaned brick
-  wall(L, 'soot', 'x', -T - 0.01, -T, -T - 0.01, W + T + 0.01, z, z1, ops('s')); wall(L, 'soot', 'x', D + T, D + T + 0.01, -T - 0.01, W + T + 0.01, z, z1, ops('n'));
-  wall(L, 'soot', 'y', -T - 0.01, -T, -T, D + T, z, z1, ops('w')); wall(L, 'soot', 'y', W + T, W + T + 0.01, -T, D + T, z, z1, ops('e'));
+  // (a bricked-up window keeps its hole in the skin: its newer, cleaner brick shows set back behind it)
+  wall(L, 'soot', 'x', -T - 0.01, -T, -T - 0.01, W + T + 0.01, z, z1, ops('s', true)); wall(L, 'soot', 'x', D + T, D + T + 0.01, -T - 0.01, W + T + 0.01, z, z1, ops('n', true));
+  wall(L, 'soot', 'y', -T - 0.01, -T, -T, D + T, z, z1, ops('w', true)); wall(L, 'soot', 'y', W + T, W + T + 0.01, -T, D + T, z, z1, ops('e', true));
+  for (const w of mill.windows.filter((w) => w.floor === f && w.blind)) blindSill(L, w.face, { a: w.a, b: w.b, z0: z + w.z0 });
   if (f > 0) takingIn(L, z);
   for (const face of ['s', 'n', 'w', 'e']) for (const o of ops(face)) { windowFrame(L, face, o, o.z1 - o.z0 < 2.3 && o.z0 === z); if (o.arch) archHead(L, face, o); }
   for (const w of mill.windows.filter((w) => w.floor === f && !w.arch)) segHead(L, w.face, { a: w.a, b: w.b, z1: z + w.z1 });
@@ -280,17 +282,23 @@ box('f0', 'bluebrick', -T - 0.015, -T, -T, D + T, 0, 0.45); box('f0', 'bluebrick
 // offices came, with the timber lifting beam under the apex (ancoats-mill-exterior: commons-albion-mill-1983,
 // commons-jacksons-4522)
 function takingIn(L, z) {
-  const ya = D / 2 - 0.6, yb = D / 2 + 0.6, z0 = z + 0.15, z1 = z + 2.25, x0 = W + T + 0.01, x1 = W + T + 0.04;
+  const yc = (mill.street_door.a + mill.street_door.b) / 2, ya = yc - 0.6, yb = yc + 0.6, z0 = z + 0.15, z1 = z + 2.25, x0 = W + T + 0.01, x1 = W + T + 0.04;
   box(L, 'boarded', x0, x1, ya, yb, z0, z1);
   for (let y = ya + 0.15; y < yb - 0.05; y += 0.15) box(L, 'outframe', x1, x1 + 0.005, y - 0.006, y + 0.006, z0, z1);   // the boards' joints
   box(L, 'outframe', x0, x1 + 0.02, ya - 0.08, ya, z0, z1 + 0.04); box(L, 'outframe', x0, x1 + 0.02, yb, yb + 0.08, z0, z1 + 0.04);   // the frame
   box(L, 'sill', x0, x1 + 0.06, ya - 0.12, yb + 0.12, z0 - 0.1, z0);   // a stone threshold
   segHead(L, 'e', { a: ya - 0.08, b: yb + 0.08, z1: z1 + 0.04 });
   if (z + ST >= TOP - 1e-6) {
-    box('roof', 'timber', W + T, W + T + 1.15, D / 2 - 0.11, D / 2 + 0.11, TOP + 0.55, TOP + 0.8);   // the beam, through the gable
-    const hook = new THREE.TorusGeometry(0.06, 0.012, 6, 12, Math.PI * 1.4); hook.rotateY(Math.PI / 2); hook.translate(W + T + 1.0, TOP + 0.38, -D / 2); add('roof', 'iron', hook);
-    const ch = new THREE.CylinderGeometry(0.008, 0.008, 0.12, 6); ch.translate(W + T + 1.0, TOP + 0.49, -D / 2); add('roof', 'iron', ch);
+    box('roof', 'timber', W + T, W + T + 1.15, yc - 0.11, yc + 0.11, TOP + 0.55, TOP + 0.8);   // the beam, through the gable over the top door
+    const hook = new THREE.TorusGeometry(0.06, 0.012, 6, 12, Math.PI * 1.4); hook.rotateY(Math.PI / 2); hook.translate(W + T + 1.0, TOP + 0.38, -yc); add('roof', 'iron', hook);
+    const ch = new THREE.CylinderGeometry(0.008, 0.008, 0.12, 6); ch.translate(W + T + 1.0, TOP + 0.49, -yc); add('roof', 'iron', ch);
   }
+}
+// a bricked-up window's stone sill, left in place
+function blindSill(L, face, o) {
+  const out = { s: [-T - 0.06, -T + 0.02], n: [D + T - 0.02, D + T + 0.06], w: [-T - 0.06, -T + 0.02], e: [W + T - 0.02, W + T + 0.06] }[face];
+  if (face === 's' || face === 'n') box(L, 'sill', o.a - 0.08, o.b + 0.08, out[0], out[1], o.z0 - 0.1, o.z0);
+  else box(L, 'sill', out[0], out[1], o.a - 0.08, o.b + 0.08, o.z0 - 0.1, o.z0);
 }
 function segHead(L, face, o) {
   const sp = o.b - o.a, h = sp / 8, R = (sp * sp / 4 + h * h) / (2 * h), cx = (o.a + o.b) / 2, zc = o.z1 + h - R, t = 0.15;

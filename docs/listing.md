@@ -1,8 +1,8 @@
 # Unit 3, Mercury Mill, Ancoats: the particulars
 
 A three-storey red-brick Victorian mill building, about 120 m² on each floor, set between a cobbled courtyard and its
-own walled garden. Exposed brick throughout, painted ceilings on timber beams, original boarded floors, sash windows,
-arched windows on the first floor and a glazed lantern over the light well. Let to a games software house in 1987.
+own walled garden. Exposed brick throughout, painted ceilings on timber beams, original boarded floors, small-paned sash windows
+in regular bays under brick arches, and a glazed lantern over the light well. Let to a games software house in 1987.
 
 Every picture is a render of the model on [the live page](https://danielvaughan.com/dalex-mill-3d/), from
 `data/mill.json`, taken at eye height (1.55 m) with a wide lens and level verticals, as an estate agent would.
@@ -20,10 +20,16 @@ painted dark under segmental brick arches.
 **The street gable.** The mill's old taking-in doors, one above another over the entrance, boarded and fixed shut since
 the offices came, with the timber lifting beam and its hook under the apex.
 
+![The alley side: the ground-floor windows bricked up, the upper floors in their bays](images/listing/21-alley.jpg)
+
+**The alley side.** The same five bays, the ground floor's bricked up long ago for security, as Ancoats mills did on
+their back lanes.
+
 ![The south front from the garden, golden hour](images/listing/02-garden.jpg)
 
 **The south front from the garden.** A striped lawn with brick-edged beds, a York stone path along the building, a
-festoon of bulbs, and the arched windows of the first-floor meeting room.
+festoon of bulbs, and the windows in five even bays on every floor; one on the first floor, where two rooms meet
+behind it, is bricked up.
 
 ![The building at dusk from the courtyard](images/listing/14-dusk.jpg)
 
@@ -33,7 +39,7 @@ festoon of bulbs, and the arched windows of the first-floor meeting room.
 
 ![Production, the programmers' room, looking north-west](images/listing/03-production.jpg)
 
-**Production**, 8.0 x 9.0 m. The programmers' room: four tall windows to the west and a desk for each of its six
+**Production**, 8.0 x 9.0 m. The programmers' room: three windows to the garden, two to the west and a desk for each of its six
 people, with their computers and monitors: two at the front, the producer's desk facing down the room in front of the
 milestone board, the play-tester's by the window beside the television and beanbag, a test bench and a gate desk at the
 back. A printer and the filing cabinet stand on the south wall; the hi-fi and the stair to the first floor are at the
@@ -54,10 +60,10 @@ three-seat sofa, a round table with chairs and a dartboard.
 
 ## First floor
 
-![The meeting room with its long table and arched windows](images/listing/07-meeting.jpg)
+![The meeting room with its long table](images/listing/07-meeting.jpg)
 
-**Meeting room**, 6.85 x 4.25 m. A long dark-oak table for fourteen in green leather chairs, under three arched
-windows to the garden, with an overhead projector and a whiteboard easel.
+**Meeting room**, 6.85 x 4.25 m. A long dark-oak table for fourteen in green leather chairs, under two windows to
+the garden, with an overhead projector and a whiteboard easel.
 
 ![The art office, with the studio easel and drawing board](images/listing/08-art.jpg)
 
