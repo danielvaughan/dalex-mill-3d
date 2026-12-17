@@ -24,6 +24,7 @@
    "h": 3.2,
    "items": [
     {
+     "no": "G1",
      "name": "Desk",
      "kind": "box",
      "cat": "desk",
@@ -33,21 +34,33 @@
      "faces": "n",
      "w": 1.9,
      "d": 0.8,
-     "h": 0.72
+     "h": 0.72,
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "G2",
      "name": "Cub-type 14-inch monitor",
      "kind": "box",
      "cat": "monitor",
-     "x": 1.6,
-     "y": 1.78,
+     "x": 1.05,
+     "y": 1.76,
      "z0": 0.72,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
-     "h": 0.3
+     "h": 0.3,
+     "fixed": "screen 47 degrees off its user; now behind the keyboard",
+     "mesh": "monitor",
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
     },
     {
+     "no": "G3",
      "name": "Spectrum +2, keys",
      "kind": "box",
      "cat": "computer",
@@ -57,9 +70,15 @@
      "faces": "s",
      "w": 0.439,
      "d": 0.174,
-     "h": 0.056
+     "h": 0.056,
+     "mesh": "plus2",
+     "refs": [
+      "period:zx-spectrum-plus2",
+      "prop:zx-spectrum-plus2"
+     ]
     },
     {
+     "no": "G4",
      "name": "Tape stack and data recorder",
      "kind": "box",
      "cat": "other",
@@ -69,9 +88,15 @@
      "faces": "s",
      "w": 0.14,
      "d": 0.25,
-     "h": 0.1
+     "h": 0.1,
+     "mesh": "tapes",
+     "refs": [
+      "period:cassette-case",
+      "period:data-recorder"
+     ]
     },
     {
+     "no": "G6",
      "name": "Desk",
      "kind": "box",
      "cat": "desk",
@@ -81,21 +106,33 @@
      "faces": "n",
      "w": 2.1,
      "d": 0.8,
-     "h": 0.72
+     "h": 0.72,
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "G7",
      "name": "Terminal",
      "kind": "box",
      "cat": "monitor",
-     "x": 6.3,
-     "y": 1.78,
+     "x": 6.85,
+     "y": 1.76,
      "z0": 0.72,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
-     "h": 0.3
+     "h": 0.3,
+     "fixed": "screen 550 mm west of the keyboard",
+     "mesh": "monitor",
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
     },
     {
+     "no": "G8",
      "name": "Spectrum +2 and small beige drive unit",
      "kind": "box",
      "cat": "computer",
@@ -105,9 +142,15 @@
      "faces": "s",
      "w": 0.439,
      "d": 0.174,
-     "h": 0.056
+     "h": 0.056,
+     "mesh": "plus2",
+     "refs": [
+      "period:zx-spectrum-plus2",
+      "prop:zx-spectrum-plus2"
+     ]
     },
     {
+     "no": "G9",
      "name": "Ledger",
      "kind": "box",
      "cat": "desk",
@@ -115,11 +158,17 @@
      "y": 1.65,
      "z0": 0.72,
      "faces": "s",
-     "w": 0.3,
-     "d": 0.22,
-     "h": 0.08
+     "w": 0.22,
+     "d": 0.345,
+     "h": 0.05,
+     "fixed": "office-stationery-1987: a ledger closed, 220 x 345 x 50",
+     "mesh": "ledger",
+     "refs": [
+      "period:office-stationery-1987"
+     ]
     },
     {
+     "no": "G13",
      "name": "Red beanbag",
      "kind": "round",
      "cat": "seat",
@@ -129,9 +178,14 @@
      "faces": "",
      "w": 0.9,
      "d": 0.9,
-     "h": 0.45
+     "h": 0.45,
+     "mesh": "beanbag",
+     "refs": [
+      "prop:beanbag"
+     ]
     },
     {
+     "no": "G15",
      "name": "TV bench",
      "kind": "box",
      "cat": "desk",
@@ -140,10 +194,16 @@
      "z0": 0.0,
      "faces": "s",
      "w": 1.5,
-     "d": 0.42,
-     "h": 0.42
+     "d": 0.46,
+     "h": 0.42,
+     "fixed": "the 450 mm deep TV overhung a 420 mm bench",
+     "mesh": "tv-bench",
+     "refs": [
+      "prop:tv-bench"
+     ]
     },
     {
+     "no": "G16",
      "name": "Playtest TV",
      "kind": "box",
      "cat": "monitor",
@@ -153,33 +213,53 @@
      "faces": "s",
      "w": 0.7,
      "d": 0.45,
-     "h": 0.52
+     "h": 0.52,
+     "mesh": "playtest-tv",
+     "refs": [
+      "prop:playtest-tv",
+      "period:living-room-colour-tv"
+     ]
     },
     {
+     "no": "G17",
      "name": "Cassette rack",
      "kind": "wall",
      "cat": "other",
      "x": 0.55,
-     "y": 7.5,
-     "z0": 1.2,
+     "y": 7.3,
+     "z0": 1.3,
      "faces": "s",
      "w": 0.35,
      "d": 0.1,
-     "h": 0.4
+     "h": 0.4,
+     "fixed": "was on the stair side of the partition",
+     "mesh": "cassette-rack",
+     "refs": [
+      "prop:cassette-rack",
+      "period:cassette-case"
+     ]
     },
     {
+     "no": "G18",
      "name": "DALEX poster",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 1.5,
-     "y": 7.5,
+     "y": 7.34,
      "z0": 1.2,
      "faces": "s",
      "w": 0.6,
      "d": 0.02,
-     "h": 0.85
+     "h": 0.85,
+     "fixed": "was on the stair side of the partition",
+     "mesh": "dalex-poster",
+     "refs": [
+      "prop:dalex-poster",
+      "period:promo-poster"
+     ]
     },
     {
+     "no": "G19",
      "name": "Bookshelf behind the stair",
      "kind": "box",
      "cat": "shelf",
@@ -189,57 +269,88 @@
      "faces": "s",
      "w": 1.8,
      "d": 0.3,
-     "h": 2.0
+     "h": 2.0,
+     "mesh": "bookshelf",
+     "refs": [
+      "prop:bookshelf",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "G20",
      "name": "Framed print",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 3.6,
-     "y": 9.0,
-     "z0": 1.6,
+     "y": 8.99,
+     "z0": 2.2,
      "faces": "s",
      "w": 0.35,
      "d": 0.02,
-     "h": 0.45
+     "h": 0.45,
+     "fixed": "hidden behind the bookshelf",
+     "mesh": "print",
+     "refs": [
+      "period:framed-prints-1980s"
+     ]
     },
     {
+     "no": "G21",
      "name": "Hi-fi cabinet",
      "kind": "box",
      "cat": "chest",
-     "x": 4.7,
-     "y": 8.72,
-     "z0": 0.345,
+     "x": 4.75,
+     "y": 8.775,
+     "z0": 0.0,
      "faces": "s",
-     "w": 0.8,
+     "w": 1.0,
      "d": 0.45,
-     "h": 0.6
+     "h": 0.6,
+     "fixed": "floated 345 mm (stacked on its own hi-fi); wider for the answering phone",
+     "mesh": "hifi-cabinet",
+     "refs": [
+      "prop:hifi-cabinet"
+     ]
     },
     {
+     "no": "G22",
      "name": "Compact hi-fi on the cabinet",
      "kind": "box",
      "cat": "chest",
-     "x": 4.7,
+     "x": 4.95,
      "y": 8.76,
-     "z0": 0.945,
+     "z0": 0.6,
      "faces": "s",
      "w": 0.57,
      "d": 0.23,
-     "h": 0.345
+     "h": 0.345,
+     "on": "G21",
+     "fixed": "stood 345 mm too high",
+     "mesh": "hifi",
+     "refs": [
+      "period:sony-hifi-1986",
+      "prop:sony-hifi"
+     ]
     },
     {
+     "no": "G23",
      "name": "Milestone board",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 5.45,
-     "y": 9.0,
+     "y": 8.98,
      "z0": 1.2,
      "faces": "s",
      "w": 2.3,
      "d": 0.04,
-     "h": 1.5
+     "h": 1.5,
+     "mesh": "milestone",
+     "refs": [
+      "prop:milestone-board"
+     ]
     },
     {
+     "no": "G24",
      "name": "Trestle bench",
      "kind": "box",
      "cat": "desk",
@@ -249,9 +360,14 @@
      "faces": "n",
      "w": 1.6,
      "d": 0.7,
-     "h": 0.74
+     "h": 0.74,
+     "mesh": "trestle",
+     "refs": [
+      "prop:trestle-bench"
+     ]
     },
     {
+     "no": "G25",
      "name": "Monitor",
      "kind": "box",
      "cat": "monitor",
@@ -261,21 +377,33 @@
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
-     "h": 0.3
+     "h": 0.3,
+     "mesh": "monitor",
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
     },
     {
+     "no": "G26",
      "name": "Spectrum and small test unit with screen",
      "kind": "box",
      "cat": "monitor",
-     "x": 6.55,
+     "x": 6.45,
      "y": 8.55,
      "z0": 0.74,
      "faces": "s",
      "w": 0.3,
-     "d": 0.22,
-     "h": 0.15
+     "d": 0.36,
+     "h": 0.15,
+     "fixed": "one 300 mm box held a 439 mm +2 and a test unit: split; computer-peripherals-1987: 0.35-0.38 deep",
+     "mesh": "test-unit",
+     "refs": [
+      "period:computer-peripherals-1987"
+     ]
     },
     {
+     "no": "G28",
      "name": "Gate desk",
      "kind": "box",
      "cat": "desk",
@@ -285,33 +413,52 @@
      "faces": "n",
      "w": 0.75,
      "d": 0.55,
-     "h": 0.72
+     "h": 0.72,
+     "mesh": "gate-desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "G29",
      "name": "Monitor on two stacked units",
      "kind": "box",
      "cat": "monitor",
-     "x": 7.5,
+     "x": 7.42,
      "y": 8.65,
-     "z0": 0.72,
+     "z0": 0.97,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
-     "h": 0.55
+     "h": 0.3,
+     "on": "G29u",
+     "fixed": "the monitor stands on two units, now drawn separately",
+     "mesh": "monitor",
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
     },
     {
+     "no": "G30",
      "name": "Quota meter and clock",
      "kind": "wall",
      "cat": "other",
      "x": 7.15,
-     "y": 9.0,
-     "z0": 1.2,
+     "y": 8.96,
+     "z0": 1.95,
      "faces": "s",
      "w": 0.55,
      "d": 0.08,
-     "h": 0.6
+     "h": 0.12,
+     "fixed": "led-wall-clock-1980s: LED units are wide and short, not 0.6 m high",
+     "mesh": "led-units",
+     "refs": [
+      "period:led-wall-clock-1980s"
+     ]
     },
     {
+     "no": "G34",
      "name": "Bed and bowl",
      "kind": "round",
      "cat": "other",
@@ -321,19 +468,302 @@
      "faces": "",
      "w": 0.5,
      "d": 0.5,
-     "h": 0.15
+     "h": 0.15,
+     "mesh": "cat-bed",
+     "refs": [
+      "period:cat-bed-and-bowl"
+     ]
     },
     {
+     "no": "G35",
      "name": "Hanging plant",
      "kind": "round",
      "cat": "plant",
      "x": 2.3,
-     "y": 7.25,
-     "z0": 0.0,
+     "y": 7.1,
+     "z0": 2.2,
      "faces": "",
      "w": 0.35,
      "d": 0.35,
-     "h": 0.4
+     "h": 0.4,
+     "fixed": "stood on the floor, partly inside the stair partition",
+     "mesh": "hanging-plant",
+     "refs": [
+      "period:office-houseplants-1980s"
+     ]
+    },
+    {
+     "no": "G5c",
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 1.05,
+     "y": 0.84,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9,
+     "mesh": "swivel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:swivel-chair"
+     ]
+    },
+    {
+     "no": "G10c",
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 6.85,
+     "y": 0.84,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9,
+     "mesh": "swivel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:swivel-chair"
+     ]
+    },
+    {
+     "no": "G31c",
+     "name": "Wooden chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.5,
+     "y": 7.9,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9,
+     "mesh": "chair",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:wooden-chair",
+      "period:round-table-and-chairs"
+     ]
+    },
+    {
+     "no": "G8d",
+     "name": "Small beige disc drive",
+     "kind": "box",
+     "cat": "other",
+     "x": 6.35,
+     "y": 1.55,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.2,
+     "d": 0.3,
+     "h": 0.08,
+     "mesh": "drive",
+     "on": "G6",
+     "added": true,
+     "refs": [
+      "period:computer-peripherals-1987"
+     ]
+    },
+    {
+     "no": "G26s",
+     "name": "Spectrum +2",
+     "kind": "box",
+     "cat": "other",
+     "x": 5.65,
+     "y": 8.26,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.439,
+     "d": 0.174,
+     "h": 0.056,
+     "mesh": "plus2",
+     "on": "G24",
+     "added": true,
+     "refs": [
+      "period:zx-spectrum-plus2",
+      "prop:zx-spectrum-plus2"
+     ]
+    },
+    {
+     "no": "G29u",
+     "name": "Two stacked beige units",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.42,
+     "y": 8.65,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.35,
+     "d": 0.4,
+     "h": 0.25,
+     "mesh": "drive-stack",
+     "on": "G28",
+     "added": true,
+     "refs": [
+      "period:computer-peripherals-1987"
+     ]
+    },
+    {
+     "no": "T20",
+     "name": "Answering telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 4.45,
+     "y": 8.75,
+     "z0": 0.6,
+     "faces": "s",
+     "w": 0.33,
+     "d": 0.21,
+     "h": 0.07,
+     "mesh": "answering-phone",
+     "on": "G21",
+     "added": true,
+     "refs": [
+      "prop:answering-telephone",
+      "period:office-telephone-1987"
+     ]
+    },
+    {
+     "no": "T21",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 2.0,
+     "y": 1.55,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "G1",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "T22",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.65,
+     "y": 1.35,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "G6",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "T23",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 6.7,
+     "y": 8.25,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "G24",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "T24",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.75,
+     "y": 8.45,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "G28",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "T25",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 1.85,
+     "y": 7.1,
+     "z0": 0.42,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "G15",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "G16j",
+     "name": "Joystick",
+     "kind": "box",
+     "cat": "other",
+     "x": 0.7,
+     "y": 7.05,
+     "z0": 0.42,
+     "faces": "s",
+     "w": 0.1,
+     "d": 0.1,
+     "h": 0.18,
+     "mesh": "joystick",
+     "on": "G15",
+     "added": true,
+     "refs": [
+      "period:spectrum-plus2-setup"
+     ]
+    },
+    {
+     "no": "pro-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 0.075,
+     "y": 4.25,
+     "z0": 0.12,
+     "faces": "e",
+     "w": 1.2,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -349,6 +779,7 @@
    "h": 3.2,
    "items": [
     {
+     "no": "B1",
      "name": "Kitchen counter with sink",
      "kind": "box",
      "cat": "other",
@@ -358,129 +789,196 @@
      "faces": "s",
      "w": 2.8,
      "d": 0.6,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "counter",
+     "refs": [
+      "period:kitchenette-1980s"
+     ]
     },
     {
+     "no": "B2",
      "name": "Under-counter fridge",
      "kind": "box",
      "cat": "other",
      "x": 8.45,
      "y": 8.7,
-     "z0": 0.9,
+     "z0": 0.0,
      "faces": "s",
      "w": 0.55,
      "d": 0.6,
-     "h": 0.85
+     "h": 0.85,
+     "under": "B1",
+     "fixed": "stood on the worktop, 900 mm up; now in the bay under it",
+     "mesh": "fridge",
+     "refs": [
+      "period:kitchenette-1980s"
+     ]
     },
     {
+     "no": "B3",
      "name": "Electric kettle and teapot",
      "kind": "box",
      "cat": "other",
-     "x": 8.65,
-     "y": 8.8,
-     "z0": 1.75,
+     "x": 8.75,
+     "y": 8.7,
+     "z0": 0.9,
      "faces": "s",
      "w": 0.45,
-     "d": 0.18,
-     "h": 0.25
+     "d": 0.24,
+     "h": 0.25,
+     "on": "B1",
+     "fixed": "was 1.75 m up; kitchenette-1980s: 0.24 deep",
+     "mesh": "kettle",
+     "refs": [
+      "period:kitchenette-1980s"
+     ]
     },
     {
+     "no": "B4",
      "name": "Mug shelf, six mugs on hooks",
      "kind": "wall",
      "cat": "shelf",
      "x": 9.35,
-     "y": 9.0,
-     "z0": 1.2,
+     "y": 8.9,
+     "z0": 1.6,
      "faces": "s",
-     "w": 1.7,
+     "w": 0.9,
      "d": 0.2,
-     "h": 0.3
+     "h": 0.3,
+     "fixed": "the plan puts it at 1.6-1.9 m; kitchenette-1980s: six mugs need 0.75-0.9 m",
+     "mesh": "mug-shelf",
+     "refs": [
+      "period:kitchenette-1980s",
+      "period:tea-mug"
+     ]
     },
     {
+     "no": "B5",
      "name": "Noticeboard: tea rota, chart and postcard",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 11.8,
-     "y": 9.0,
+     "y": 8.985,
      "z0": 1.2,
      "faces": "s",
      "w": 1.5,
      "d": 0.03,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "pinboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "B6",
      "name": "Holiday board",
      "kind": "wall",
      "cat": "shelf",
      "x": 9.35,
-     "y": 9.0,
-     "z0": 1.6,
+     "y": 8.985,
+     "z0": 2.0,
      "faces": "s",
      "w": 1.9,
      "d": 0.03,
-     "h": 0.5
+     "h": 0.5,
+     "fixed": "clashed with the mug shelf",
+     "mesh": "letterboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "B7",
      "name": "Sofa",
      "kind": "box",
      "cat": "seat",
-     "x": 11.7,
-     "y": 8.48,
+     "x": 11.95,
+     "y": 8.5,
      "z0": 0.0,
      "faces": "s",
-     "w": 1.8,
+     "w": 1.95,
      "d": 0.85,
-     "h": 0.85
+     "h": 0.85,
+     "fixed": "overlapped the counter; sofa-1980s: a three-seater is 1.95 m",
+     "mesh": "sofa",
+     "refs": [
+      "period:sofa-1980s"
+     ]
     },
     {
+     "no": "B8",
      "name": "Arcade cabinet",
      "kind": "box",
      "cat": "chest",
-     "x": 13.0,
-     "y": 8.35,
+     "x": 8.6,
+     "y": 7.8,
      "z0": 0.0,
-     "faces": "s",
+     "faces": "e",
      "w": 0.65,
      "d": 0.8,
-     "h": 1.75
+     "h": 1.75,
+     "fixed": "blocked the east window",
+     "mesh": "arcade",
+     "refs": [
+      "prop:arcade-cabinet"
+     ]
     },
     {
+     "no": "B9",
      "name": "Radiator",
      "kind": "wall",
      "cat": "other",
-     "x": 13.4,
+     "x": 13.325,
      "y": 6.8,
-     "z0": 1.2,
+     "z0": 0.1,
      "faces": "w",
      "w": 0.8,
      "d": 0.15,
-     "h": 0.7
+     "h": 0.7,
+     "fixed": "hung at 1.2-1.9 m over the dartboard",
+     "mesh": "radiator",
+     "refs": [
+      "period:column-radiator"
+     ]
     },
     {
+     "no": "B10",
      "name": "Dartboard",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 13.4,
+     "x": 13.38,
      "y": 6.45,
-     "z0": 1.2,
+     "z0": 1.505,
      "faces": "w",
      "w": 0.45,
      "d": 0.04,
-     "h": 0.45
+     "h": 0.45,
+     "fixed": "the bull is 1.73 m up (regulation)",
+     "mesh": "dartboard",
+     "refs": [
+      "period:dartboard"
+     ]
     },
     {
+     "no": "B11",
      "name": "Doormat",
      "kind": "box",
      "cat": "rug",
-     "x": 13.0,
+     "x": 12.9,
      "y": 5.3,
      "z0": 0.0,
      "faces": "w",
      "w": 0.5,
      "d": 0.9,
-     "h": 0.02
+     "h": 0.02,
+     "fixed": "ran into the threshold",
+     "mesh": "doormat",
+     "refs": [
+      "period:exercise-mat-and-doormat"
+     ]
     },
     {
+     "no": "B12",
      "name": "Round table with jigsaw and framed photo",
      "kind": "round",
      "cat": "desk",
@@ -490,9 +988,14 @@
      "faces": "",
      "w": 0.9,
      "d": 0.9,
-     "h": 0.74
+     "h": 0.74,
+     "mesh": "round-table",
+     "refs": [
+      "period:round-table-and-chairs"
+     ]
     },
     {
+     "no": "B13",
      "name": "Chair",
      "kind": "box",
      "cat": "desk",
@@ -502,9 +1005,15 @@
      "faces": "e",
      "w": 0.42,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "chair",
+     "refs": [
+      "prop:wooden-chair",
+      "period:round-table-and-chairs"
+     ]
     },
     {
+     "no": "B14",
      "name": "Chair",
      "kind": "box",
      "cat": "desk",
@@ -514,9 +1023,15 @@
      "faces": "s",
      "w": 0.42,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "chair",
+     "refs": [
+      "prop:wooden-chair",
+      "period:round-table-and-chairs"
+     ]
     },
     {
+     "no": "B15",
      "name": "Chair",
      "kind": "box",
      "cat": "desk",
@@ -526,9 +1041,15 @@
      "faces": "n",
      "w": 0.42,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "chair",
+     "refs": [
+      "prop:wooden-chair",
+      "period:round-table-and-chairs"
+     ]
     },
     {
+     "no": "B16",
      "name": "Exercise mat",
      "kind": "box",
      "cat": "rug",
@@ -538,7 +1059,11 @@
      "faces": "n",
      "w": 0.6,
      "d": 1.8,
-     "h": 0.01
+     "h": 0.01,
+     "mesh": "mat",
+     "refs": [
+      "period:exercise-mat-and-doormat"
+     ]
     }
    ],
    "openings": []
@@ -554,126 +1079,193 @@
    "h": 3.2,
    "items": [
     {
+     "no": "E1",
      "name": "Desk: pencil pot",
      "kind": "box",
      "cat": "desk",
-     "x": 9.15,
+     "x": 8.93,
      "y": 1.1,
      "z0": 0.0,
      "faces": "n",
      "w": 1.5,
      "d": 0.75,
-     "h": 0.74
+     "h": 0.74,
+     "fixed": "400 mm between the desks",
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "E2",
      "name": "PCW-type word processor",
      "kind": "box",
      "cat": "monitor",
-     "x": 9.05,
+     "x": 8.83,
      "y": 1.25,
      "z0": 0.74,
      "faces": "s",
      "w": 0.405,
      "d": 0.32,
-     "h": 0.345
+     "h": 0.345,
+     "fixed": "position from the review",
+     "mesh": "pcw",
+     "refs": [
+      "period:pcw-8256",
+      "prop:pcw-8256"
+     ]
     },
     {
+     "no": "E3",
      "name": "Key-system desk phone, keys",
      "kind": "box",
      "cat": "desk",
-     "x": 9.7,
-     "y": 1.25,
+     "x": 9.48,
+     "y": 1.2,
      "z0": 0.74,
      "faces": "s",
      "w": 0.245,
      "d": 0.2,
-     "h": 0.07
+     "h": 0.07,
+     "fixed": "position from the review",
+     "mesh": "phone",
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
     },
     {
+     "no": "E5",
      "name": "Second desk: squared paper, for running listings",
      "kind": "box",
      "cat": "desk",
-     "x": 11.05,
+     "x": 11.15,
      "y": 1.1,
      "z0": 0.0,
      "faces": "n",
      "w": 1.5,
      "d": 0.75,
-     "h": 0.74
+     "h": 0.74,
+     "fixed": "400 mm between the desks",
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "E6",
      "name": "Key-system desk phone, keys",
      "kind": "box",
      "cat": "desk",
-     "x": 11.6,
+     "x": 11.7,
      "y": 1.25,
      "z0": 0.74,
      "faces": "s",
      "w": 0.245,
      "d": 0.2,
-     "h": 0.07
+     "h": 0.07,
+     "fixed": "position from the review",
+     "mesh": "phone",
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
     },
     {
+     "no": "E7",
      "name": "Swivel chair",
      "kind": "box",
      "cat": "seat",
-     "x": 11.05,
-     "y": 0.5,
+     "x": 11.15,
+     "y": 0.4,
      "z0": 0.0,
      "faces": "n",
      "w": 0.6,
      "d": 0.6,
-     "h": 0.9
+     "h": 0.9,
+     "fixed": "position from the review",
+     "mesh": "swivel",
+     "refs": [
+      "prop:swivel-chair"
+     ]
     },
     {
+     "no": "E8",
      "name": "Long collation table along the east wall: page proofs laid out in order",
      "kind": "box",
      "cat": "desk",
      "x": 13.0,
      "y": 2.2,
      "z0": 0.0,
-     "faces": "w",
+     "faces": "e",
      "w": 2.4,
      "d": 0.75,
-     "h": 0.74
+     "h": 0.74,
+     "fixed": "its worker had 25 mm against the wall; now works from the west side",
+     "mesh": "collation-table",
+     "refs": [
+      "period:proof-correction"
+     ]
     },
     {
+     "no": "E9",
      "name": "Spectrum +2, keys",
      "kind": "box",
      "cat": "computer",
-     "x": 10.75,
-     "y": 1.25,
+     "x": 11.05,
+     "y": 0.91,
      "z0": 0.74,
      "faces": "s",
      "w": 0.439,
      "d": 0.174,
-     "h": 0.056
+     "h": 0.056,
+     "fixed": "position from the review",
+     "mesh": "plus2",
+     "refs": [
+      "period:zx-spectrum-plus2",
+      "prop:zx-spectrum-plus2"
+     ]
     },
     {
+     "no": "E10",
      "name": "Cub-type 14-inch monitor",
      "kind": "box",
      "cat": "monitor",
-     "x": 11.15,
-     "y": 1.32,
+     "x": 11.05,
+     "y": 1.24,
      "z0": 0.74,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
-     "h": 0.3
+     "h": 0.3,
+     "fixed": "its back overhung the desk",
+     "mesh": "monitor",
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
     },
     {
+     "no": "E11",
      "name": "Black Dalex mugs, one on each desk",
      "kind": "round",
      "cat": "desk",
-     "x": 10.35,
-     "y": 1.2,
+     "x": 8.35,
+     "y": 0.95,
      "z0": 0.74,
      "faces": "",
      "w": 0.083,
      "d": 0.083,
-     "h": 0.095
+     "h": 0.095,
+     "fixed": "position from the review",
+     "mesh": "mug",
+     "refs": [
+      "period:tea-mug",
+      "prop:tea-mug"
+     ]
     },
     {
+     "no": "E12",
      "name": "Proof rack: wooden pigeonholes for galleys",
      "kind": "box",
      "cat": "other",
@@ -683,9 +1275,14 @@
      "faces": "e",
      "w": 1.2,
      "d": 0.35,
-     "h": 1.5
+     "h": 1.5,
+     "mesh": "proof-rack",
+     "refs": [
+      "period:proof-correction"
+     ]
     },
     {
+     "no": "E13",
      "name": "Reference bookshelf: dictionaries, the style guide, the house style sheet, Spectrum manuals",
      "kind": "box",
      "cat": "computer",
@@ -695,9 +1292,15 @@
      "faces": "s",
      "w": 1.2,
      "d": 0.35,
-     "h": 2.0
+     "h": 2.0,
+     "mesh": "bookshelf",
+     "refs": [
+      "prop:bookshelf",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "E14",
      "name": "4-drawer filing cabinet",
      "kind": "box",
      "cat": "chest",
@@ -707,55 +1310,158 @@
      "faces": "s",
      "w": 0.47,
      "d": 0.62,
-     "h": 1.32
+     "h": 1.32,
+     "mesh": "filing",
+     "refs": [
+      "prop:filing-cabinet"
+     ]
     },
     {
+     "no": "E15",
      "name": "Pinboard with the chapter schedule",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 8.15,
+     "x": 8.165,
      "y": 1.9,
      "z0": 1.2,
      "faces": "e",
      "w": 1.5,
      "d": 0.03,
-     "h": 1.0
+     "h": 1.0,
+     "mesh": "pinboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "E16",
      "name": "Phone system control unit",
      "kind": "wall",
      "cat": "chest",
      "x": 12.85,
-     "y": 4.35,
+     "y": 4.225,
      "z0": 1.2,
      "faces": "s",
      "w": 0.6,
      "d": 0.25,
-     "h": 0.45
+     "h": 0.45,
+     "mesh": "phone-cabinet",
+     "refs": [
+      "period:office-telephone-1987"
+     ]
     },
     {
+     "no": "E17",
      "name": "Data recorder",
      "kind": "box",
      "cat": "other",
-     "x": 11.75,
-     "y": 1.0,
+     "x": 11.65,
+     "y": 0.93,
      "z0": 0.74,
      "faces": "s",
      "w": 0.14,
      "d": 0.25,
-     "h": 0.05
+     "h": 0.05,
+     "fixed": "position from the review",
+     "mesh": "data-recorder",
+     "refs": [
+      "period:data-recorder",
+      "prop:data-recorder"
+     ]
     },
     {
+     "no": "E18",
      "name": "BS 5261C proof-correction card, propped by the PCW-type",
      "kind": "box",
      "cat": "computer",
-     "x": 9.5,
+     "x": 9.27,
      "y": 1.35,
      "z0": 0.74,
      "faces": "s",
      "w": 0.15,
-     "d": 0.02,
-     "h": 0.21
+     "d": 0.06,
+     "h": 0.21,
+     "fixed": "proof-correction: an A5 card under 1 mm, propped on a stand",
+     "mesh": "proof-card",
+     "refs": [
+      "period:proof-correction"
+     ]
+    },
+    {
+     "no": "E1c",
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.93,
+     "y": 0.42,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9,
+     "mesh": "swivel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:swivel-chair"
+     ]
+    },
+    {
+     "no": "E2k",
+     "name": "Keyboard",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.83,
+     "y": 0.92,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.56,
+     "d": 0.19,
+     "h": 0.045,
+     "mesh": "pcw-keyboard",
+     "on": "E1",
+     "added": true,
+     "refs": [
+      "period:pcw-8256"
+     ]
+    },
+    {
+     "no": "E11b",
+     "name": "Black Dalex mug",
+     "kind": "box",
+     "cat": "other",
+     "x": 10.55,
+     "y": 1.15,
+     "z0": 0.74,
+     "faces": "-",
+     "w": 0.083,
+     "d": 0.083,
+     "h": 0.095,
+     "mesh": "mug",
+     "on": "E5",
+     "added": true,
+     "refs": [
+      "period:tea-mug",
+      "prop:tea-mug"
+     ]
+    },
+    {
+     "no": "dal-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 10.1,
+     "y": 0.075,
+     "z0": 0.12,
+     "faces": "n",
+     "w": 0.8,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -771,6 +1477,7 @@
    "h": 3.2,
    "items": [
     {
+     "no": "R1",
      "name": "Meeting table",
      "kind": "box",
      "cat": "desk",
@@ -780,9 +1487,14 @@
      "faces": "",
      "w": 4.6,
      "d": 1.1,
-     "h": 0.74
+     "h": 0.74,
+     "mesh": "meeting-table",
+     "refs": [
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R2",
      "name": "Chair, south side 1",
      "kind": "box",
      "cat": "seat",
@@ -792,9 +1504,15 @@
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R3",
      "name": "Chair, south side 2",
      "kind": "box",
      "cat": "seat",
@@ -804,9 +1522,15 @@
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R4",
      "name": "Chair, south side 3",
      "kind": "box",
      "cat": "seat",
@@ -816,9 +1540,15 @@
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R5",
      "name": "Chair, south side 4",
      "kind": "box",
      "cat": "seat",
@@ -828,9 +1558,15 @@
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R6",
      "name": "Chair, south side 5",
      "kind": "box",
      "cat": "seat",
@@ -840,9 +1576,15 @@
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R7",
      "name": "Chair, south side 6",
      "kind": "box",
      "cat": "seat",
@@ -852,9 +1594,15 @@
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R8",
      "name": "Chair, south side 7",
      "kind": "box",
      "cat": "seat",
@@ -864,9 +1612,15 @@
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R9",
      "name": "Chair, north side 1",
      "kind": "box",
      "cat": "seat",
@@ -876,9 +1630,15 @@
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R10",
      "name": "Chair, north side 2",
      "kind": "box",
      "cat": "seat",
@@ -888,9 +1648,15 @@
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R11",
      "name": "Chair, north side 3",
      "kind": "box",
      "cat": "seat",
@@ -900,9 +1666,15 @@
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R12",
      "name": "Chair, north side 4",
      "kind": "box",
      "cat": "seat",
@@ -912,9 +1684,15 @@
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R13",
      "name": "Chair, north side 5",
      "kind": "box",
      "cat": "seat",
@@ -924,9 +1702,15 @@
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R14",
      "name": "Chair, north side 6",
      "kind": "box",
      "cat": "seat",
@@ -936,9 +1720,15 @@
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R15",
      "name": "Chair, north side 7",
      "kind": "box",
      "cat": "seat",
@@ -948,9 +1738,15 @@
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R16",
      "name": "Chair, west end",
      "kind": "box",
      "cat": "seat",
@@ -960,67 +1756,121 @@
      "faces": "e",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R17",
      "name": "Chair, east end",
      "kind": "box",
      "cat": "seat",
-     "x": 6.15,
+     "x": 6.075,
      "y": 2.1,
      "z0": 0.0,
      "faces": "w",
      "w": 0.45,
      "d": 0.45,
-     "h": 0.9
+     "h": 0.9,
+     "fixed": "blocked the double doors",
+     "mesh": "meeting-chair",
+     "refs": [
+      "period:executive-chair-1980s",
+      "prop:meeting-table"
+     ]
     },
     {
+     "no": "R18",
      "name": "Whiteboard on an easel",
      "kind": "box",
      "cat": "easel",
-     "x": 0.4,
-     "y": 2.1,
+     "x": 0.31,
+     "y": 0.75,
      "z0": 0.0,
      "faces": "e",
      "w": 1.2,
      "d": 0.6,
-     "h": 1.9
+     "h": 1.9,
+     "fixed": "stood behind the end chair",
+     "mesh": "whiteboard-easel",
+     "refs": [
+      "prop:whiteboard-easel"
+     ]
     },
     {
+     "no": "R19",
      "name": "Overhead projector on a trolley",
      "kind": "box",
      "cat": "trolley",
-     "x": 0.5,
-     "y": 3.5,
+     "x": 0.35,
+     "y": 3.8,
      "z0": 0.0,
      "faces": "e",
      "w": 0.6,
      "d": 0.45,
-     "h": 0.85
+     "h": 0.85,
+     "fixed": "630 mm from the nearest chair",
+     "mesh": "ohp",
+     "refs": [
+      "prop:overhead-projector"
+     ]
     },
     {
+     "no": "R20",
      "name": "Cork pinboards: storyboards, inlays",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 4.6,
-     "y": 4.25,
+     "y": 4.235,
      "z0": 1.2,
      "faces": "s",
      "w": 2.6,
      "d": 0.03,
-     "h": 1.1
+     "h": 1.1,
+     "mesh": "pinboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "R21",
      "name": "Wall clock",
      "kind": "wall",
      "cat": "other",
      "x": 6.2,
-     "y": 4.25,
-     "z0": 1.2,
+     "y": 4.225,
+     "z0": 2.2,
      "faces": "s",
      "w": 0.3,
      "d": 0.05,
-     "h": 0.3
+     "h": 0.3,
+     "fixed": "position from the review",
+     "mesh": "clock",
+     "refs": [
+      "period:electric-studio-clock",
+      "prop:studio-clock"
+     ]
+    },
+    {
+     "no": "mee-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 5.45,
+     "y": 0.075,
+     "z0": 0.12,
+     "faces": "n",
+     "w": 0.7,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -1036,30 +1886,41 @@
    "h": 3.2,
    "items": [
     {
+     "no": "L1",
      "name": "Print",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 8.3,
+     "x": 8.29,
      "y": 8.4,
      "z0": 1.2,
      "faces": "w",
      "w": 0.35,
      "d": 0.02,
-     "h": 0.6
+     "h": 0.6,
+     "mesh": "print",
+     "refs": [
+      "period:framed-prints-1980s"
+     ]
     },
     {
+     "no": "L2",
      "name": "Print",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 8.3,
+     "x": 8.29,
      "y": 1.6,
      "z0": 1.2,
      "faces": "w",
      "w": 0.35,
      "d": 0.02,
-     "h": 0.6
+     "h": 0.6,
+     "mesh": "print",
+     "refs": [
+      "period:framed-prints-1980s"
+     ]
     },
     {
+     "no": "L3",
      "name": "Houseplant",
      "kind": "round",
      "cat": "plant",
@@ -1069,21 +1930,32 @@
      "faces": "",
      "w": 0.5,
      "d": 0.5,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "rubber-plant",
+     "refs": [
+      "period:office-houseplants-1980s"
+     ]
     },
     {
+     "no": "L4",
      "name": "Plant on the window sill",
      "kind": "round",
      "cat": "plant",
      "x": 4.9,
-     "y": 8.8,
-     "z0": 0.0,
+     "y": 9.15,
+     "z0": 0.8,
      "faces": "",
-     "w": 0.4,
-     "d": 0.3,
-     "h": 0.5
+     "w": 0.22,
+     "d": 0.18,
+     "h": 0.35,
+     "fixed": "office-houseplants-1980s: a sill pot 150-250 x 150-200 x 200-400",
+     "mesh": "pot-plant",
+     "refs": [
+      "period:office-houseplants-1980s"
+     ]
     },
     {
+     "no": "L5",
      "name": "Rug",
      "kind": "box",
      "cat": "rug",
@@ -1093,7 +1965,29 @@
      "faces": "",
      "w": 2.4,
      "d": 1.6,
-     "h": 0.01
+     "h": 0.01,
+     "mesh": "rug",
+     "refs": [
+      "period:rugs-1980s"
+     ]
+    },
+    {
+     "no": "ass-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 4.9,
+     "y": 8.925,
+     "z0": 0.12,
+     "faces": "s",
+     "w": 0.8,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -1109,6 +2003,7 @@
    "h": 3.2,
    "items": [
     {
+     "no": "A1",
      "name": "Plan chest",
      "kind": "box",
      "cat": "chest",
@@ -1118,21 +2013,31 @@
      "faces": "e",
      "w": 1.35,
      "d": 0.95,
-     "h": 0.75
+     "h": 0.75,
+     "mesh": "plan-chest",
+     "refs": [
+      "prop:plan-chest"
+     ]
     },
     {
+     "no": "A2",
      "name": "Pinboard above the chest",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 8.45,
+     "x": 8.465,
      "y": 5.85,
      "z0": 1.3,
      "faces": "e",
      "w": 1.25,
      "d": 0.03,
-     "h": 1.0
+     "h": 1.0,
+     "mesh": "pinboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "A3",
      "name": "Reference bookshelf",
      "kind": "box",
      "cat": "shelf",
@@ -1142,9 +2047,15 @@
      "faces": "e",
      "w": 0.25,
      "d": 0.3,
-     "h": 2.0
+     "h": 2.0,
+     "mesh": "bookshelf",
+     "refs": [
+      "prop:bookshelf",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "A4",
      "name": "Bookshelves",
      "kind": "box",
      "cat": "shelf",
@@ -1154,9 +2065,15 @@
      "faces": "e",
      "w": 0.9,
      "d": 0.35,
-     "h": 2.0
+     "h": 2.0,
+     "mesh": "bookshelf",
+     "refs": [
+      "prop:bookshelf",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "A5",
      "name": "Rubber plant",
      "kind": "round",
      "cat": "plant",
@@ -1166,9 +2083,14 @@
      "faces": "",
      "w": 0.45,
      "d": 0.45,
-     "h": 1.2
+     "h": 1.2,
+     "mesh": "rubber-plant",
+     "refs": [
+      "period:office-houseplants-1980s"
+     ]
     },
     {
+     "no": "A6",
      "name": "Studio easel with blank canvas",
      "kind": "box",
      "cat": "easel",
@@ -1178,21 +2100,32 @@
      "faces": "e",
      "w": 0.6,
      "d": 0.7,
-     "h": 1.9
+     "h": 1.9,
+     "mesh": "studio-easel",
+     "refs": [
+      "prop:studio-easel"
+     ]
     },
     {
+     "no": "A7",
      "name": "Stool",
      "kind": "round",
      "cat": "seat",
-     "x": 10.5,
-     "y": 8.4,
+     "x": 10.6,
+     "y": 7.9,
      "z0": 0.0,
      "faces": "",
      "w": 0.4,
      "d": 0.4,
-     "h": 0.65
+     "h": 0.65,
+     "fixed": "500 mm off the easel",
+     "mesh": "stool",
+     "refs": [
+      "period:drafting-stool"
+     ]
     },
     {
+     "no": "A8",
      "name": "Rug",
      "kind": "box",
      "cat": "rug",
@@ -1202,9 +2135,14 @@
      "faces": "",
      "w": 2.0,
      "d": 1.3,
-     "h": 0.01
+     "h": 0.01,
+     "mesh": "rug",
+     "refs": [
+      "period:rugs-1980s"
+     ]
     },
     {
+     "no": "A9",
      "name": "Display easel with screens and inlays",
      "kind": "box",
      "cat": "easel",
@@ -1214,9 +2152,14 @@
      "faces": "s",
      "w": 1.2,
      "d": 0.5,
-     "h": 1.7
+     "h": 1.7,
+     "mesh": "display-easel",
+     "refs": [
+      "prop:display-easel"
+     ]
     },
     {
+     "no": "A10",
      "name": "Taboret trolley",
      "kind": "box",
      "cat": "trolley",
@@ -1224,23 +2167,34 @@
      "y": 7.95,
      "z0": 0.0,
      "faces": "w",
-     "w": 0.5,
-     "d": 0.9,
-     "h": 0.9
+     "w": 0.42,
+     "d": 0.43,
+     "h": 0.73,
+     "fixed": "artists-taboret: 420 x 430 x 732",
+     "mesh": "taboret",
+     "refs": [
+      "period:artists-taboret"
+     ]
     },
     {
+     "no": "A11",
      "name": "Framed abstract print",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 11.05,
-     "y": 9.0,
+     "y": 8.99,
      "z0": 1.6,
      "faces": "s",
      "w": 0.5,
      "d": 0.02,
-     "h": 0.7
+     "h": 0.7,
+     "mesh": "print",
+     "refs": [
+      "period:framed-prints-1980s"
+     ]
     },
     {
+     "no": "A12",
      "name": "Desk",
      "kind": "box",
      "cat": "desk",
@@ -1250,9 +2204,14 @@
      "faces": "w",
      "w": 1.8,
      "d": 0.8,
-     "h": 0.74
+     "h": 0.74,
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "A13",
      "name": "14-inch portable colour TV",
      "kind": "box",
      "cat": "desk",
@@ -1262,9 +2221,14 @@
      "faces": "e",
      "w": 0.39,
      "d": 0.37,
-     "h": 0.38
+     "h": 0.38,
+     "mesh": "portable-tv",
+     "refs": [
+      "period:portable-tv"
+     ]
     },
     {
+     "no": "A14",
      "name": "Grey Spectrum +2, in front of the TV, keys facing the chair; its power supply behind it and a joystick in JOYSTICK 1 on its left side",
      "kind": "box",
      "cat": "monitor",
@@ -1274,7 +2238,165 @@
      "faces": "e",
      "w": 0.439,
      "d": 0.174,
-     "h": 0.05
+     "h": 0.05,
+     "mesh": "plus2",
+     "refs": [
+      "period:zx-spectrum-plus2",
+      "prop:zx-spectrum-plus2"
+     ]
+    },
+    {
+     "no": "A15",
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 12.63,
+     "y": 5.88,
+     "z0": 0,
+     "faces": "w",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9,
+     "mesh": "swivel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:swivel-chair"
+     ]
+    },
+    {
+     "no": "A16",
+     "name": "Drawing board",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.8,
+     "y": 6.05,
+     "z0": 0.74,
+     "faces": "w",
+     "w": 0.75,
+     "d": 0.55,
+     "h": 0.2,
+     "mesh": "drawing-board",
+     "on": "A12",
+     "added": true,
+     "refs": [
+      "set:art-office"
+     ]
+    },
+    {
+     "no": "A17",
+     "name": "Red desk lamp",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.65,
+     "y": 6.65,
+     "z0": 0.74,
+     "faces": "w",
+     "w": 0.2,
+     "d": 0.2,
+     "h": 0.55,
+     "mesh": "anglepoise",
+     "on": "A12",
+     "added": true,
+     "refs": [
+      "period:table-lamp-and-side-table"
+     ]
+    },
+    {
+     "no": "A18",
+     "name": "Joystick",
+     "kind": "box",
+     "cat": "other",
+     "x": 12.16,
+     "y": 5.06,
+     "z0": 0.74,
+     "faces": "w",
+     "w": 0.1,
+     "d": 0.1,
+     "h": 0.18,
+     "mesh": "joystick",
+     "on": "A12",
+     "added": true,
+     "refs": [
+      "period:spectrum-plus2-setup"
+     ]
+    },
+    {
+     "no": "A19",
+     "name": "Power supply",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.53,
+     "y": 5.58,
+     "z0": 0.74,
+     "faces": "w",
+     "w": 0.12,
+     "d": 0.12,
+     "h": 0.06,
+     "mesh": "psu",
+     "on": "A12",
+     "added": true,
+     "refs": [
+      "period:spectrum-plus2-setup"
+     ]
+    },
+    {
+     "no": "T30",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.93,
+     "y": 6.25,
+     "z0": 0.75,
+     "faces": "e",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "A1",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "T31",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.85,
+     "y": 6.62,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "A12",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "art-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 13.325,
+     "y": 6.0,
+     "z0": 0.12,
+     "faces": "w",
+     "w": 0.8,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -1290,42 +2412,63 @@
    "h": 3.2,
    "items": [
     {
+     "no": "D1",
      "name": "Low record cabinet",
      "kind": "box",
      "cat": "chest",
-     "x": 8.67,
+     "x": 8.675,
      "y": 0.95,
-     "z0": 0.345,
+     "z0": 0.0,
      "faces": "e",
      "w": 1.9,
      "d": 0.45,
-     "h": 0.6
+     "h": 0.6,
+     "fixed": "floated 345 mm",
+     "mesh": "record-cabinet",
+     "refs": [
+      "prop:hifi-cabinet",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "D2",
      "name": "Compact hi-fi in the cabinet",
      "kind": "box",
      "cat": "chest",
      "x": 8.7,
      "y": 1.0,
-     "z0": 0.945,
+     "z0": 0.6,
      "faces": "e",
      "w": 0.57,
      "d": 0.23,
-     "h": 0.345
+     "h": 0.345,
+     "on": "D1",
+     "fixed": "stood 345 mm too high",
+     "mesh": "hifi",
+     "refs": [
+      "period:sony-hifi-1986",
+      "prop:sony-hifi"
+     ]
     },
     {
+     "no": "D3",
      "name": "Chalk board",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 8.45,
+     "x": 8.465,
      "y": 0.9,
      "z0": 1.3,
      "faces": "e",
      "w": 1.3,
      "d": 0.03,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "chalkboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "D4",
      "name": "Shelf: manuals, C90s, speech unit, joystick interface; shared manuals",
      "kind": "box",
      "cat": "shelf",
@@ -1335,9 +2478,15 @@
      "faces": "e",
      "w": 1.1,
      "d": 0.35,
-     "h": 2.0
+     "h": 2.0,
+     "mesh": "bookshelf",
+     "refs": [
+      "prop:bookshelf",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "D5",
      "name": "Workbench",
      "kind": "box",
      "cat": "desk",
@@ -1347,33 +2496,51 @@
      "faces": "n",
      "w": 2.1,
      "d": 0.8,
-     "h": 0.74
+     "h": 0.74,
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "D6",
      "name": "ST-type computer",
      "kind": "box",
      "cat": "computer",
      "x": 9.7,
-     "y": 4.2,
+     "y": 4.18,
      "z0": 0.74,
      "faces": "s",
      "w": 0.49,
      "d": 0.235,
-     "h": 0.06
+     "h": 0.06,
+     "fixed": "position from the review",
+     "mesh": "st",
+     "refs": [
+      "period:atari-st",
+      "prop:atari-st"
+     ]
     },
     {
+     "no": "D7",
      "name": "Mono monitor on the bench",
      "kind": "box",
      "cat": "desk",
-     "x": 9.35,
-     "y": 4.5,
+     "x": 9.7,
+     "y": 4.53,
      "z0": 0.74,
      "faces": "s",
-     "w": 0.36,
-     "d": 0.33,
-     "h": 0.33
+     "w": 0.355,
+     "d": 0.35,
+     "h": 0.28,
+     "fixed": "mono-monitor prop size",
+     "mesh": "mono-monitor",
+     "refs": [
+      "prop:mono-monitor"
+     ]
     },
     {
+     "no": "D8",
      "name": "Mixing desk and rack unit",
      "kind": "box",
      "cat": "desk",
@@ -1383,9 +2550,14 @@
      "faces": "s",
      "w": 0.55,
      "d": 0.45,
-     "h": 0.15
+     "h": 0.15,
+     "mesh": "mixer",
+     "refs": [
+      "prop:mixing-desk"
+     ]
     },
     {
+     "no": "D9",
      "name": "K1-type synth on an X-stand, keys",
      "kind": "box",
      "cat": "other",
@@ -1395,57 +2567,87 @@
      "faces": "s",
      "w": 0.936,
      "d": 0.26,
-     "h": 0.9
+     "h": 0.9,
+     "mesh": "synth",
+     "refs": [
+      "period:kawai-k1-type",
+      "prop:kawai-k1"
+     ]
     },
     {
+     "no": "D10",
      "name": "Stool",
      "kind": "round",
      "cat": "seat",
-     "x": 10.05,
-     "y": 3.3,
+     "x": 9.7,
+     "y": 3.4,
      "z0": 0.0,
-     "faces": "",
-     "w": 0.5,
-     "d": 0.5,
-     "h": 0.6
+     "faces": "n",
+     "w": 0.58,
+     "d": 0.58,
+     "h": 0.6,
+     "fixed": "drafting-stool: a swivel stool base about 580",
+     "mesh": "stool",
+     "refs": [
+      "period:drafting-stool"
+     ]
     },
     {
+     "no": "D12",
      "name": "Gig posters and gold disc",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 11.85,
-     "y": 4.75,
+     "y": 4.74,
      "z0": 1.6,
      "faces": "s",
      "w": 1.3,
      "d": 0.02,
-     "h": 0.6
+     "h": 0.6,
+     "mesh": "gold-disc",
+     "refs": [
+      "period:framed-prints-1980s",
+      "period:promo-poster"
+     ]
     },
     {
+     "no": "D13",
      "name": "Patch cables on a hook",
      "kind": "wall",
      "cat": "other",
      "x": 12.95,
-     "y": 4.75,
+     "y": 4.7,
      "z0": 1.2,
      "faces": "s",
      "w": 0.3,
      "d": 0.1,
-     "h": 0.6
+     "h": 0.6,
+     "mesh": "patch-cables",
+     "refs": [
+      "period:k1-atari-midi-setup",
+      "prop:k1-st-midi-setup"
+     ]
     },
     {
+     "no": "D14",
      "name": "Manuscript desk: manuscript paper, tape box, cassettes",
      "kind": "box",
      "cat": "desk",
-     "x": 12.45,
+     "x": 12.2,
      "y": 1.05,
      "z0": 0.0,
      "faces": "w",
      "w": 1.7,
      "d": 0.8,
-     "h": 0.74
+     "h": 0.74,
+     "fixed": "550 mm behind it",
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "D15",
      "name": "Rug under the workbench",
      "kind": "box",
      "cat": "desk",
@@ -1455,7 +2657,49 @@
      "faces": "",
      "w": 2.8,
      "d": 1.9,
-     "h": 0.01
+     "h": 0.01,
+     "mesh": "rug",
+     "refs": [
+      "period:rugs-1980s"
+     ]
+    },
+    {
+     "no": "T33",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 9.1,
+     "y": 4.1,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "D5",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "aud-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 11.2,
+     "y": 0.075,
+     "z0": 0.12,
+     "faces": "n",
+     "w": 1.2,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -1471,6 +2715,7 @@
    "h": 3.2,
    "items": [
     {
+     "no": "N1",
      "name": "Visitors' bench",
      "kind": "box",
      "cat": "desk",
@@ -1480,33 +2725,50 @@
      "faces": "w",
      "w": 1.7,
      "d": 0.45,
-     "h": 0.85
+     "h": 0.85,
+     "mesh": "visitors-bench",
+     "refs": [
+      "prop:visitors-bench"
+     ]
     },
     {
+     "no": "N2",
      "name": "Landing clock",
      "kind": "wall",
      "cat": "other",
-     "x": 8.3,
+     "x": 8.275,
      "y": 3.75,
      "z0": 1.6,
      "faces": "w",
      "w": 0.35,
      "d": 0.05,
-     "h": 0.35
+     "h": 0.35,
+     "mesh": "clock",
+     "refs": [
+      "period:electric-studio-clock",
+      "prop:studio-clock"
+     ]
     },
     {
+     "no": "N3",
      "name": "Potted palm",
      "kind": "round",
      "cat": "other",
-     "x": 8.0,
-     "y": 3.45,
+     "x": 7.85,
+     "y": 3.52,
      "z0": 0.0,
      "faces": "",
-     "w": 0.5,
-     "d": 0.5,
-     "h": 1.4
+     "w": 0.85,
+     "d": 0.85,
+     "h": 1.4,
+     "fixed": "office-houseplants-1980s: a kentia palm about 850 across",
+     "mesh": "palm",
+     "refs": [
+      "period:office-houseplants-1980s"
+     ]
     },
     {
+     "no": "N4",
      "name": "Umbrella stand",
      "kind": "round",
      "cat": "other",
@@ -1514,11 +2776,17 @@
      "y": 2.9,
      "z0": 0.0,
      "faces": "",
-     "w": 0.25,
-     "d": 0.25,
-     "h": 0.6
+     "w": 0.36,
+     "d": 0.36,
+     "h": 0.6,
+     "fixed": "brass-umbrella-stand: 320-400 across",
+     "mesh": "umbrella-stand",
+     "refs": [
+      "period:brass-umbrella-stand"
+     ]
     },
     {
+     "no": "N5",
      "name": "Red runner carpet",
      "kind": "box",
      "cat": "other",
@@ -1527,10 +2795,16 @@
      "z0": 0.0,
      "faces": "",
      "w": 4.2,
-     "d": 1.3,
-     "h": 0.01
+     "d": 0.8,
+     "h": 0.01,
+     "fixed": "rugs-1980s: a runner is 0.69-0.85 m wide",
+     "mesh": "runner",
+     "refs": [
+      "period:rugs-1980s"
+     ]
     },
     {
+     "no": "N6",
      "name": "Potted plant by the window",
      "kind": "round",
      "cat": "plant",
@@ -1540,19 +2814,65 @@
      "faces": "",
      "w": 0.4,
      "d": 0.4,
-     "h": 0.8
+     "h": 0.8,
+     "mesh": "pot-plant",
+     "refs": [
+      "period:office-houseplants-1980s"
+     ]
     },
     {
+     "no": "N7",
      "name": "Framed pictures beside each door",
      "kind": "wall",
      "cat": "other",
-     "x": 8.3,
+     "x": 8.29,
      "y": 8.0,
      "z0": 1.2,
      "faces": "w",
      "w": 0.35,
      "d": 0.02,
-     "h": 0.45
+     "h": 0.45,
+     "mesh": "print",
+     "refs": [
+      "period:framed-prints-1980s"
+     ]
+    },
+    {
+     "no": "N7b",
+     "name": "Framed picture",
+     "kind": "box",
+     "cat": "other",
+     "x": 8.29,
+     "y": 2.48,
+     "z0": 1.2,
+     "faces": "w",
+     "w": 0.35,
+     "d": 0.02,
+     "h": 0.45,
+     "mesh": "print",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:framed-prints-1980s"
+     ]
+    },
+    {
+     "no": "man-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 4.6,
+     "y": 8.925,
+     "z0": 0.12,
+     "faces": "s",
+     "w": 0.8,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -1568,6 +2888,7 @@
    "h": 3.2,
    "items": [
     {
+     "no": "C1",
      "name": "4-drawer filing cabinet",
      "kind": "box",
      "cat": "chest",
@@ -1577,9 +2898,14 @@
      "faces": "e",
      "w": 0.47,
      "d": 0.62,
-     "h": 1.32
+     "h": 1.32,
+     "mesh": "filing",
+     "refs": [
+      "prop:filing-cabinet"
+     ]
     },
     {
+     "no": "C2",
      "name": "4-drawer filing cabinet",
      "kind": "box",
      "cat": "chest",
@@ -1589,9 +2915,14 @@
      "faces": "e",
      "w": 0.47,
      "d": 0.62,
-     "h": 1.32
+     "h": 1.32,
+     "mesh": "filing",
+     "refs": [
+      "prop:filing-cabinet"
+     ]
     },
     {
+     "no": "C3",
      "name": "4-drawer filing cabinet",
      "kind": "box",
      "cat": "chest",
@@ -1601,21 +2932,31 @@
      "faces": "e",
      "w": 0.47,
      "d": 0.62,
-     "h": 1.32
+     "h": 1.32,
+     "mesh": "filing",
+     "refs": [
+      "prop:filing-cabinet"
+     ]
     },
     {
+     "no": "C4",
      "name": "Corkboard, graph-paper sheet",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 8.45,
+     "x": 8.465,
      "y": 8.4,
      "z0": 1.4,
      "faces": "e",
      "w": 1.1,
      "d": 0.03,
-     "h": 0.7
+     "h": 0.7,
+     "mesh": "pinboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "C5",
      "name": "Low cabinet with books and plant",
      "kind": "box",
      "cat": "chest",
@@ -1624,10 +2965,16 @@
      "z0": 0.0,
      "faces": "e",
      "w": 1.0,
-     "d": 0.45,
-     "h": 0.8
+     "d": 0.3,
+     "h": 0.8,
+     "fixed": "office-storage-1980s: a glass-fronted cabinet is 300 deep",
+     "mesh": "low-cabinet",
+     "refs": [
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "C6",
      "name": "Bookcase of box files",
      "kind": "box",
      "cat": "other",
@@ -1637,69 +2984,106 @@
      "faces": "s",
      "w": 2.0,
      "d": 0.35,
-     "h": 2.1
+     "h": 2.1,
+     "mesh": "boxfiles",
+     "refs": [
+      "period:office-stationery-1987",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "C7",
      "name": "Pedestal desk",
      "kind": "box",
      "cat": "desk",
-     "x": 11.35,
+     "x": 10.6,
      "y": 7.55,
      "z0": 0.0,
      "faces": "w",
      "w": 1.6,
      "d": 0.8,
-     "h": 0.74
+     "h": 0.74,
+     "fixed": "295 mm and 200 mm routes round it",
+     "mesh": "desk-pedestal",
+     "refs": [
+      "prop:pedestal-desk"
+     ]
     },
     {
+     "no": "C8",
      "name": "PCW-type word processor",
      "kind": "box",
      "cat": "monitor",
-     "x": 11.3,
-     "y": 7.1,
+     "x": 10.42,
+     "y": 7.25,
      "z0": 0.74,
      "faces": "e",
      "w": 0.405,
      "d": 0.32,
-     "h": 0.345
+     "h": 0.345,
+     "fixed": "position from the review",
+     "mesh": "pcw",
+     "refs": [
+      "period:pcw-8256",
+      "prop:pcw-8256"
+     ]
     },
     {
+     "no": "C9",
      "name": "Green accounts ledger",
      "kind": "box",
      "cat": "other",
-     "x": 11.55,
-     "y": 7.5,
+     "x": 10.75,
+     "y": 7.82,
      "z0": 0.74,
      "faces": "e",
-     "w": 0.3,
-     "d": 0.42,
-     "h": 0.06
+     "w": 0.44,
+     "d": 0.345,
+     "h": 0.03,
+     "fixed": "office-stationery-1987: a ledger open, 440 x 345",
+     "mesh": "ledger",
+     "refs": [
+      "period:office-stationery-1987"
+     ]
     },
     {
+     "no": "C10",
      "name": "Adding machine",
      "kind": "box",
      "cat": "other",
-     "x": 11.35,
-     "y": 8.05,
+     "x": 10.4,
+     "y": 8.19,
      "z0": 0.74,
      "faces": "e",
      "w": 0.25,
      "d": 0.32,
-     "h": 0.15
+     "h": 0.15,
+     "fixed": "position from the review",
+     "mesh": "adding-machine",
+     "refs": [
+      "prop:adding-machine"
+     ]
     },
     {
+     "no": "C12",
      "name": "Visitor's armchair",
      "kind": "box",
      "cat": "seat",
      "x": 12.15,
      "y": 6.15,
      "z0": 0.0,
-     "faces": "e",
+     "faces": "nw",
      "w": 0.8,
      "d": 0.8,
-     "h": 0.85
+     "h": 0.85,
+     "fixed": "faced the wall, not the desk",
+     "mesh": "armchair",
+     "refs": [
+      "period:sofa-1980s"
+     ]
     },
     {
+     "no": "C13",
      "name": "Side table with lamp",
      "kind": "round",
      "cat": "desk",
@@ -1709,7 +3093,87 @@
      "faces": "",
      "w": 0.4,
      "d": 0.4,
-     "h": 0.6
+     "h": 0.6,
+     "mesh": "side-table",
+     "refs": [
+      "period:table-lamp-and-side-table"
+     ]
+    },
+    {
+     "no": "C11c",
+     "name": "Leather swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.55,
+     "y": 7.35,
+     "z0": 0,
+     "faces": "w",
+     "w": 0.65,
+     "d": 0.65,
+     "h": 1.05,
+     "mesh": "exec-chair",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:executive-chair-1980s"
+     ]
+    },
+    {
+     "no": "C8k",
+     "name": "Keyboard",
+     "kind": "box",
+     "cat": "other",
+     "x": 10.75,
+     "y": 7.25,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.56,
+     "d": 0.19,
+     "h": 0.045,
+     "mesh": "pcw-keyboard",
+     "on": "C7",
+     "added": true,
+     "refs": [
+      "period:pcw-8256"
+     ]
+    },
+    {
+     "no": "T40",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 10.45,
+     "y": 6.92,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "C7",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "acc-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 13.325,
+     "y": 7.1,
+     "z0": 0.12,
+     "faces": "w",
+     "w": 0.8,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -1725,30 +3189,44 @@
    "h": 3.2,
    "items": [
     {
+     "no": "M1",
      "name": "Desk",
      "kind": "box",
      "cat": "desk",
      "x": 9.65,
-     "y": 0.85,
+     "y": 0.8,
      "z0": 0.0,
      "faces": "w",
      "w": 1.5,
      "d": 0.75,
-     "h": 0.74
+     "h": 0.74,
+     "fixed": "intruded on the doorway approach",
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "M2",
      "name": "Computer",
      "kind": "box",
      "cat": "monitor",
-     "x": 9.65,
-     "y": 0.85,
+     "x": 9.47,
+     "y": 0.8,
      "z0": 0.74,
      "faces": "e",
      "w": 0.352,
-     "d": 0.4,
-     "h": 0.3
+     "d": 0.415,
+     "h": 0.3,
+     "fixed": "position from the review",
+     "mesh": "monitor",
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
     },
     {
+     "no": "M3",
      "name": "Bookshelf: old magazines and game boxes",
      "kind": "box",
      "cat": "shelf",
@@ -1758,9 +3236,15 @@
      "faces": "e",
      "w": 0.9,
      "d": 0.35,
-     "h": 2.0
+     "h": 2.0,
+     "mesh": "bookshelf",
+     "refs": [
+      "prop:bookshelf",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "M5",
      "name": "Rug under desk",
      "kind": "box",
      "cat": "desk",
@@ -1770,33 +3254,51 @@
      "faces": "",
      "w": 2.4,
      "d": 1.8,
-     "h": 0.01
+     "h": 0.01,
+     "mesh": "rug",
+     "refs": [
+      "period:rugs-1980s"
+     ]
     },
     {
+     "no": "M6",
      "name": "Software boxes",
      "kind": "box",
      "cat": "other",
-     "x": 9.0,
-     "y": 2.35,
+     "x": 9.4,
+     "y": 3.78,
      "z0": 0.0,
      "faces": "",
      "w": 0.3,
      "d": 0.25,
-     "h": 0.3
+     "h": 0.3,
+     "fixed": "clashed with the drawer cabinet",
+     "mesh": "game-boxes",
+     "refs": [
+      "period:game-inlay",
+      "period:office-stationery-1987"
+     ]
     },
     {
+     "no": "M7",
      "name": "Whiteboard",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 8.45,
+     "x": 8.465,
      "y": 3.05,
-     "z0": 1.0,
+     "z0": 1.05,
      "faces": "e",
      "w": 1.2,
      "d": 0.03,
-     "h": 0.9
+     "h": 0.9,
+     "fixed": "position from the review",
+     "mesh": "whiteboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "M8",
      "name": "Low drawer cabinet under the whiteboard",
      "kind": "box",
      "cat": "chest",
@@ -1806,9 +3308,14 @@
      "faces": "e",
      "w": 1.2,
      "d": 0.45,
-     "h": 0.8
+     "h": 0.8,
+     "mesh": "drawers",
+     "refs": [
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "M9",
      "name": "Table",
      "kind": "box",
      "cat": "desk",
@@ -1818,9 +3325,14 @@
      "faces": "n",
      "w": 1.8,
      "d": 0.9,
-     "h": 0.74
+     "h": 0.74,
+     "mesh": "desk",
+     "refs": [
+      "prop:office-desk"
+     ]
     },
     {
+     "no": "M10",
      "name": "QL-type computer, keys",
      "kind": "box",
      "cat": "computer",
@@ -1830,9 +3342,15 @@
      "faces": "s",
      "w": 0.472,
      "d": 0.138,
-     "h": 0.046
+     "h": 0.046,
+     "mesh": "ql",
+     "refs": [
+      "period:sinclair-ql",
+      "prop:sinclair-ql"
+     ]
     },
     {
+     "no": "M11",
      "name": "Monitor",
      "kind": "box",
      "cat": "monitor",
@@ -1841,10 +3359,17 @@
      "z0": 0.74,
      "faces": "s",
      "w": 0.352,
-     "d": 0.4,
-     "h": 0.3
+     "d": 0.415,
+     "h": 0.3,
+     "fixed": "position from the review",
+     "mesh": "monitor",
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
     },
     {
+     "no": "M12",
      "name": "Card index boxes",
      "kind": "box",
      "cat": "other",
@@ -1852,21 +3377,146 @@
      "y": 3.6,
      "z0": 0.74,
      "faces": "s",
-     "w": 0.3,
-     "d": 0.35,
-     "h": 0.25
+     "w": 0.33,
+     "d": 0.27,
+     "h": 0.11,
+     "fixed": "office-stationery-1987: two card index boxes of about 160 x 270 x 110",
+     "mesh": "card-index",
+     "refs": [
+      "period:office-stationery-1987"
+     ]
     },
     {
+     "no": "M14",
      "name": "Framed poster",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 12.85,
-     "y": 4.05,
+     "y": 4.04,
      "z0": 1.6,
      "faces": "s",
      "w": 0.4,
      "d": 0.02,
-     "h": 0.7
+     "h": 0.7,
+     "mesh": "print",
+     "refs": [
+      "period:framed-prints-1980s"
+     ]
+    },
+    {
+     "no": "M1c",
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 10.45,
+     "y": 0.8,
+     "z0": 0,
+     "faces": "w",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9,
+     "mesh": "swivel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:swivel-chair"
+     ]
+    },
+    {
+     "no": "M2k",
+     "name": "Keyboard",
+     "kind": "box",
+     "cat": "other",
+     "x": 9.8,
+     "y": 0.8,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.45,
+     "d": 0.17,
+     "h": 0.04,
+     "mesh": "keyboard",
+     "on": "M1",
+     "added": true,
+     "refs": [
+      "period:computer-peripherals-1987"
+     ]
+    },
+    {
+     "no": "M9c",
+     "name": "Swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.85,
+     "y": 2.55,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.9,
+     "mesh": "swivel",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:swivel-chair"
+     ]
+    },
+    {
+     "no": "T41",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 9.65,
+     "y": 1.35,
+     "z0": 0.74,
+     "faces": "e",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "M1",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "T42",
+     "name": "Desk telephone",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.2,
+     "y": 3.3,
+     "z0": 0.74,
+     "faces": "s",
+     "w": 0.245,
+     "d": 0.2,
+     "h": 0.07,
+     "mesh": "phone",
+     "on": "M9",
+     "added": true,
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
+    },
+    {
+     "no": "com-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 11.2,
+     "y": 0.075,
+     "z0": 0.12,
+     "faces": "n",
+     "w": 1.2,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -1882,6 +3532,7 @@
    "h": 3.2,
    "items": [
     {
+     "no": "F1",
      "name": "Pedestal desk, facing the door",
      "kind": "box",
      "cat": "desk",
@@ -1891,9 +3542,14 @@
      "faces": "n",
      "w": 1.8,
      "d": 0.85,
-     "h": 0.74
+     "h": 0.74,
+     "mesh": "desk-pedestal",
+     "refs": [
+      "prop:pedestal-desk"
+     ]
     },
     {
+     "no": "F2",
      "name": "Cub-type 14-inch monitor: the games portfolio, live",
      "kind": "box",
      "cat": "monitor",
@@ -1903,9 +3559,15 @@
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
-     "h": 0.3
+     "h": 0.3,
+     "mesh": "monitor",
+     "refs": [
+      "period:colour-monitor",
+      "prop:colour-monitor"
+     ]
     },
     {
+     "no": "F3",
      "name": "Spectrum +2, keys",
      "kind": "box",
      "cat": "computer",
@@ -1915,9 +3577,15 @@
      "faces": "s",
      "w": 0.439,
      "d": 0.174,
-     "h": 0.056
+     "h": 0.056,
+     "mesh": "plus2",
+     "refs": [
+      "period:zx-spectrum-plus2",
+      "prop:zx-spectrum-plus2"
+     ]
     },
     {
+     "no": "F4",
      "name": "Key-system desk phone, keys",
      "kind": "box",
      "cat": "desk",
@@ -1927,9 +3595,15 @@
      "faces": "s",
      "w": 0.245,
      "d": 0.2,
-     "h": 0.07
+     "h": 0.07,
+     "mesh": "phone",
+     "refs": [
+      "period:office-telephone-1987",
+      "prop:office-telephone"
+     ]
     },
     {
+     "no": "F5",
      "name": "Dalex tea mug",
      "kind": "round",
      "cat": "other",
@@ -1939,9 +3613,15 @@
      "faces": "",
      "w": 0.083,
      "d": 0.083,
-     "h": 0.095
+     "h": 0.095,
+     "mesh": "mug",
+     "refs": [
+      "period:tea-mug",
+      "prop:tea-mug"
+     ]
     },
     {
+     "no": "F7",
      "name": "Visitor chair",
      "kind": "box",
      "cat": "seat",
@@ -1951,9 +3631,15 @@
      "faces": "s",
      "w": 0.5,
      "d": 0.5,
-     "h": 0.85
+     "h": 0.85,
+     "mesh": "chair",
+     "refs": [
+      "prop:wooden-chair",
+      "period:round-table-and-chairs"
+     ]
     },
     {
+     "no": "F8",
      "name": "Visitor chair",
      "kind": "box",
      "cat": "seat",
@@ -1963,9 +3649,15 @@
      "faces": "s",
      "w": 0.5,
      "d": 0.5,
-     "h": 0.85
+     "h": 0.85,
+     "mesh": "chair",
+     "refs": [
+      "prop:wooden-chair",
+      "period:round-table-and-chairs"
+     ]
     },
     {
+     "no": "F9",
      "name": "Bookshelf",
      "kind": "box",
      "cat": "shelf",
@@ -1975,9 +3667,15 @@
      "faces": "e",
      "w": 0.9,
      "d": 0.35,
-     "h": 2.0
+     "h": 2.0,
+     "mesh": "bookshelf",
+     "refs": [
+      "prop:bookshelf",
+      "period:office-storage-1980s"
+     ]
     },
     {
+     "no": "F10",
      "name": "4-drawer filing cabinet",
      "kind": "box",
      "cat": "chest",
@@ -1987,31 +3685,82 @@
      "faces": "e",
      "w": 0.47,
      "d": 0.62,
-     "h": 1.32
+     "h": 1.32,
+     "mesh": "filing",
+     "refs": [
+      "prop:filing-cabinet"
+     ]
     },
     {
+     "no": "F11",
      "name": "Pinboard with the game milestones: each game's current milestone as a card, live",
      "kind": "wall",
      "cat": "wallpiece",
      "x": 2.2,
-     "y": 3.75,
+     "y": 3.735,
      "z0": 1.2,
      "faces": "s",
      "w": 1.5,
      "d": 0.03,
-     "h": 1.0
+     "h": 1.0,
+     "mesh": "pinboard",
+     "refs": [
+      "period:wall-boards-1980s"
+     ]
     },
     {
+     "no": "F12",
      "name": "Framed print",
      "kind": "wall",
      "cat": "wallpiece",
-     "x": 6.0,
+     "x": 5.99,
      "y": 1.9,
      "z0": 1.6,
      "faces": "w",
      "w": 0.5,
      "d": 0.02,
-     "h": 0.7
+     "h": 0.7,
+     "mesh": "print",
+     "refs": [
+      "period:framed-prints-1980s"
+     ]
+    },
+    {
+     "no": "F6c",
+     "name": "Leather swivel chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 3.05,
+     "y": 0.62,
+     "z0": 0,
+     "faces": "n",
+     "w": 0.65,
+     "d": 0.65,
+     "h": 1.05,
+     "mesh": "exec-chair",
+     "on": null,
+     "added": true,
+     "refs": [
+      "period:executive-chair-1980s"
+     ]
+    },
+    {
+     "no": "fou-rad",
+     "name": "Radiator",
+     "kind": "wall",
+     "cat": "other",
+     "x": 2.7,
+     "y": 0.075,
+     "z0": 0.12,
+     "faces": "n",
+     "w": 1.2,
+     "d": 0.15,
+     "h": 0.6,
+     "mesh": "radiator",
+     "added": true,
+     "refs": [
+      "period:column-radiator"
+     ]
     }
    ],
    "openings": []
@@ -2055,7 +3804,7 @@
      "b": 6.8,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door"
+     "kind": "door:panel"
     }
    ]
   },
@@ -2071,7 +3820,7 @@
      "b": 11.0,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door"
+     "kind": "door:panel"
     }
    ]
   },
@@ -2095,14 +3844,14 @@
      "b": 7.8,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door"
+     "kind": "door:plank"
     },
     {
      "a": 2.0,
      "b": 2.9,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door"
+     "kind": "door:plank"
     }
    ]
   },
@@ -2130,11 +3879,11 @@
    "to": 4.4,
    "openings": [
     {
-     "a": 1.5,
-     "b": 2.9,
+     "a": 1.4,
+     "b": 2.8,
      "z0": 0,
      "z1": 2.2,
-     "kind": "double door"
+     "kind": "double door:white"
     }
    ]
   },
@@ -2150,14 +3899,14 @@
      "b": 7.8,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door"
+     "kind": "door:frosted"
     },
     {
      "a": 1.35,
      "b": 2.15,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door"
+     "kind": "door:glazed"
     },
     {
      "a": 4.35,
@@ -2204,7 +3953,7 @@
      "b": 5.8,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door"
+     "kind": "door:panel"
     }
    ]
   },
@@ -2224,7 +3973,8 @@
    "a": 9.6,
    "b": 10.6,
    "z0": 0.8,
-   "z1": 3.0
+   "z1": 3.0,
+   "arch": false
   },
   {
    "face": "s",
@@ -2232,7 +3982,8 @@
    "a": 11.8,
    "b": 12.8,
    "z0": 0.8,
-   "z1": 3.0
+   "z1": 3.0,
+   "arch": false
   },
   {
    "face": "s",
@@ -2240,7 +3991,8 @@
    "a": 1.0,
    "b": 1.9,
    "z0": 0.8,
-   "z1": 3.1
+   "z1": 3.1,
+   "arch": true
   },
   {
    "face": "s",
@@ -2248,7 +4000,8 @@
    "a": 3.0,
    "b": 3.9,
    "z0": 0.8,
-   "z1": 3.1
+   "z1": 3.1,
+   "arch": true
   },
   {
    "face": "s",
@@ -2256,7 +4009,8 @@
    "a": 5.0,
    "b": 5.9,
    "z0": 0.8,
-   "z1": 3.1
+   "z1": 3.1,
+   "arch": true
   },
   {
    "face": "s",
@@ -2264,7 +4018,8 @@
    "a": 10.2,
    "b": 12.2,
    "z0": 0.8,
-   "z1": 3.0
+   "z1": 3.0,
+   "arch": false
   },
   {
    "face": "s",
@@ -2272,7 +4027,8 @@
    "a": 2.0,
    "b": 3.4,
    "z0": 0.8,
-   "z1": 2.9
+   "z1": 2.9,
+   "arch": false
   },
   {
    "face": "s",
@@ -2280,7 +4036,8 @@
    "a": 10.2,
    "b": 12.2,
    "z0": 0.8,
-   "z1": 2.9
+   "z1": 2.9,
+   "arch": false
   },
   {
    "face": "w",
@@ -2288,7 +4045,8 @@
    "a": 2.0,
    "b": 6.5,
    "z0": 0.8,
-   "z1": 3.0
+   "z1": 3.0,
+   "arch": false
   },
   {
    "face": "n",
@@ -2296,7 +4054,8 @@
    "a": 4.4,
    "b": 5.4,
    "z0": 0.8,
-   "z1": 3.0
+   "z1": 3.0,
+   "arch": false
   },
   {
    "face": "n",
@@ -2304,7 +4063,8 @@
    "a": 4.1,
    "b": 5.1,
    "z0": 0.8,
-   "z1": 2.9
+   "z1": 2.9,
+   "arch": false
   },
   {
    "face": "e",
@@ -2312,7 +4072,8 @@
    "a": 7.6,
    "b": 8.6,
    "z0": 0.8,
-   "z1": 3.0
+   "z1": 3.0,
+   "arch": false
   },
   {
    "face": "e",
@@ -2320,7 +4081,8 @@
    "a": 2.0,
    "b": 3.0,
    "z0": 0.8,
-   "z1": 3.0
+   "z1": 3.0,
+   "arch": false
   },
   {
    "face": "e",
@@ -2328,7 +4090,8 @@
    "a": 5.5,
    "b": 6.5,
    "z0": 0.9,
-   "z1": 2.7
+   "z1": 2.7,
+   "arch": false
   },
   {
    "face": "e",
@@ -2336,7 +4099,8 @@
    "a": 7.4,
    "b": 8.4,
    "z0": 0.9,
-   "z1": 2.7
+   "z1": 2.7,
+   "arch": false
   },
   {
    "face": "e",
@@ -2344,7 +4108,8 @@
    "a": 6.6,
    "b": 7.6,
    "z0": 0.9,
-   "z1": 2.7
+   "z1": 2.7,
+   "arch": false
   }
  ],
  "street_door": {
@@ -2360,8 +4125,8 @@
    "floor": 0,
    "x0": 4.2,
    "x1": 0.9,
-   "y0": 8.1,
-   "y1": 9.0,
+   "y0": 7.6,
+   "y1": 8.5,
    "treads": 15
   },
   {
@@ -2377,7 +4142,7 @@
   "x0": 0.0,
   "x1": 0.9,
   "y0": 6.6,
-  "y1": 9.0
+  "y1": 8.5
  },
  "outside": {
   "courtyard": {

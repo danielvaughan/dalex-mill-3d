@@ -18,10 +18,10 @@ function noise(g, n, r, alpha, size = 2) {
 
 function brick() {   // 0.9 m square: 12 courses of 75 mm, 4 bricks of 225 mm a course, 10 mm lime mortar
   const n = 1024, [c, g] = canvas(n), [b, h] = canvas(n), r = rng(11), px = n / 0.9, course = 0.075 * px, len = 0.225 * px, mortar = 0.010 * px;
-  g.fillStyle = '#9b9286'; g.fillRect(0, 0, n, n); h.fillStyle = '#000'; h.fillRect(0, 0, n, n);
+  g.fillStyle = '#7d776d'; g.fillRect(0, 0, n, n); h.fillStyle = '#000'; h.fillRect(0, 0, n, n);
   for (let row = 0; row < 12; row++) for (let k = -1; k < 5; k++) {
     const x = k * len + (row % 2 ? len / 2 : 0), y = row * course;
-    const col = r() < 0.12 ? jitter(r, [92, 38, 28], 0.3) : jitter(r, [150, 62, 42], 0.22);
+    const k0 = r(), col = k0 < 0.1 ? jitter(r, [84, 36, 28], 0.3) : k0 < 0.25 ? jitter(r, [168, 84, 56], 0.18) : k0 < 0.3 ? jitter(r, [110, 70, 58], 0.2) : jitter(r, [142, 60, 42], 0.2);
     g.fillStyle = rgb(col); g.fillRect(x + mortar / 2, y + mortar / 2, len - mortar, course - mortar);
     h.fillStyle = '#fff'; h.fillRect(x + mortar / 2, y + mortar / 2, len - mortar, course - mortar);
     for (let s = 0; s < 30; s++) { g.fillStyle = `rgba(0,0,0,${0.12 * r()})`; g.fillRect(x + r() * len, y + r() * course, 3, 3); }
@@ -62,9 +62,9 @@ function stones(seed, size, cell, base, mortar, oval) {
   noise(g, n, r, 0.08);
   return { map: wrap(c, size), bump: wrap(b, size, false), bumpScale: 3, rough: 0.9 };
 }
-function lawn() {   // 3.06 m: two mown stripes of 1.53 m, west-east, as the garden set has eight across the lawn
+function lawn() {   // 3.06 m of close-mown grass
   const n = 512, [c, g] = canvas(n), r = rng(9);
-  g.fillStyle = '#4f7f2e'; g.fillRect(0, 0, n / 2, n); g.fillStyle = '#5f9238'; g.fillRect(n / 2, 0, n / 2, n);
+  g.fillStyle = '#5a8a33'; g.fillRect(0, 0, n, n);   // one mown tone: the stripes are separate bands, light and dark
   for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() > 0.5 ? '20,50,10' : '150,190,90'},${0.25 * r()})`; g.fillRect(r() * n, r() * n, 1, 3); }
   return { map: wrap(c, 3.06), rough: 0.95 };
 }
@@ -73,8 +73,22 @@ function tarmac() {
   return { map: wrap(c, 2), rough: 0.95 };
 }
 
+function flowers() {   // bedding plants: green with points of red, yellow, pink and white
+  const n = 256, [c, g] = canvas(n), r = rng(17); g.fillStyle = '#2f5a1e'; g.fillRect(0, 0, n, n);
+  for (let i = 0; i < 1400; i++) { g.fillStyle = ['#c8283c', '#f0c419', '#e87ab0', '#f4f1e8', '#7a3fb0', '#2f6b2a'][Math.floor(r() * 6)]; g.beginPath(); g.arc(r() * n, r() * n, 1.5 + r() * 2.5, 0, 7); g.fill(); }
+  return { map: wrap(c, 1) };
+}
+function sign() {   // the company's painted sign board: the name and the four-colour stripe (Dalex's own mark, ADR-0106)
+  const [c, g] = canvas(1024); c.height = 256; g.fillStyle = '#101418'; g.fillRect(0, 0, 1024, 256);
+  g.strokeStyle = '#d9c9a0'; g.lineWidth = 8; g.strokeRect(12, 12, 1000, 232);
+  g.fillStyle = '#f4efe2'; g.font = 'bold 110px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('DALEX SOFTWARE', 512, 112);
+  ['#ff2d2d', '#ffe14d', '#22c55e', '#22d3ee'].forEach((col, k) => { g.fillStyle = col; g.fillRect(212 + k * 150, 192, 150, 22); });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { map: t };
+}
+
 export function textures() {
   return {
+    flowers: flowers(), sign: sign(),
     brick: brick(), boards: boards(), slate: slate(), lawn: lawn(), tarmac: tarmac(),
     cobbles: stones(4, 1.5, [0.12, 0.12], [86, 82, 78], '#2a2722', true),
     setts: stones(6, 1.2, [0.2, 0.1], [104, 100, 96], '#33302b', false),
