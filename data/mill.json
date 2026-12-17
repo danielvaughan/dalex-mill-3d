@@ -46,13 +46,13 @@
      "kind": "box",
      "cat": "monitor",
      "x": 1.05,
-     "y": 1.76,
+     "y": 1.78,
      "z0": 0.72,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
      "h": 0.3,
-     "fixed": "screen 47 degrees off its user; now behind the keyboard",
+     "fixed": "align equipment and seat with clearance",
      "mesh": "monitor",
      "refs": [
       "period:colour-monitor",
@@ -64,13 +64,14 @@
      "name": "Spectrum +2, keys",
      "kind": "box",
      "cat": "computer",
-     "x": 1.0,
-     "y": 1.45,
+     "x": 1.05,
+     "y": 1.39,
      "z0": 0.72,
      "faces": "s",
      "w": 0.439,
      "d": 0.174,
      "h": 0.056,
+     "fixed": "align equipment and seat with clearance",
      "mesh": "plus2",
      "refs": [
       "period:zx-spectrum-plus2",
@@ -118,13 +119,13 @@
      "kind": "box",
      "cat": "monitor",
      "x": 6.85,
-     "y": 1.76,
+     "y": 1.78,
      "z0": 0.72,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
      "h": 0.3,
-     "fixed": "screen 550 mm west of the keyboard",
+     "fixed": "align equipment and seat with clearance",
      "mesh": "monitor",
      "refs": [
       "period:colour-monitor",
@@ -137,12 +138,13 @@
      "kind": "box",
      "cat": "computer",
      "x": 6.85,
-     "y": 1.45,
+     "y": 1.39,
      "z0": 0.72,
      "faces": "s",
      "w": 0.439,
      "d": 0.174,
      "h": 0.056,
+     "fixed": "align equipment and seat with clearance",
      "mesh": "plus2",
      "refs": [
       "period:zx-spectrum-plus2",
@@ -172,13 +174,14 @@
      "name": "Red beanbag",
      "kind": "round",
      "cat": "seat",
-     "x": 0.8,
+     "x": 1.25,
      "y": 5.7,
      "z0": 0.0,
      "faces": "",
      "w": 0.9,
      "d": 0.9,
      "h": 0.45,
+     "fixed": "face the playtest set",
      "mesh": "beanbag",
      "refs": [
       "prop:beanbag"
@@ -263,13 +266,14 @@
      "name": "Bookshelf behind the stair",
      "kind": "box",
      "cat": "shelf",
-     "x": 3.3,
-     "y": 8.82,
+     "x": 7.82,
+     "y": 4.15,
      "z0": 0.0,
-     "faces": "s",
+     "faces": "w",
      "w": 1.8,
      "d": 0.3,
      "h": 2.0,
+     "fixed": "accessible from the Production aisle",
      "mesh": "bookshelf",
      "refs": [
       "prop:bookshelf",
@@ -299,14 +303,14 @@
      "name": "Hi-fi cabinet",
      "kind": "box",
      "cat": "chest",
-     "x": 4.75,
-     "y": 8.775,
+     "x": 4.0,
+     "y": 7.24,
      "z0": 0.0,
      "faces": "s",
      "w": 1.0,
      "d": 0.45,
      "h": 0.6,
-     "fixed": "floated 345 mm (stacked on its own hi-fi); wider for the answering phone",
+     "fixed": "keep an 800 mm approach to the board aisle",
      "mesh": "hifi-cabinet",
      "refs": [
       "prop:hifi-cabinet"
@@ -317,15 +321,15 @@
      "name": "Compact hi-fi on the cabinet",
      "kind": "box",
      "cat": "chest",
-     "x": 4.95,
-     "y": 8.76,
+     "x": 4.2,
+     "y": 7.225,
      "z0": 0.6,
      "faces": "s",
      "w": 0.57,
      "d": 0.23,
      "h": 0.345,
      "on": "G21",
-     "fixed": "stood 345 mm too high",
+     "fixed": "follow the hi-fi cabinet",
      "mesh": "hifi",
      "refs": [
       "period:sony-hifi-1986",
@@ -355,12 +359,13 @@
      "kind": "box",
      "cat": "desk",
      "x": 6.1,
-     "y": 8.5,
+     "y": 7.56,
      "z0": 0.0,
      "faces": "n",
      "w": 1.6,
      "d": 0.7,
      "h": 0.74,
+     "fixed": "leave an aisle to the milestone board",
      "mesh": "trestle",
      "refs": [
       "prop:trestle-bench"
@@ -372,12 +377,13 @@
      "kind": "box",
      "cat": "monitor",
      "x": 5.65,
-     "y": 8.6,
+     "y": 7.66,
      "z0": 0.74,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
      "h": 0.3,
+     "fixed": "leave an aisle to the milestone board",
      "mesh": "monitor",
      "refs": [
       "period:colour-monitor",
@@ -390,13 +396,13 @@
      "kind": "box",
      "cat": "monitor",
      "x": 6.45,
-     "y": 8.55,
+     "y": 7.61,
      "z0": 0.74,
      "faces": "s",
      "w": 0.3,
      "d": 0.36,
      "h": 0.15,
-     "fixed": "one 300 mm box held a 439 mm +2 and a test unit: split; computer-peripherals-1987: 0.35-0.38 deep",
+     "fixed": "leave an aisle to the milestone board",
      "mesh": "test-unit",
      "refs": [
       "period:computer-peripherals-1987"
@@ -408,12 +414,13 @@
      "kind": "box",
      "cat": "desk",
      "x": 7.5,
-     "y": 8.62,
+     "y": 8.55,
      "z0": 0.0,
      "faces": "n",
      "w": 0.75,
-     "d": 0.55,
+     "d": 0.72,
      "h": 0.72,
+     "fixed": "make room for the keyboard",
      "mesh": "gate-desk",
      "refs": [
       "prop:office-desk"
@@ -425,14 +432,14 @@
      "kind": "box",
      "cat": "monitor",
      "x": 7.42,
-     "y": 8.65,
+     "y": 8.67,
      "z0": 0.97,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
      "h": 0.3,
      "on": "G29u",
-     "fixed": "the monitor stands on two units, now drawn separately",
+     "fixed": "align equipment and seat with clearance",
      "mesh": "monitor",
      "refs": [
       "period:colour-monitor",
@@ -480,16 +487,35 @@
      "kind": "round",
      "cat": "plant",
      "x": 2.3,
-     "y": 7.1,
+     "y": 7,
      "z0": 2.2,
      "faces": "",
      "w": 0.35,
      "d": 0.35,
      "h": 0.4,
-     "fixed": "stood on the floor, partly inside the stair partition",
+     "fixed": "keep foliage out of the stair wall",
      "mesh": "hanging-plant",
      "refs": [
       "period:office-houseplants-1980s"
+     ]
+    },
+    {
+     "no": "G29k",
+     "name": "Keyboard",
+     "kind": "box",
+     "cat": "other",
+     "x": 7.42,
+     "y": 8.3,
+     "z0": 0.72,
+     "faces": "s",
+     "w": 0.45,
+     "d": 0.17,
+     "h": 0.04,
+     "mesh": "keyboard",
+     "on": "G28",
+     "added": true,
+     "refs": [
+      "period:computer-peripherals-1987"
      ]
     },
     {
@@ -535,8 +561,8 @@
      "name": "Wooden chair",
      "kind": "box",
      "cat": "other",
-     "x": 7.5,
-     "y": 7.9,
+     "x": 7.42,
+     "y": 7.85,
      "z0": 0,
      "faces": "n",
      "w": 0.45,
@@ -545,6 +571,7 @@
      "mesh": "chair",
      "on": null,
      "added": true,
+     "fixed": "align equipment and seat with clearance",
      "refs": [
       "prop:wooden-chair",
       "period:round-table-and-chairs"
@@ -575,7 +602,7 @@
      "kind": "box",
      "cat": "other",
      "x": 5.65,
-     "y": 8.26,
+     "y": 7.32,
      "z0": 0.74,
      "faces": "s",
      "w": 0.439,
@@ -584,6 +611,7 @@
      "mesh": "plus2",
      "on": "G24",
      "added": true,
+     "fixed": "leave an aisle to the milestone board",
      "refs": [
       "period:zx-spectrum-plus2",
       "prop:zx-spectrum-plus2"
@@ -595,15 +623,16 @@
      "kind": "box",
      "cat": "other",
      "x": 7.42,
-     "y": 8.65,
+     "y": 8.67,
      "z0": 0.72,
      "faces": "s",
-     "w": 0.35,
-     "d": 0.4,
+     "w": 0.36,
+     "d": 0.42,
      "h": 0.25,
      "mesh": "drive-stack",
      "on": "G28",
      "added": true,
+     "fixed": "support the monitor behind the keyboard",
      "refs": [
       "period:computer-peripherals-1987"
      ]
@@ -651,7 +680,7 @@
      "name": "PCW-type word processor",
      "kind": "box",
      "cat": "other",
-     "x": 2.8,
+     "x": 3.2,
      "y": 5.72,
      "z0": 0.72,
      "faces": "n",
@@ -661,6 +690,7 @@
      "mesh": "pcw",
      "on": "G36",
      "added": true,
+     "fixed": "centre on the chair",
      "refs": [
       "period:pcw-8256",
       "prop:pcw-8256"
@@ -671,16 +701,17 @@
      "name": "Keyboard",
      "kind": "box",
      "cat": "other",
-     "x": 2.85,
+     "x": 3.2,
      "y": 6.1,
      "z0": 0.72,
      "faces": "n",
-     "w": 0.355,
-     "d": 0.15,
-     "h": 0.03,
+     "w": 0.48,
+     "d": 0.19,
+     "h": 0.045,
      "mesh": "pcw-keyboard",
      "on": "G36",
      "added": true,
+     "fixed": "centre the full keyboard",
      "refs": [
       "period:pcw-8256"
      ]
@@ -748,8 +779,8 @@
      "name": "Colour monitor",
      "kind": "box",
      "cat": "other",
-     "x": 1.45,
-     "y": 4.5,
+     "x": 1.25,
+     "y": 4.43,
      "z0": 0.72,
      "faces": "s",
      "w": 0.352,
@@ -758,6 +789,7 @@
      "mesh": "monitor",
      "on": "G37",
      "added": true,
+     "fixed": "align equipment and seat with clearance",
      "refs": [
       "period:colour-monitor",
       "prop:colour-monitor"
@@ -769,7 +801,7 @@
      "kind": "box",
      "cat": "other",
      "x": 1.25,
-     "y": 4.1,
+     "y": 4.07,
      "z0": 0.72,
      "faces": "s",
      "w": 0.439,
@@ -778,6 +810,7 @@
      "mesh": "plus2",
      "on": "G37",
      "added": true,
+     "fixed": "align equipment and seat with clearance",
      "refs": [
       "period:zx-spectrum-plus2",
       "prop:zx-spectrum-plus2"
@@ -847,7 +880,7 @@
      "kind": "box",
      "cat": "other",
      "x": 5.05,
-     "y": 0.33,
+     "y": 0.34,
      "z0": 0,
      "faces": "n",
      "w": 0.47,
@@ -856,6 +889,7 @@
      "mesh": "filing",
      "on": null,
      "added": true,
+     "fixed": "clear the south skirting",
      "refs": [
       "prop:filing-cabinet"
      ]
@@ -906,7 +940,7 @@
      "kind": "box",
      "cat": "other",
      "x": 6.7,
-     "y": 8.25,
+     "y": 7.31,
      "z0": 0.74,
      "faces": "s",
      "w": 0.245,
@@ -915,6 +949,7 @@
      "mesh": "phone",
      "on": "G24",
      "added": true,
+     "fixed": "leave an aisle to the milestone board",
      "refs": [
       "period:office-telephone-1987",
       "prop:office-telephone"
@@ -925,8 +960,8 @@
      "name": "Desk telephone",
      "kind": "box",
      "cat": "other",
-     "x": 7.75,
-     "y": 8.45,
+     "x": 7.74,
+     "y": 8.65,
      "z0": 0.72,
      "faces": "s",
      "w": 0.245,
@@ -935,6 +970,7 @@
      "mesh": "phone",
      "on": "G28",
      "added": true,
+     "fixed": "beside the drives clear of the keyboard",
      "refs": [
       "period:office-telephone-1987",
       "prop:office-telephone"
@@ -985,7 +1021,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 1.3,
-     "y": 0.075,
+     "y": 0.125,
      "z0": 0.12,
      "faces": "n",
      "w": 0.8,
@@ -1033,14 +1069,14 @@
      "kind": "box",
      "cat": "other",
      "x": 8.45,
-     "y": 8.7,
+     "y": 8.685,
      "z0": 0.0,
      "faces": "s",
      "w": 0.55,
-     "d": 0.6,
+     "d": 0.57,
      "h": 0.85,
      "under": "B1",
-     "fixed": "stood on the worktop, 900 mm up; now in the bay under it",
+     "fixed": "fit beneath the worktop clear of the rear skirting",
      "mesh": "fridge",
      "refs": [
       "period:kitchenette-1980s"
@@ -1051,15 +1087,15 @@
      "name": "Electric kettle and teapot",
      "kind": "box",
      "cat": "other",
-     "x": 8.75,
-     "y": 8.7,
+     "x": 10.55,
+     "y": 8.68,
      "z0": 0.9,
      "faces": "s",
      "w": 0.45,
      "d": 0.24,
      "h": 0.25,
      "on": "B1",
-     "fixed": "was 1.75 m up; kitchenette-1980s: 0.24 deep",
+     "fixed": "clear worktop beyond the drainer",
      "mesh": "kettle",
      "refs": [
       "period:kitchenette-1980s"
@@ -1070,14 +1106,14 @@
      "name": "Mug shelf, six mugs on hooks",
      "kind": "wall",
      "cat": "shelf",
-     "x": 9.35,
+     "x": 8.75,
      "y": 8.9,
      "z0": 1.6,
      "faces": "s",
-     "w": 0.9,
+     "w": 0.8,
      "d": 0.2,
      "h": 0.3,
-     "fixed": "the plan puts it at 1.6-1.9 m; kitchenette-1980s: six mugs need 0.75-0.9 m",
+     "fixed": "leave room for the heater over the bowl",
      "mesh": "mug-shelf",
      "refs": [
       "period:kitchenette-1980s",
@@ -1160,7 +1196,7 @@
      "name": "Radiator",
      "kind": "wall",
      "cat": "other",
-     "x": 13.325,
+     "x": 13.275,
      "y": 6.8,
      "z0": 0.1,
      "faces": "w",
@@ -1196,14 +1232,14 @@
      "name": "Doormat",
      "kind": "box",
      "cat": "rug",
-     "x": 12.9,
-     "y": 5.3,
+     "x": 13.08,
+     "y": 5.0,
      "z0": 0.0,
      "faces": "w",
-     "w": 0.5,
-     "d": 0.9,
+     "w": 0.9,
+     "d": 0.5,
      "h": 0.02,
-     "fixed": "ran into the threshold",
+     "fixed": "centre the wide edge across the entrance",
      "mesh": "doormat",
      "refs": [
       "period:exercise-mat-and-doormat"
@@ -1316,13 +1352,13 @@
      "kind": "box",
      "cat": "desk",
      "x": 8.93,
-     "y": 1.1,
+     "y": 1.2,
      "z0": 0.0,
      "faces": "n",
      "w": 1.5,
      "d": 0.75,
      "h": 0.74,
-     "fixed": "400 mm between the desks",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "desk",
      "refs": [
       "prop:office-desk"
@@ -1334,13 +1370,13 @@
      "kind": "box",
      "cat": "monitor",
      "x": 8.83,
-     "y": 1.25,
+     "y": 1.35,
      "z0": 0.74,
      "faces": "s",
      "w": 0.405,
      "d": 0.32,
      "h": 0.345,
-     "fixed": "position from the review",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "pcw",
      "refs": [
       "period:pcw-8256",
@@ -1353,13 +1389,13 @@
      "kind": "box",
      "cat": "desk",
      "x": 9.48,
-     "y": 1.2,
+     "y": 1.3,
      "z0": 0.74,
      "faces": "s",
      "w": 0.245,
      "d": 0.2,
      "h": 0.07,
-     "fixed": "position from the review",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "phone",
      "refs": [
       "period:office-telephone-1987",
@@ -1372,13 +1408,13 @@
      "kind": "box",
      "cat": "desk",
      "x": 11.15,
-     "y": 1.1,
+     "y": 1.2,
      "z0": 0.0,
      "faces": "n",
      "w": 1.5,
      "d": 0.75,
      "h": 0.74,
-     "fixed": "400 mm between the desks",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "desk",
      "refs": [
       "prop:office-desk"
@@ -1390,13 +1426,13 @@
      "kind": "box",
      "cat": "desk",
      "x": 11.7,
-     "y": 1.25,
+     "y": 1.35,
      "z0": 0.74,
      "faces": "s",
      "w": 0.245,
      "d": 0.2,
      "h": 0.07,
-     "fixed": "position from the review",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "phone",
      "refs": [
       "period:office-telephone-1987",
@@ -1408,14 +1444,14 @@
      "name": "Swivel chair",
      "kind": "box",
      "cat": "seat",
-     "x": 11.15,
-     "y": 0.4,
+     "x": 11.05,
+     "y": 0.48,
      "z0": 0.0,
      "faces": "n",
      "w": 0.6,
      "d": 0.6,
      "h": 0.9,
-     "fixed": "position from the review",
+     "fixed": "align equipment and seat with clearance",
      "mesh": "swivel",
      "refs": [
       "prop:swivel-chair"
@@ -1445,13 +1481,13 @@
      "kind": "box",
      "cat": "computer",
      "x": 11.05,
-     "y": 0.91,
+     "y": 1.01,
      "z0": 0.74,
      "faces": "s",
      "w": 0.439,
      "d": 0.174,
      "h": 0.056,
-     "fixed": "position from the review",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "plus2",
      "refs": [
       "period:zx-spectrum-plus2",
@@ -1464,13 +1500,13 @@
      "kind": "box",
      "cat": "monitor",
      "x": 11.05,
-     "y": 1.24,
+     "y": 1.34,
      "z0": 0.74,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
      "h": 0.3,
-     "fixed": "its back overhung the desk",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "monitor",
      "refs": [
       "period:colour-monitor",
@@ -1483,13 +1519,13 @@
      "kind": "round",
      "cat": "desk",
      "x": 8.35,
-     "y": 0.95,
+     "y": 1.05,
      "z0": 0.74,
      "faces": "",
      "w": 0.083,
      "d": 0.083,
      "h": 0.095,
-     "fixed": "position from the review",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "mug",
      "refs": [
       "period:tea-mug",
@@ -1519,12 +1555,13 @@
      "kind": "box",
      "cat": "computer",
      "x": 9.05,
-     "y": 4.17,
+     "y": 4.14,
      "z0": 0.0,
      "faces": "s",
      "w": 1.2,
      "d": 0.35,
      "h": 2.0,
+     "fixed": "clear the north skirting",
      "mesh": "bookshelf",
      "refs": [
       "prop:bookshelf",
@@ -1537,12 +1574,13 @@
      "kind": "box",
      "cat": "chest",
      "x": 11.75,
-     "y": 4.04,
+     "y": 4.01,
      "z0": 0.0,
      "faces": "s",
      "w": 0.47,
      "d": 0.62,
      "h": 1.32,
+     "fixed": "clear the north skirting",
      "mesh": "filing",
      "refs": [
       "prop:filing-cabinet"
@@ -1554,12 +1592,13 @@
      "kind": "wall",
      "cat": "wallpiece",
      "x": 8.165,
-     "y": 1.9,
+     "y": 1.55,
      "z0": 1.2,
      "faces": "e",
      "w": 1.5,
      "d": 0.03,
      "h": 1.0,
+     "fixed": "end before the proof rack",
      "mesh": "pinboard",
      "refs": [
       "period:wall-boards-1980s"
@@ -1588,13 +1627,13 @@
      "kind": "box",
      "cat": "other",
      "x": 11.65,
-     "y": 0.93,
+     "y": 1.03,
      "z0": 0.74,
      "faces": "s",
      "w": 0.14,
      "d": 0.25,
      "h": 0.05,
-     "fixed": "position from the review",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "data-recorder",
      "refs": [
       "period:data-recorder",
@@ -1607,13 +1646,13 @@
      "kind": "box",
      "cat": "computer",
      "x": 9.27,
-     "y": 1.35,
+     "y": 1.45,
      "z0": 0.74,
      "faces": "s",
      "w": 0.15,
      "d": 0.06,
      "h": 0.21,
-     "fixed": "proof-correction: an A5 card under 1 mm, propped on a stand",
+     "fixed": "move the Press workstations north for chair space",
      "mesh": "proof-card",
      "refs": [
       "period:proof-correction"
@@ -1624,8 +1663,8 @@
      "name": "Swivel chair",
      "kind": "box",
      "cat": "other",
-     "x": 8.93,
-     "y": 0.42,
+     "x": 8.83,
+     "y": 0.52,
      "z0": 0,
      "faces": "n",
      "w": 0.6,
@@ -1634,6 +1673,7 @@
      "mesh": "swivel",
      "on": null,
      "added": true,
+     "fixed": "align equipment and seat with clearance",
      "refs": [
       "prop:swivel-chair"
      ]
@@ -1644,15 +1684,16 @@
      "kind": "box",
      "cat": "other",
      "x": 8.83,
-     "y": 0.92,
+     "y": 1.02,
      "z0": 0.74,
      "faces": "s",
-     "w": 0.56,
+     "w": 0.48,
      "d": 0.19,
      "h": 0.045,
      "mesh": "pcw-keyboard",
      "on": "E1",
      "added": true,
+     "fixed": "full keyboard on the relocated desk",
      "refs": [
       "period:pcw-8256"
      ]
@@ -1663,7 +1704,7 @@
      "kind": "box",
      "cat": "other",
      "x": 10.55,
-     "y": 1.15,
+     "y": 1.25,
      "z0": 0.74,
      "faces": "-",
      "w": 0.083,
@@ -1672,6 +1713,7 @@
      "mesh": "mug",
      "on": "E5",
      "added": true,
+     "fixed": "move the Press workstations north for chair space",
      "refs": [
       "period:tea-mug",
       "prop:tea-mug"
@@ -1683,7 +1725,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 9.4,
-     "y": 0.075,
+     "y": 0.125,
      "z0": 0.12,
      "faces": "n",
      "w": 0.8,
@@ -1713,13 +1755,14 @@
      "name": "Meeting table",
      "kind": "box",
      "cat": "desk",
-     "x": 3.55,
+     "x": 3.3,
      "y": 2.1,
      "z0": 0.0,
      "faces": "",
      "w": 4.6,
      "d": 1.1,
      "h": 0.74,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-table",
      "refs": [
       "prop:meeting-table"
@@ -1730,13 +1773,14 @@
      "name": "Chair, south side 1",
      "kind": "box",
      "cat": "seat",
-     "x": 1.58,
+     "x": 1.33,
      "y": 1.3,
      "z0": 0.0,
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1748,13 +1792,14 @@
      "name": "Chair, south side 2",
      "kind": "box",
      "cat": "seat",
-     "x": 2.24,
+     "x": 1.99,
      "y": 1.3,
      "z0": 0.0,
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1766,13 +1811,14 @@
      "name": "Chair, south side 3",
      "kind": "box",
      "cat": "seat",
-     "x": 2.9,
+     "x": 2.65,
      "y": 1.3,
      "z0": 0.0,
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1784,13 +1830,14 @@
      "name": "Chair, south side 4",
      "kind": "box",
      "cat": "seat",
-     "x": 3.56,
+     "x": 3.31,
      "y": 1.3,
      "z0": 0.0,
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1802,13 +1849,14 @@
      "name": "Chair, south side 5",
      "kind": "box",
      "cat": "seat",
-     "x": 4.22,
+     "x": 3.97,
      "y": 1.3,
      "z0": 0.0,
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1820,13 +1868,14 @@
      "name": "Chair, south side 6",
      "kind": "box",
      "cat": "seat",
-     "x": 4.88,
+     "x": 4.63,
      "y": 1.3,
      "z0": 0.0,
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1838,13 +1887,14 @@
      "name": "Chair, south side 7",
      "kind": "box",
      "cat": "seat",
-     "x": 5.54,
+     "x": 5.29,
      "y": 1.3,
      "z0": 0.0,
      "faces": "n",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1856,13 +1906,14 @@
      "name": "Chair, north side 1",
      "kind": "box",
      "cat": "seat",
-     "x": 1.58,
+     "x": 1.33,
      "y": 2.9,
      "z0": 0.0,
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1874,13 +1925,14 @@
      "name": "Chair, north side 2",
      "kind": "box",
      "cat": "seat",
-     "x": 2.24,
+     "x": 1.99,
      "y": 2.9,
      "z0": 0.0,
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1892,13 +1944,14 @@
      "name": "Chair, north side 3",
      "kind": "box",
      "cat": "seat",
-     "x": 2.9,
+     "x": 2.65,
      "y": 2.9,
      "z0": 0.0,
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1910,13 +1963,14 @@
      "name": "Chair, north side 4",
      "kind": "box",
      "cat": "seat",
-     "x": 3.56,
+     "x": 3.31,
      "y": 2.9,
      "z0": 0.0,
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1928,13 +1982,14 @@
      "name": "Chair, north side 5",
      "kind": "box",
      "cat": "seat",
-     "x": 4.22,
+     "x": 3.97,
      "y": 2.9,
      "z0": 0.0,
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1946,13 +2001,14 @@
      "name": "Chair, north side 6",
      "kind": "box",
      "cat": "seat",
-     "x": 4.88,
+     "x": 4.63,
      "y": 2.9,
      "z0": 0.0,
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1964,13 +2020,14 @@
      "name": "Chair, north side 7",
      "kind": "box",
      "cat": "seat",
-     "x": 5.54,
+     "x": 5.29,
      "y": 2.9,
      "z0": 0.0,
      "faces": "s",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -1982,13 +2039,14 @@
      "name": "Chair, west end",
      "kind": "box",
      "cat": "seat",
-     "x": 0.95,
+     "x": 0.7,
      "y": 2.1,
      "z0": 0.0,
      "faces": "e",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -2000,14 +2058,14 @@
      "name": "Chair, east end",
      "kind": "box",
      "cat": "seat",
-     "x": 6.075,
+     "x": 5.825,
      "y": 2.1,
      "z0": 0.0,
      "faces": "w",
      "w": 0.45,
      "d": 0.45,
      "h": 0.9,
-     "fixed": "blocked the double doors",
+     "fixed": "move the meeting group west clear of both leaves",
      "mesh": "meeting-chair",
      "refs": [
       "period:executive-chair-1980s",
@@ -2019,14 +2077,14 @@
      "name": "Whiteboard on an easel",
      "kind": "box",
      "cat": "easel",
-     "x": 0.31,
+     "x": 0.52,
      "y": 0.75,
      "z0": 0.0,
      "faces": "e",
      "w": 1.2,
      "d": 0.6,
      "h": 1.9,
-     "fixed": "stood behind the end chair",
+     "fixed": "clear the west wall",
      "mesh": "whiteboard-easel",
      "refs": [
       "prop:whiteboard-easel"
@@ -2092,7 +2150,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 1.3,
-     "y": 0.075,
+     "y": 0.125,
      "z0": 0.12,
      "faces": "n",
      "w": 0.8,
@@ -2174,14 +2232,14 @@
      "name": "Plant on the window sill",
      "kind": "round",
      "cat": "plant",
-     "x": 4.9,
+     "x": 4,
      "y": 9.15,
      "z0": 0.8,
      "faces": "",
      "w": 0.22,
      "d": 0.18,
      "h": 0.35,
-     "fixed": "office-houseplants-1980s: a sill pot 150-250 x 150-200 x 200-400",
+     "fixed": "centre pot on the north sill",
      "mesh": "pot-plant",
      "refs": [
       "period:office-houseplants-1980s"
@@ -2210,7 +2268,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 1.3,
-     "y": 8.925,
+     "y": 8.875,
      "z0": 0.12,
      "faces": "s",
      "w": 0.8,
@@ -2380,13 +2438,13 @@
      "kind": "box",
      "cat": "easel",
      "x": 10.75,
-     "y": 8.7,
+     "y": 8.5,
      "z0": 0.0,
      "faces": "s",
      "w": 1.2,
      "d": 0.5,
      "h": 1.7,
-     "fixed": "clear of the north window in the regular bays (ADR-0112)",
+     "fixed": "keep rear legs clear of masonry",
      "mesh": "display-easel",
      "refs": [
       "prop:display-easel"
@@ -2504,7 +2562,7 @@
      "kind": "box",
      "cat": "other",
      "x": 12.63,
-     "y": 5.88,
+     "y": 5.35,
      "z0": 0,
      "faces": "w",
      "w": 0.6,
@@ -2513,6 +2571,7 @@
      "mesh": "swivel",
      "on": null,
      "added": true,
+     "fixed": "align equipment and seat with clearance",
      "refs": [
       "prop:swivel-chair"
      ]
@@ -2639,7 +2698,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 9.4,
-     "y": 8.925,
+     "y": 8.875,
      "z0": 0.12,
      "faces": "s",
      "w": 0.8,
@@ -2851,12 +2910,13 @@
      "kind": "wall",
      "cat": "wallpiece",
      "x": 11.85,
-     "y": 4.74,
+     "y": 4.735,
      "z0": 1.6,
      "faces": "s",
      "w": 1.3,
-     "d": 0.02,
+     "d": 0.03,
      "h": 0.6,
+     "fixed": "match centre frame depth",
      "mesh": "gold-disc",
      "refs": [
       "period:framed-prints-1980s",
@@ -2889,11 +2949,11 @@
      "x": 12.2,
      "y": 1.05,
      "z0": 0.0,
-     "faces": "w",
+     "faces": "e",
      "w": 1.7,
      "d": 0.8,
      "h": 0.74,
-     "fixed": "550 mm behind it",
+     "fixed": "work from the open side of the desk",
      "mesh": "desk",
      "refs": [
       "prop:office-desk"
@@ -2914,6 +2974,26 @@
      "mesh": "rug",
      "refs": [
       "period:rugs-1980s"
+     ]
+    },
+    {
+     "no": "D14c",
+     "name": "Manuscript chair",
+     "kind": "box",
+     "cat": "other",
+     "x": 11.45,
+     "y": 1.05,
+     "z0": 0,
+     "faces": "e",
+     "w": 0.45,
+     "d": 0.45,
+     "h": 0.9,
+     "mesh": "chair",
+     "on": null,
+     "added": true,
+     "refs": [
+      "prop:wooden-chair",
+      "period:round-table-and-chairs"
      ]
     },
     {
@@ -2942,7 +3022,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 9.4,
-     "y": 0.075,
+     "y": 0.125,
      "z0": 0.12,
      "faces": "n",
      "w": 0.8,
@@ -3079,12 +3159,13 @@
      "kind": "wall",
      "cat": "other",
      "x": 8.29,
-     "y": 8.0,
+     "y": 8.15,
      "z0": 1.2,
      "faces": "w",
      "w": 0.35,
      "d": 0.02,
      "h": 0.45,
+     "fixed": "clear the Accounts architrave",
      "mesh": "print",
      "refs": [
       "period:framed-prints-1980s"
@@ -3115,7 +3196,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 1.3,
-     "y": 8.925,
+     "y": 8.875,
      "z0": 0.12,
      "faces": "s",
      "w": 0.8,
@@ -3146,12 +3227,13 @@
      "kind": "box",
      "cat": "chest",
      "x": 8.76,
-     "y": 5.8,
+     "y": 5.79,
      "z0": 0.0,
      "faces": "e",
      "w": 0.47,
      "d": 0.62,
      "h": 1.32,
+     "fixed": "space files clear of the door casing",
      "mesh": "filing",
      "refs": [
       "prop:filing-cabinet"
@@ -3163,12 +3245,13 @@
      "kind": "box",
      "cat": "chest",
      "x": 8.76,
-     "y": 6.28,
+     "y": 6.2625,
      "z0": 0.0,
      "faces": "e",
      "w": 0.47,
      "d": 0.62,
      "h": 1.32,
+     "fixed": "space files clear of the door casing",
      "mesh": "filing",
      "refs": [
       "prop:filing-cabinet"
@@ -3180,12 +3263,13 @@
      "kind": "box",
      "cat": "chest",
      "x": 8.76,
-     "y": 6.76,
+     "y": 6.735,
      "z0": 0.0,
      "faces": "e",
      "w": 0.47,
      "d": 0.62,
      "h": 1.32,
+     "fixed": "space files clear of the door casing",
      "mesh": "filing",
      "refs": [
       "prop:filing-cabinet"
@@ -3197,12 +3281,13 @@
      "kind": "wall",
      "cat": "wallpiece",
      "x": 8.465,
-     "y": 8.4,
+     "y": 8.47,
      "z0": 1.4,
      "faces": "e",
-     "w": 1.1,
+     "w": 0.98,
      "d": 0.03,
      "h": 0.7,
+     "fixed": "fit above the cabinet beyond the trim",
      "mesh": "pinboard",
      "refs": [
       "period:wall-boards-1980s"
@@ -3251,13 +3336,13 @@
      "kind": "box",
      "cat": "desk",
      "x": 10.6,
-     "y": 7.55,
+     "y": 7.1,
      "z0": 0.0,
      "faces": "w",
      "w": 1.6,
      "d": 0.8,
      "h": 0.74,
-     "fixed": "295 mm and 200 mm routes round it",
+     "fixed": "align Accounts workstation south of the bookcase aisle",
      "mesh": "desk-pedestal",
      "refs": [
       "prop:pedestal-desk"
@@ -3269,13 +3354,13 @@
      "kind": "box",
      "cat": "monitor",
      "x": 10.42,
-     "y": 7.25,
+     "y": 7.1,
      "z0": 0.74,
      "faces": "e",
      "w": 0.405,
      "d": 0.32,
      "h": 0.345,
-     "fixed": "position from the review",
+     "fixed": "align Accounts workstation south of the bookcase aisle",
      "mesh": "pcw",
      "refs": [
       "period:pcw-8256",
@@ -3288,13 +3373,13 @@
      "kind": "box",
      "cat": "other",
      "x": 10.75,
-     "y": 7.82,
+     "y": 7.63,
      "z0": 0.74,
      "faces": "e",
      "w": 0.44,
      "d": 0.345,
      "h": 0.03,
-     "fixed": "office-stationery-1987: a ledger open, 440 x 345",
+     "fixed": "align Accounts workstation south of the bookcase aisle",
      "mesh": "ledger",
      "refs": [
       "period:office-stationery-1987"
@@ -3306,13 +3391,13 @@
      "kind": "box",
      "cat": "other",
      "x": 10.4,
-     "y": 8.19,
+     "y": 7.74,
      "z0": 0.74,
      "faces": "e",
      "w": 0.25,
      "d": 0.32,
      "h": 0.15,
-     "fixed": "position from the review",
+     "fixed": "align Accounts workstation south of the bookcase aisle",
      "mesh": "adding-machine",
      "refs": [
       "prop:adding-machine"
@@ -3359,7 +3444,7 @@
      "kind": "box",
      "cat": "other",
      "x": 11.55,
-     "y": 7.35,
+     "y": 7.1,
      "z0": 0,
      "faces": "w",
      "w": 0.65,
@@ -3368,6 +3453,7 @@
      "mesh": "exec-chair",
      "on": null,
      "added": true,
+     "fixed": "align Accounts workstation south of the bookcase aisle",
      "refs": [
       "period:executive-chair-1980s"
      ]
@@ -3378,15 +3464,16 @@
      "kind": "box",
      "cat": "other",
      "x": 10.75,
-     "y": 7.25,
+     "y": 7.1,
      "z0": 0.74,
      "faces": "e",
-     "w": 0.56,
+     "w": 0.48,
      "d": 0.19,
      "h": 0.045,
      "mesh": "pcw-keyboard",
      "on": "C7",
      "added": true,
+     "fixed": "full keyboard aligned to the seat",
      "refs": [
       "period:pcw-8256"
      ]
@@ -3397,7 +3484,7 @@
      "kind": "box",
      "cat": "other",
      "x": 10.45,
-     "y": 6.92,
+     "y": 6.47,
      "z0": 0.74,
      "faces": "e",
      "w": 0.245,
@@ -3406,6 +3493,7 @@
      "mesh": "phone",
      "on": "C7",
      "added": true,
+     "fixed": "align Accounts workstation south of the bookcase aisle",
      "refs": [
       "period:office-telephone-1987",
       "prop:office-telephone"
@@ -3417,7 +3505,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 9.4,
-     "y": 8.925,
+     "y": 8.875,
      "z0": 0.12,
      "faces": "s",
      "w": 0.8,
@@ -3465,14 +3553,14 @@
      "name": "Computer",
      "kind": "box",
      "cat": "monitor",
-     "x": 9.47,
+     "x": 9.5,
      "y": 0.8,
      "z0": 0.74,
      "faces": "e",
      "w": 0.352,
      "d": 0.415,
      "h": 0.3,
-     "fixed": "position from the review",
+     "fixed": "keep the tube on the desk",
      "mesh": "monitor",
      "refs": [
       "period:colour-monitor",
@@ -3502,13 +3590,14 @@
      "name": "Rug under desk",
      "kind": "box",
      "cat": "desk",
-     "x": 9.75,
+     "x": 9.9,
      "y": 1.0,
      "z0": 0.0,
      "faces": "",
-     "w": 2.4,
+     "w": 2.1,
      "d": 1.8,
      "h": 0.01,
+     "fixed": "clear the bookshelf",
      "mesh": "rug",
      "refs": [
       "period:rugs-1980s"
@@ -3681,7 +3770,7 @@
      "name": "Keyboard",
      "kind": "box",
      "cat": "other",
-     "x": 9.8,
+     "x": 9.84,
      "y": 0.8,
      "z0": 0.74,
      "faces": "e",
@@ -3691,6 +3780,7 @@
      "mesh": "keyboard",
      "on": "M1",
      "added": true,
+     "fixed": "clear the monitor bezel",
      "refs": [
       "period:computer-peripherals-1987"
      ]
@@ -3759,8 +3849,8 @@
      "name": "Radiator",
      "kind": "wall",
      "cat": "other",
-     "x": 9.4,
-     "y": 0.075,
+     "x": 12.1,
+     "y": 0.125,
      "z0": 0.12,
      "faces": "n",
      "w": 0.8,
@@ -3768,6 +3858,7 @@
      "h": 0.6,
      "mesh": "radiator",
      "added": true,
+     "fixed": "use the other south window clear of the desk",
      "refs": [
       "period:column-radiator"
      ]
@@ -3807,13 +3898,14 @@
      "name": "Cub-type 14-inch monitor: the games portfolio, live",
      "kind": "box",
      "cat": "monitor",
-     "x": 2.75,
+     "x": 3.3,
      "y": 1.65,
      "z0": 0.74,
      "faces": "s",
      "w": 0.352,
      "d": 0.415,
      "h": 0.3,
+     "fixed": "align equipment and seat with clearance",
      "mesh": "monitor",
      "refs": [
       "period:colour-monitor",
@@ -3825,13 +3917,14 @@
      "name": "Spectrum +2, keys",
      "kind": "box",
      "cat": "computer",
-     "x": 3.1,
+     "x": 3.3,
      "y": 1.25,
      "z0": 0.74,
      "faces": "s",
      "w": 0.439,
      "d": 0.174,
      "h": 0.056,
+     "fixed": "align equipment and seat with clearance",
      "mesh": "plus2",
      "refs": [
       "period:zx-spectrum-plus2",
@@ -3985,7 +4078,7 @@
      "name": "Leather swivel chair",
      "kind": "box",
      "cat": "other",
-     "x": 3.05,
+     "x": 3.3,
      "y": 0.62,
      "z0": 0,
      "faces": "n",
@@ -3995,6 +4088,7 @@
      "mesh": "exec-chair",
      "on": null,
      "added": true,
+     "fixed": "align equipment and seat with clearance",
      "refs": [
       "period:executive-chair-1980s"
      ]
@@ -4005,7 +4099,7 @@
      "kind": "wall",
      "cat": "other",
      "x": 1.3,
-     "y": 0.075,
+     "y": 0.125,
      "z0": 0.12,
      "faces": "n",
      "w": 0.8,
@@ -4036,7 +4130,7 @@
      "kind": "box",
      "cat": "other",
      "x": 7.35,
-     "y": 0.42,
+     "y": 0.81,
      "z0": 0,
      "faces": "e",
      "w": 0.4,
@@ -4045,6 +4139,7 @@
      "mesh": "wc",
      "on": null,
      "added": true,
+     "fixed": "leave leg space north of the basin",
      "refs": [
       "period:office-washroom-1980s"
      ]
@@ -4054,16 +4149,17 @@
      "name": "Wash basin",
      "kind": "box",
      "cat": "other",
-     "x": 7.98,
-     "y": 0.21,
+     "x": 8.13,
+     "y": 0.3,
      "z0": 0,
-     "faces": "n",
-     "w": 0.5,
-     "d": 0.4,
+     "faces": "w",
+     "w": 0.42,
+     "d": 0.34,
      "h": 0.85,
      "mesh": "basin",
      "on": null,
      "added": true,
+     "fixed": "compact basin on the east wall",
      "refs": [
       "period:office-washroom-1980s"
      ]
@@ -4073,16 +4169,17 @@
      "name": "Mirror",
      "kind": "box",
      "cat": "other",
-     "x": 7.98,
-     "y": 0.01,
-     "z0": 1.15,
-     "faces": "n",
+     "x": 8.29,
+     "y": 0.3,
+     "z0": 1.56,
+     "faces": "w",
      "w": 0.35,
      "d": 0.02,
      "h": 0.45,
      "mesh": "mirror",
      "on": null,
      "added": true,
+     "fixed": "above heater and tiles",
      "refs": [
       "period:office-washroom-1980s"
      ]
@@ -4093,8 +4190,8 @@
      "kind": "box",
      "cat": "other",
      "x": 8.24,
-     "y": 0.45,
-     "z0": 1.0,
+     "y": 0.3,
+     "z0": 1.23,
      "faces": "w",
      "w": 0.18,
      "d": 0.12,
@@ -4102,6 +4199,7 @@
      "mesh": "water-heater",
      "on": null,
      "added": true,
+     "fixed": "over the bowl",
      "refs": [
       "period:office-washroom-1980s",
       "period:kitchenette-1980s"
@@ -4131,9 +4229,9 @@
      "name": "Extractor fan",
      "kind": "box",
      "cat": "other",
-     "x": 7.3,
+     "x": 7.6,
      "y": 0.025,
-     "z0": 2.55,
+     "z0": 2.3,
      "faces": "n",
      "w": 0.2,
      "d": 0.05,
@@ -4141,6 +4239,7 @@
      "mesh": "extractor",
      "on": null,
      "added": true,
+     "fixed": "below steam main on solid brick",
      "refs": [
       "period:office-washroom-1980s",
       "period:office-electrics-1987"
@@ -4184,7 +4283,7 @@
      "kind": "box",
      "cat": "other",
      "x": 6.5,
-     "y": 0.42,
+     "y": 0.74,
      "z0": 0,
      "faces": "e",
      "w": 0.4,
@@ -4193,6 +4292,7 @@
      "mesh": "wc",
      "on": null,
      "added": true,
+     "fixed": "leave leg space towards the shower",
      "refs": [
       "period:office-washroom-1980s"
      ]
@@ -4202,16 +4302,17 @@
      "name": "Wash basin",
      "kind": "box",
      "cat": "other",
-     "x": 7.27,
-     "y": 0.21,
+     "x": 6.32,
+     "y": 0.26,
      "z0": 0,
-     "faces": "n",
-     "w": 0.45,
-     "d": 0.4,
+     "faces": "e",
+     "w": 0.4,
+     "d": 0.34,
      "h": 0.85,
      "mesh": "basin",
      "on": null,
      "added": true,
+     "fixed": "basin on solid west wall clear of window",
      "refs": [
       "period:office-washroom-1980s"
      ]
@@ -4221,16 +4322,17 @@
      "name": "Mirror",
      "kind": "box",
      "cat": "other",
-     "x": 7.35,
-     "y": 0.01,
-     "z0": 1.15,
-     "faces": "n",
+     "x": 6.16,
+     "y": 0.26,
+     "z0": 1.56,
+     "faces": "e",
      "w": 0.28,
      "d": 0.02,
      "h": 0.45,
      "mesh": "mirror",
      "on": null,
      "added": true,
+     "fixed": "above heater and tiles",
      "refs": [
       "period:office-washroom-1980s"
      ]
@@ -4241,8 +4343,8 @@
      "kind": "box",
      "cat": "other",
      "x": 6.21,
-     "y": 0.55,
-     "z0": 1.0,
+     "y": 0.26,
+     "z0": 1.23,
      "faces": "e",
      "w": 0.18,
      "d": 0.12,
@@ -4250,6 +4352,7 @@
      "mesh": "water-heater",
      "on": null,
      "added": true,
+     "fixed": "over the bowl",
      "refs": [
       "period:office-washroom-1980s",
       "period:kitchenette-1980s"
@@ -4279,9 +4382,9 @@
      "name": "Extractor fan",
      "kind": "box",
      "cat": "other",
-     "x": 7.35,
+     "x": 7.36,
      "y": 0.025,
-     "z0": 2.55,
+     "z0": 2.3,
      "faces": "n",
      "w": 0.2,
      "d": 0.05,
@@ -4289,27 +4392,10 @@
      "mesh": "extractor",
      "on": null,
      "added": true,
+     "fixed": "below steam main",
      "refs": [
       "period:office-washroom-1980s",
       "period:office-electrics-1987"
-     ]
-    },
-    {
-     "no": "wc--rad",
-     "name": "Radiator",
-     "kind": "wall",
-     "cat": "other",
-     "x": 6.7,
-     "y": 0.075,
-     "z0": 0.12,
-     "faces": "n",
-     "w": 0.8,
-     "d": 0.15,
-     "h": 0.6,
-     "mesh": "radiator",
-     "added": true,
-     "refs": [
-      "period:column-radiator"
      ]
     }
    ],
@@ -4354,7 +4440,7 @@
      "b": 6.8,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:panel"
+     "kind": "door:panel:positive"
     }
    ]
   },
@@ -4370,7 +4456,7 @@
      "b": 11.0,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:panel"
+     "kind": "door:plank:negative"
     }
    ]
   },
@@ -4394,14 +4480,14 @@
      "b": 7.8,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:plank"
+     "kind": "door:plank:positive"
     },
     {
      "a": 2.0,
      "b": 2.9,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:plank"
+     "kind": "door:plank:positive"
     }
    ]
   },
@@ -4433,7 +4519,7 @@
      "b": 2.8,
      "z0": 0,
      "z1": 2.2,
-     "kind": "double door:white:out"
+     "kind": "double door:white:negative"
     }
    ]
   },
@@ -4449,14 +4535,14 @@
      "b": 7.8,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:frosted"
+     "kind": "door:frosted:positive"
     },
     {
      "a": 1.35,
      "b": 2.15,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:glazed"
+     "kind": "door:glazed:positive:high"
     },
     {
      "a": 4.35,
@@ -4503,7 +4589,7 @@
      "b": 5.8,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:panel"
+     "kind": "door:panel:negative"
     }
    ]
   },
@@ -4523,11 +4609,11 @@
    "to": 8.375,
    "openings": [
     {
-     "a": 7.55,
-     "b": 8.25,
+     "a": 7.45,
+     "b": 8.15,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:panel:out"
+     "kind": "door:panel:positive:high"
     }
    ]
   },
@@ -4543,7 +4629,7 @@
      "b": 7.6,
      "z0": 0,
      "z1": 2.05,
-     "kind": "door:panel:out"
+     "kind": "door:panel:positive"
     }
    ]
   }
@@ -4557,7 +4643,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4567,7 +4654,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4577,7 +4665,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4587,7 +4676,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4597,7 +4687,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4607,7 +4698,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4617,7 +4709,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4627,7 +4720,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": true
+   "blind": true,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4637,7 +4731,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4647,7 +4742,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4657,7 +4753,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4667,7 +4764,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4677,7 +4775,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": true
   },
   {
    "face": "s",
@@ -4687,7 +4786,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "s",
@@ -4697,7 +4797,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4707,7 +4808,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": true
+   "blind": true,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4717,7 +4819,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": true
+   "blind": true,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4727,7 +4830,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": true
+   "blind": true,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4737,7 +4841,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": true
+   "blind": true,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4747,7 +4852,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": true
+   "blind": true,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4757,7 +4863,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4767,7 +4874,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4777,7 +4885,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4787,7 +4896,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4797,7 +4907,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4807,7 +4918,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4817,7 +4929,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4827,7 +4940,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4837,7 +4951,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "n",
@@ -4847,7 +4962,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "w",
@@ -4857,7 +4973,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "w",
@@ -4867,7 +4984,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "w",
@@ -4877,7 +4995,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "w",
@@ -4887,7 +5006,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "w",
@@ -4897,7 +5017,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "w",
@@ -4907,7 +5028,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "e",
@@ -4917,7 +5039,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "e",
@@ -4927,7 +5050,8 @@
    "z0": 0.8,
    "z1": 3.0,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "e",
@@ -4937,7 +5061,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "e",
@@ -4947,7 +5072,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "e",
@@ -4957,7 +5083,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   },
   {
    "face": "e",
@@ -4967,7 +5094,8 @@
    "z0": 0.8,
    "z1": 2.9,
    "arch": false,
-   "blind": false
+   "blind": false,
+   "obscured": false
   }
  ],
  "street_door": {

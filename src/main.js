@@ -39,7 +39,12 @@ function mat(key) {
   m.name = key; mats.set(key, m); return m;
 }
 const tex = (t, extra = {}) => new THREE.MeshStandardMaterial({ map: t.map, roughness: t.rough ?? 0.85, metalness: 0, ...(t.bump ? { bumpMap: t.bump, bumpScale: t.bumpScale ?? 1 } : {}), ...extra });
+const rug = (color, layer) => new THREE.MeshStandardMaterial({
+  color, roughness: 1, polygonOffset: true, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer,
+});
 const MATERIALS = {
+  rugBorder: () => rug(0x2a2030, 1), rugField: () => rug(0x7a2026, 2),
+  rugPattern: () => rug(0x2a2030, 3), rugCentre: () => rug(0xd9c9a0, 4),
   brick: () => tex(TEX.brick), boards: () => tex(TEX.boards), slate: () => tex(TEX.slate), cobbles: () => tex(TEX.cobbles),
   setts: () => tex(TEX.setts), lawn: () => tex(TEX.lawn), flags: () => tex(TEX.flags), tarmac: () => tex(TEX.tarmac),
   plaster: () => new THREE.MeshStandardMaterial({ color: 0xd8d0bf, roughness: 0.95 }),
@@ -47,6 +52,7 @@ const MATERIALS = {
   frame: () => new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.5 }),
   sill: () => new THREE.MeshStandardMaterial({ color: 0x9c968a, roughness: 0.8 }),
   glass: () => new THREE.MeshStandardMaterial({ color: 0x9fb8c4, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.22, depthWrite: false }),
+  obscured: () => new THREE.MeshStandardMaterial({ color: 0xc4d1ce, roughness: 0.95 }),
   green: () => new THREE.MeshStandardMaterial({ color: 0x14432a, roughness: 0.5 }),
   coping: () => new THREE.MeshStandardMaterial({ color: 0x23232a, roughness: 0.6 }),
   iron: () => new THREE.MeshStandardMaterial({ color: 0x0c0c0c, roughness: 0.5, metalness: 0.6 }),
@@ -125,7 +131,7 @@ function slab(layer, key, x0, x1, y0, y1, z0, z1, holes = []) {
 // ---------------------------------------------------------------- the building
 const W = B.w, D = B.d, TOP = ST * B.floors;
 const stairHoles = [null, null, null];   // each upper floor is cut open over the whole flight that rises to it
-for (const s of mill.stair) stairHoles[s.floor + 1] = { x0: Math.min(s.x0, s.x1), x1: Math.max(s.x0, s.x1), y0: s.y0, y1: s.y1 };
+for (const s of mill.stair) stairHoles[s.floor + 1] = { x0: Math.min(s.x0, s.x1), x1: Math.max(s.x0, s.x1), y0: s.y0 - 0.045, y1: s.y1 + 0.015 };
 // a wide opening is a row of sash windows with brick piers between (no single sash is over 1.25 m wide)
 function lights(o) {
   const n = Math.ceil((o.b - o.a) / 1.25 - 1e-6), pier = 0.25, w = (o.b - o.a - (n - 1) * pier) / n;
@@ -140,15 +146,27 @@ for (let f = 0; f < B.floors; f++) {
   else { slab(L, 'boards', 0, W, 0, D, z - 0.02, z, holes); slab(L, 'plaster', 0, W, 0, D, z - (ST - B.ceiling), z - 0.02, holes); }
   // exterior walls of this storey, with its windows (and the street door)
   const z1 = f === B.floors - 1 ? TOP : z + ST;
-  const ops = (face, blind = false) => mill.windows.filter((w) => w.face === face && w.floor === f && (blind || !w.blind)).flatMap((w) => lights({ a: w.a, b: w.b, z0: z + w.z0, z1: z + w.z1, arch: w.arch }))
+  const ops = (face, blind = false) => mill.windows.filter((w) => w.face === face && w.floor === f && (blind || !w.blind)).flatMap((w) => lights({ a: w.a, b: w.b, z0: z + w.z0, z1: z + w.z1, arch: w.arch, obscured: w.obscured }))
     .concat(mill.street_door.face === face && mill.street_door.floor === f ? [{ a: mill.street_door.a, b: mill.street_door.b, z0: z, z1: z + mill.street_door.z1 }] : []);
-  wall(L, 'brick', 'x', -T, 0, -T, W + T, z, z1, ops('s'));
+  // Vent ducts are separate from sash openings, through the brick and exterior skin.
+  const vents = mill.rooms.filter(r => r.floor === f).flatMap(r => r.items)
+    .filter(it => it.mesh === 'extractor').map(it => ({
+      a: it.x - 0.08, b: it.x + 0.08, z0: z + it.z0 + 0.02, z1: z + it.z0 + 0.18,
+    }));
+  for (const vent of vents) {
+    box(L, 'iron', vent.a - 0.02, vent.b + 0.02, -T - 0.02, -T - 0.01, vent.z0 - 0.02, vent.z1 + 0.02);
+    for (let k = 0; k < 6; k++) {
+      const height = vent.z0 + 0.025 * k;
+      box(L, 'outframe', vent.a, vent.b, -T - 0.045, -T - 0.02, height, height + 0.014);
+    }
+  }
+  wall(L, 'brick', 'x', -T, 0, -T, W + T, z, z1, ops('s').concat(vents));
   wall(L, 'brick', 'x', D, D + T, -T, W + T, z, z1, ops('n'));
   wall(L, 'brick', 'y', -T, 0, 0, D, z, z1, ops('w'));
   wall(L, 'brick', 'y', W, W + T, 0, D, z, z1, ops('e'));
   // a sooted skin on the outer faces, so the rooms keep their cleaned brick
   // (a bricked-up window keeps its hole in the skin: its newer, cleaner brick shows set back behind it)
-  wall(L, 'soot', 'x', -T - 0.01, -T, -T - 0.01, W + T + 0.01, z, z1, ops('s', true)); wall(L, 'soot', 'x', D + T, D + T + 0.01, -T - 0.01, W + T + 0.01, z, z1, ops('n', true));
+  wall(L, 'soot', 'x', -T - 0.01, -T, -T - 0.01, W + T + 0.01, z, z1, ops('s', true).concat(vents)); wall(L, 'soot', 'x', D + T, D + T + 0.01, -T - 0.01, W + T + 0.01, z, z1, ops('n', true));
   wall(L, 'soot', 'y', -T - 0.01, -T, -T, D + T, z, z1, ops('w', true)); wall(L, 'soot', 'y', W + T, W + T + 0.01, -T, D + T, z, z1, ops('e', true));
   for (const w of mill.windows.filter((w) => w.floor === f && w.blind)) blindSill(L, w.face, { a: w.a, b: w.b, z0: z + w.z0 });
   if (f > 0) takingIn(L, z);
@@ -156,7 +174,19 @@ for (let f = 0; f < B.floors; f++) {
   for (const w of mill.windows.filter((w) => w.floor === f && !w.arch)) segHead(L, w.face, { a: w.a, b: w.b, z1: z + w.z1 });
   // ceiling timbers: beams across the building, under the slab above
   const zc = z + B.ceiling;
-  for (let x = 1.6; x < W; x += 2.2) box(`beams${f}`, 'timber', x - 0.1, x + 0.1, 0, D, zc - 0.28, zc);   // lifted off with the floor above
+  const h = stairHoles[f + 1];
+  const beam = (a, b, c, d) => box(`beams${f}`, 'timber', a, b, c, d, zc - 0.28, zc);
+  for (let x = 1.6; x < W; x += 2.2) {
+    if (h && x + 0.1 > h.x0 && x - 0.1 < h.x1) {
+      beam(x - 0.1, x + 0.1, 0, h.y0 - 0.15);
+      beam(x - 0.1, x + 0.1, h.y1 + 0.15, D);
+    } else beam(x - 0.1, x + 0.1, 0, D);
+  }
+  if (h) {
+    // Transverse headers carry the cut ends onto full-depth trimmers.
+    for (const x of [h.x0 - 0.15, h.x1]) beam(x, x + 0.15, 0, D);
+    for (const y of [h.y0 - 0.15, h.y1]) beam(h.x0, h.x1, y, y + 0.15);
+  }
 }
 for (const p of mill.partitions) {
   const z = p.floor * ST, L = `f${p.floor}`, h = PT / 2;
@@ -198,9 +228,19 @@ for (const s of mill.stair) {
     g.rotateZ(Math.atan2(ST, s.x1 - s.x0)); g.translate((s.x0 + s.x1) / 2, z + ST / 2 + rise / 2 + 0.9, -open);
     add(L, 'timber', g);
   }
-  {   // a string board along the open side of the steps
-    const len = Math.hypot(s.x1 - s.x0, ST), g = new THREE.BoxGeometry(len, 0.3, 0.04);
-    g.rotateZ(Math.atan2(ST, s.x1 - s.x0)); g.translate((s.x0 + s.x1) / 2, z + ST / 2 + 0.02, -(s.y0 - 0.02)); add(L, 'timber', g);
+  {   // Extrude the string profile with plumb ends and level cuts at both floors.
+    const dx = s.x1 - s.x0, slope = ST / dx, half = 0.15 * Math.hypot(1, slope);
+    const profile = new THREE.Shape();
+    profile.moveTo(s.x0, 0);
+    profile.lineTo(s.x0, half + 0.02);
+    profile.lineTo(s.x1 - (half + 0.02) / slope, ST);
+    profile.lineTo(s.x1, ST);
+    profile.lineTo(s.x1, ST - half + 0.02);
+    profile.lineTo(s.x0 + (half - 0.02) / slope, 0);
+    profile.closePath();
+    const g = new THREE.ExtrudeGeometry(profile, { depth: 0.04, bevelEnabled: false });
+    g.translate(0, z, -s.y0);
+    add(L, 'timber', g);
   }
 }
 
@@ -210,14 +250,9 @@ function windowFrame(L, face, o, isDoor) {
   const along = face === 's' || face === 'n';
   const b = (a0, a1, t0, t1, z0, z1, key) => along ? box(L, key, a0, a1, t0, t1, z0, z1) : box(L, key, t0, t1, a0, a1, z0, z1);
   const [t0, t1] = ext, mid = (t0 + t1) / 2;
-  if (isDoor) {   // the green street door, glazed at the top
-    b(o.a, o.b, mid - 0.03, mid + 0.03, o.z0, o.z0 + 1.4, 'green');
-    b(o.a, o.b, mid - 0.01, mid + 0.01, o.z0 + 1.4, o.z1 - 0.05, 'glass');
-    b(o.a, o.b, mid - 0.04, mid + 0.04, o.z1 - 0.05, o.z1, 'green');
-    return;
-  }
+  if (isDoor) return;   // fitted with the other doors
   const top = o.arch ? o.z1 - (o.b - o.a) / 2 : o.z1;   // an arched light's bars stop at the springing
-  b(o.a, o.b, mid - 0.01, mid + 0.01, o.z0, o.z1, 'glass');
+  b(o.a, o.b, mid - 0.01, mid + 0.01, o.z0, o.z1, o.obscured ? 'obscured' : 'glass');
   b(o.a, o.a + 0.06, t0, t1, o.z0, top, 'outframe'); b(o.b - 0.06, o.b, t0, t1, o.z0, top, 'outframe');
   b(o.a, o.b, t0, t1, o.z0, o.z0 + 0.06, 'outframe'); b(o.a, o.b, t0, t1, top - 0.06, top, 'outframe');
   b(o.a, o.b, t0 - 0.015, t1 + 0.015, (o.z0 + top) / 2 - 0.04, (o.z0 + top) / 2 + 0.04, 'outframe');   // the meeting rail of the sashes
@@ -337,18 +372,44 @@ function archHead(L, face, o) {
 
 // ---------------------------------------------------------------- the fabric of the rooms (mill-interior-fabric, office-electrics-1987)
 const cells = mill.rooms.map((r) => ({ ...r, kind: 'room' })).concat(mill.areas.map((a) => ({ ...a, id: a.name, kind: 'area' })));
-const cellAt = (f, x, y) => cells.find((c) => c.floor === f && x > c.x0 - 1e-3 && x < c.x0 + c.w + 1e-3 && y > c.y0 - 1e-3 && y < c.y0 + c.d + 1e-3);
-const doorsOn = [];   // { floor, axis, at, a, b } door openings, for the skirting to stop at
-for (const p of mill.partitions) for (const o of p.openings) if (o.z0 === 0) doorsOn.push({ floor: p.floor, axis: p.axis, at: p.at, a: o.a, b: o.b });
-doorsOn.push({ floor: 0, axis: 'y', at: W + T / 2, a: mill.street_door.a, b: mill.street_door.b });
-// door leaves, each in its plan style, standing open into the smaller of the two spaces it joins (or the larger, ':out')
-const LEAF = { panel: 'paint', plank: 'plank', frosted: 'paint', glazed: 'paint', white: 'frame' };
-function leaf(L, style, hx, hy, ang, w, z0, z1) {   // a leaf of width w hinged at (hx, hy), turned ang from plan +x
-  const parts = [[0, w, 0, z1 - z0, LEAF[style] || 'paint', 0.045]];
-  if (style === 'frosted' || style === 'glazed') parts.push([0.12, w - 0.12, (z1 - z0) * 0.48, z1 - z0 - 0.12, style === 'frosted' ? 'frosted' : 'glass', 0.05]);
+// Plates sit flush against the room face. Coordinates along a wall are in plan metres.
+function plate(floor, axis, at, n, u, height = 1.3, half = 0.043) {
+  const z = floor * ST + height;
+  wall(`f${floor}`, 'switch', axis, Math.min(at, at + n * 0.012), Math.max(at, at + n * 0.012),
+    u - half, u + half, z - 0.043, z + 0.043);
+}
+// Offset the hinge from both jamb and casing, allowing for the thickness of the leaf.
+function hinged(L, style, axis, face, into, jamb, dir, span, z, head, angle = 80, meeting = false) {
+  const inset = 0.033, u = jamb + dir * inset, t = face + into * 0.055;
+  const a = angle * Math.PI / 180, du = dir * Math.cos(a), dt = into * Math.sin(a);
+  const [hx, hy, ang] = axis === 'x' ? [u, t, Math.atan2(dt, du)] : [t, u, Math.atan2(du, dt)];
+  for (const height of [z + 0.23, head - 0.27]) {
+    const pin = new THREE.CylinderGeometry(0.012, 0.012, 0.105, 10);
+    pin.translate(hx, height, -hy); add(L, 'iron', pin);
+    const lo = Math.min(jamb - dir * 0.018, u), hi = Math.max(jamb - dir * 0.018, u);
+    wall(L, 'iron', axis, Math.min(face, t), Math.max(face, t), lo, hi, height - 0.02, height + 0.02);
+  }
+  const clearance = style === 'street' ? 0.027 : 0.012;
+  leaf(L, style, hx, hy, ang, span - inset - (meeting ? 0.005 : 0.008), z + clearance, head - 0.01);
+}
+function leaf(L, style, hx, hy, ang, w, z0, z1) {
+  const h = z1 - z0, parts = [];
+  if (['glazed', 'frosted', 'street'].includes(style)) {
+    const wood = style === 'street' ? 'green' : 'paint', rail = 1.08;
+    for (const u of [0, w - 0.11]) parts.push([u, u + 0.11, 0, h, wood, 0.045]);
+    parts.push([0.11, w - 0.11, 0, 0.14, wood, 0.045],
+      [0.11, w - 0.11, 0.14, rail - 0.12, wood, 0.032],
+      [0.11, w - 0.11, rail - 0.12, rail, wood, 0.045],
+      [0.11, w - 0.11, rail, h - 0.11, style === 'frosted' ? 'frosted' : 'glass', 0.009],
+      [0.11, w - 0.11, h - 0.11, h, wood, 0.045]);
+  } else if (style === 'gate' || style === 'plank') {
+    const count = Math.ceil(w / 0.12), pitch = w / count;
+    for (let k = 0; k < count; k++) parts.push([k * pitch, (k + 1) * pitch - 0.002, 0, h, style === 'gate' ? 'green' : 'plank', 0.04]);
+    for (const height of [0.18, h - 0.31]) parts.push([0, w - 0.02, height, height + 0.1, 'timber', 0.052]);
+    if (style === 'gate') parts.push([w - 0.21, w, 0.98, 1.03, 'iron', 0.065]);
+  } else parts.push([0, w, 0, h, style === 'white' ? 'frame' : 'paint', 0.045]);
   if (style === 'panel' || style === 'white') for (const [u0, u1, v0, v1] of [[0.1, w / 2 - 0.04, 0.12, 0.85], [w / 2 + 0.04, w - 0.1, 0.12, 0.85], [0.1, w / 2 - 0.04, 1.0, z1 - z0 - 0.12], [w / 2 + 0.04, w - 0.1, 1.0, z1 - z0 - 0.12]])
     parts.push([u0, u1, v0, v1, style === 'white' ? 'frame' : 'paintdark', 0.055]);
-  if (style === 'plank') for (let u = 0.12; u < w - 0.05; u += 0.12) parts.push([u - 0.004, u + 0.004, 0, z1 - z0, 'timber', 0.05]);
   parts.push([w - 0.09, w - 0.05, 1.0, 1.06, 'brass', 0.11]);   // the knob
   for (const [u0, u1, v0, v1, key, t] of parts) {
     const g = new THREE.BoxGeometry(u1 - u0, v1 - v0, t); g.translate((u0 + u1) / 2, z0 + (v0 + v1) / 2, 0);
@@ -357,36 +418,72 @@ function leaf(L, style, hx, hy, ang, w, z0, z1) {   // a leaf of width w hinged 
 }
 for (const p of mill.partitions) for (const o of p.openings) {
   if (!o.kind.includes('door')) continue;
-  const style = o.kind.split(':')[1] || 'panel', z = p.floor * ST, h = PT / 2, L = `f${p.floor}`;
-  const side = (sgn) => (p.axis === 'x' ? cellAt(p.floor, (o.a + o.b) / 2, p.at + sgn * 0.3) : cellAt(p.floor, p.at + sgn * 0.3, (o.a + o.b) / 2));
-  const lo = side(-1), hi = side(1), smaller = !lo ? 1 : !hi ? -1 : lo.w * lo.d < hi.w * hi.d ? -1 : 1;
-  const into = o.kind.endsWith(':out') ? -smaller : smaller;   // ':out' opens into the larger space (a toilet's door, the meeting room's)
-  const leaves = o.kind.startsWith('double') ? [[o.a, 1], [o.b, -1]] : [[o.a, 1]], lw = (o.b - o.a) / leaves.length;
-  for (const [u, dir] of leaves) {   // turned 80 degrees into the room
-    const t = 80 * Math.PI / 180;
-    if (p.axis === 'x') leaf(L, style, u, p.at + into * h, Math.atan2(into * Math.sin(t), dir * Math.cos(t)), lw, z, z + o.z1 - 0.01);
-    else leaf(L, style, p.at + into * h, u, Math.atan2(dir * Math.cos(t), into * Math.sin(t)), lw, z, z + o.z1 - 0.01);
+  const [type, style, swing, hinge] = o.kind.split(':'), z = p.floor * ST, h = PT / 2, L = `f${p.floor}`;
+  const into = swing === 'positive' ? 1 : -1;
+  const leaves = type === 'double door' ? [[o.a, 1], [o.b, -1]] : [hinge === 'high' ? [o.b, -1] : [o.a, 1]];
+  for (const [u, dir] of leaves) {
+    hinged(L, style, p.axis, p.at + into * h, into, u, dir, (o.b - o.a) / leaves.length, z, z + o.z1, 80, leaves.length === 2);
   }
-  // a rocker switch beside the door, on the side it opens into, 1.4 m up
-  const sw = (o.b + 0.18), sx = p.axis === 'x' ? [sw - 0.043, sw + 0.043] : null;
-  if (p.axis === 'x') box(L, 'switch', sw - 0.043, sw + 0.043, p.at + into * (h + 0.012) - 0.006, p.at + into * (h + 0.012) + 0.006, z + 1.357, z + 1.443);
-  else box(L, 'switch', p.at + into * (h + 0.012) - 0.006, p.at + into * (h + 0.012) + 0.006, sw - 0.043, sw + 0.043, z + 1.357, z + 1.443);
+  // Outward-opening WC doors have their switches on the compartment side.
+  const wc = cells.some(c => c.id.startsWith('wc-') && c.floor === p.floor && p.axis === 'x' &&
+    Math.abs(c.y0 + c.d - (p.at - h)) < 0.001 && c.x0 <= o.a && c.x0 + c.w >= o.b);
+  const inside = wc ? -into : into;
+  const latch = hinge === 'high' ? o.a - 0.17 : Math.min(o.b + 0.17, p.to - PT - 0.07);
+  plate(p.floor, p.axis, p.at + inside * h, inside, latch);
+  if (!p.floor && p.axis === 'y') plate(0, p.axis, p.at - h, -1, latch); // Production
+}
+{
+  const d = mill.street_door;
+  box('f0', 'sill', W, W + T, d.a, d.b, -0.12, 0);
+  for (const u of [d.a, d.b - 0.045]) box('f0', 'green', W, W + 0.1, u, u + 0.045, 0, d.z1);
+  box('f0', 'green', W, W + 0.1, d.a + 0.045, d.b - 0.045, d.z1 - 0.05, d.z1);
+  hinged('f0', 'street', 'y', W, -1, d.b - 0.045, -1, d.b - d.a - 0.09, 0, d.z1 - 0.05, 23);
+  plate(0, 'x', d.a, 1, W - 0.17); // on the return at the latch
+}
+for (const floor of [1, 2]) plate(floor, 'y', 0, 1, 7.15);
+
+function socketClear(c, axis, at, u) {
+  const [x, y] = axis === 'x' ? [u, at] : [at, u];
+  const h = stairHoles[c.floor];
+  const isStair = h && x >= h.x0 - 0.1 && x <= h.x1 + 0.1 && y >= h.y0 - 0.1 && y <= h.y1 + 0.1;
+  if (isStair || mill.stair.some(s => s.floor === c.floor && x >= Math.min(s.x0, s.x1) - 0.1 &&
+    x <= Math.max(s.x0, s.x1) + 0.1 && y >= s.y0 - 0.1 && y <= s.y1 + 0.1)) return false;
+  return !c.items.some(it => {
+    if (it.z0 > 0.4 || it.z0 + it.h < 0.29) return false;
+    const across = ['w', 'e'].includes(it.faces);
+    return Math.abs(x - it.x) < (across ? it.d : it.w) / 2 + 0.12 &&
+      Math.abs(y - it.y) < (across ? it.w : it.d) / 2 + 0.12;
+  });
 }
 // skirting round every room and landing, stopped at the doors; two double sockets low on the walls of each room
 for (const c of cells) {
   const z = c.floor * ST, L = `f${c.floor}`, sk = 0.18, x1 = c.x0 + c.w, y1 = c.y0 + c.d;
   const sides = [['x', c.y0, c.x0, x1, 1], ['x', y1, c.x0, x1, -1], ['y', c.x0, c.y0, y1, 1], ['y', x1, c.y0, y1, -1]];
+  // Try both long sides first, falling back to a short wall if a run is fully fitted.
+  const preferred = c.w >= c.d ? 'x' : 'y';
+  sides.sort((a, b) => Number(b[0] === preferred) - Number(a[0] === preferred));
+  let sockets = 0;
   for (const [axis, at, u0, u1, n] of sides) {
-    const gaps = doorsOn.filter((d) => d.floor === c.floor && d.axis === axis && Math.abs(d.at - at) < 0.4).sort((p, q) => p.a - q.a);
-    const isStair = c.floor > 0 && stairHoles[c.floor];
-    let u = u0;
-    const run = (a, b) => { if (b - a < 0.02) return; axis === 'x' ? box(L, 'skirting', a, b, at + (n > 0 ? 0 : -0.022), at + (n > 0 ? 0.022 : 0), z, z + sk) : box(L, 'skirting', at + (n > 0 ? 0 : -0.022), at + (n > 0 ? 0.022 : 0), a, b, z, z + sk); };
-    for (const d of gaps) { run(u, Math.max(u, d.a - 0.07)); u = Math.max(u, d.b + 0.07); }
-    run(u, u1);
-    if (c.kind === 'room' && (axis === 'x') === (c.w >= c.d) && !isStair) {   // sockets on the two long walls, near the corners
-      const sx = n > 0 ? u0 + 0.6 : u1 - 0.6;
-      axis === 'x' ? box(L, 'switch', sx - 0.073, sx + 0.073, at + n * 0.012 - 0.006, at + n * 0.012 + 0.006, z + 0.3, z + 0.386)
-        : box(L, 'switch', at + n * 0.012 - 0.006, at + n * 0.012 + 0.006, sx - 0.073, sx + 0.073, z + 0.3, z + 0.386);
+    const outside = at === 0 || Math.abs(at - (axis === 'x' ? D : W)) < 0.001;
+    const walls = outside ? [{ from: u0, to: u1, openings: axis === 'y' && at === W && !c.floor ? [mill.street_door] : [] }]
+      : mill.partitions.filter(p => p.floor === c.floor && p.axis === axis && Math.abs(p.at + n * PT / 2 - at) < 0.001);
+    for (const p of walls) {
+      const a = Math.max(p.from, u0), b = Math.min(p.to, u1);
+      if (a >= b) continue;
+      const gaps = p.openings.filter(o => !o.z0 && o.b > a && o.a < b)
+        .map(o => ({ a: o.a - 0.07, b: o.b + 0.07, z0: z, z1: z + sk }));
+      wall(L, 'skirting', axis, Math.min(at, at + n * 0.022), Math.max(at, at + n * 0.022), a, b, z, z + sk, gaps);
+    }
+    if (c.kind !== 'room' || c.id.startsWith('wc-') || sockets === 2) continue;
+    for (let step = 0.6; step < u1 - u0 - 0.15; step += 0.2) {
+      const u = n > 0 ? u0 + step : u1 - step;
+      const solid = walls.some(p => u > p.from + 0.1 && u < p.to - 0.1 &&
+        !p.openings.some(o => o.z0 < 0.4 && u > o.a - 0.16 && u < o.b + 0.16));
+      if (!solid || !socketClear(c, axis, at, u)) continue;
+      const face = c.id === 'management-landing' && axis === 'x' && at === D ? at - 0.02 : at;
+      plate(c.floor, axis, face, n, u, 0.343, 0.073);
+      sockets++;
+      break;
     }
   }
 }
@@ -395,8 +492,12 @@ const pendants = [];
 for (const r of mill.rooms) {
   const z = r.floor * ST + B.ceiling, L = `f${r.floor}`, long = Math.max(r.w, r.d) > 5.5;
   const pts = long ? (r.w > r.d ? [[r.x0 + r.w * 0.28, r.y0 + r.d / 2], [r.x0 + r.w * 0.72, r.y0 + r.d / 2]] : [[r.x0 + r.w / 2, r.y0 + r.d * 0.28], [r.x0 + r.w / 2, r.y0 + r.d * 0.72]]) : [[r.x0 + r.w / 2, r.y0 + r.d / 2]];
+  if (r.id.endsWith('-landing')) pts[1][0] = 5.65;
+  if (r.id === 'founder-s-office') pts[0][0] = 2;
+  if (r.id === 'assets-landing') pts[0][1] = 5.55;
   if (r.id.startsWith('wc-')) {   // a toilet has a flush opal ceiling light (office-washroom-1980s)
-    const x = r.x0 + r.w * 0.62, y = r.y0 + r.d * 0.85, g = new THREE.CylinderGeometry(0.14, 0.15, 0.08, 20);   // over the door end g.translate(x, z - 0.04, -y); add(L, 'opal', g);
+    const x = r.x0 + r.w * 0.62, y = r.y0 + r.d * 0.85, g = new THREE.CylinderGeometry(0.14, 0.15, 0.08, 20);   // over the door end
+    g.translate(x, z - 0.04, -y); add(L, 'opal', g);
     pendants.push({ floor: r.floor, room: r, x, y, z: z - 0.2 }); continue;
   }
   for (const [x, y] of pts) {
@@ -441,16 +542,20 @@ for (let f = 1; f < B.floors; f++) {
   box('out', 'soil', g.x0, g.x1, g.y0, g.path[2], -0.1, 0.02);
   // the lawn: eight equal mown stripes running west-east (build_garden.py NSTRIPE), in a flush blue-brick edging
   const [lx0, lx1, ly0, ly1] = g.lawn, sw = (ly1 - ly0) / 8;
-  for (let k = 0; k < 8; k++) box('out', k % 2 ? 'lawn2' : 'lawn', lx0, lx1, ly0 + k * sw, ly0 + (k + 1) * sw, -0.1, 0.03);
-  box('out', 'coping', lx0 - 0.1, lx1 + 0.1, ly0 - 0.1, ly0, -0.1, 0.03); box('out', 'coping', lx0 - 0.1, lx1 + 0.1, ly1, ly1 + 0.1, -0.1, 0.03);
-  box('out', 'coping', lx0 - 0.1, lx0, ly0, ly1, -0.1, 0.03); box('out', 'coping', lx1, lx1 + 0.1, ly0, ly1, -0.1, 0.03);
+  const [sx0, sx1, sy0, sy1, sh] = g.shed;
+  for (let k = 0; k < 8; k++) {
+    const bottom = ly0 + k * sw, top = bottom + sw, grass = k % 2 ? 'lawn2' : 'lawn';
+    box('out', grass, lx0, sx0, bottom, top, -0.1, 0.03);
+    box('out', grass, sx0, lx1, Math.max(bottom, sy1), top, -0.1, 0.03);
+  }
+  box('out', 'coping', lx0 - 0.1, sx0, ly0 - 0.1, ly0, -0.1, 0.03); box('out', 'coping', lx0 - 0.1, lx1 + 0.1, ly1, ly1 + 0.1, -0.1, 0.03);
+  box('out', 'coping', lx0 - 0.1, lx0, ly0, ly1, -0.1, 0.03); box('out', 'coping', lx1, lx1 + 0.1, sy1, ly1, -0.1, 0.03);
   box('out', 'plants', lx1 + 0.12, g.x1 - 0.05, -7.5, -2.6, 0.02, 0.32);   // the east border
   // the raised beds along the south wall and the brick sitting wall in front, stone-capped (L3, L4)
   box('out', 'soil', 0.2, 10.8, g.y0, -8.45, 0, 0.45); box('out', 'flowers', 0.2, 10.8, g.y0, -8.5, 0.45, 0.7);
   box('out', 'soot', 0.2, 10.8, -8.6, -8.3, 0, 0.45); box('out', 'sill', 0.17, 10.83, -8.63, -8.27, 0.45, 0.5);
   box('out', 'soot', -0.1, 0.2, g.y0, -8.3, 0, 0.5); box('out', 'soot', 10.8, 11.1, g.y0, -8.3, 0, 0.5);
   box('out', 'dock', 10.4, 11.0, -8.25, -7.75, 0, 0.15);   // the mower's dock (L6)
-  box('out', 'green', 11.28, 11.3, -8.9, -8.1, 0, 1.85);   // the shed door, facing west
   // the garden-party lights (L7): coloured bulbs on a sagging cable, mill corner to the south-west post to the shed
   for (const [px, py, h] of [[-0.2, -9.2, 2.8], [11.3, -9.2, 2.5]]) { const c = new THREE.CylinderGeometry(0.04, 0.04, h, 8); c.translate(px, h / 2, -py); add('out', 'iron', c); }
   let nb = 0;
@@ -468,9 +573,15 @@ for (let f = 1; f < B.floors; f++) {
   box('out', 'iron', g.x0 - wt / 2 - 0.02, g.x0 - wt / 2 + 0.02, g.y0, g.y1, g.walls.w + 0.86, g.walls.w + 0.9);
   box('out', 'soot', g.x0 - wt, g.x1, g.y0 - wt, g.y0, 0, g.walls.s);
   wall('out', 'soot', 'y', g.x1, g.x1 + wt, g.y0 - wt, g.y1, 0, g.walls.e, [{ a: g.door.y0, b: g.door.y1, z0: 0, z1: 2.0 }]);
-  box('out', 'green', g.x1 + 0.05, g.x1 + 0.1, g.door.y0, g.door.y1, 0, 2.0);
-  const [sx0, sx1, sy0, sy1, sh] = g.shed;
-  box('out', 'shed', sx0, sx1, sy0, sy1, 0, sh); box('out', 'felt', sx0 - 0.1, sx1 + 0.1, sy0 - 0.1, sy1 + 0.1, sh, sh + 0.06);
+  hinged('out', 'gate', 'y', g.x1 + wt, 1, g.door.y0, 1, g.door.y1 - g.door.y0, 0.05, 2, 65);
+  // North-facing shed entrance, clear of the raised beds and the east border.
+  box('out', 'boards', sx0, sx1, sy0, sy1, 0.02, 0.06);
+  for (const x of [sx0, sx1 - 0.065]) box('out', 'shed', x, x + 0.065, sy0, sy1, 0.06, sh);
+  box('out', 'shed', sx0 + 0.065, sx1 - 0.065, sy0, sy0 + 0.065, 0.06, sh);
+  wall('out', 'shed', 'x', sy1 - 0.065, sy1, sx0 + 0.065, sx1 - 0.065, 0.06, sh,
+    [{ a: 12.05, b: 12.85, z0: 0.06, z1: 1.91 }]);
+  hinged('out', 'gate', 'x', sy1, 1, 12.05, 1, 0.8, 0.06, 1.91, 78);
+  box('out', 'felt', sx0 - 0.1, sx1 + 0.1, sy0 - 0.1, sy1 + 0.1, sh, sh + 0.06);
   // neighbours, plain: the terrace across the side street, the building across the alley, the courtyard's east range
   box('out', 'soot', -T - 14, -T - 6, -0.5, 30, 0, 7.5); box('out', 'slate', -T - 14.3, -T - 5.7, -0.8, 30.3, 7.5, 7.7);
   box('out', 'soot', -T - 4, c.x1, a.y1, a.y1 + 7, 0, 7.0); box('out', 'slate', -T - 4.2, c.x1 + 0.2, a.y1 - 0.2, a.y1 + 7.2, 7.0, 7.2);
@@ -491,11 +602,21 @@ for (let f = 1; f < B.floors; f++) {
 
 // ---------------------------------------------------------------- the rooms' contents
 const picks = [];   // { box: Box3, name, room, floor }
-for (const r of mill.rooms) for (const it of r.items) {
-  const parts = buildItem(it, r.floor * ST);
-  for (const p of parts) add(`f${r.floor}`, p.key, p.geo);
-  const z = r.floor * ST + (it.z0 || 0), half = Math.max(it.w, it.d) / 2;
-  picks.push({ box: new THREE.Box3(new THREE.Vector3(it.x - half, z, -it.y - half), new THREE.Vector3(it.x + half, z + it.h, -it.y + half)), name: it.name, room: r.name, floor: r.floor });
+for (const r of mill.rooms) {
+  const isDesk = it => ['desk', 'desk-pedestal', 'trestle', 'plan-chest'].includes(it.mesh);
+  const occupied = [];
+  for (const it of [...r.items].sort((a, b) => Number(isDesk(a)) - Number(isDesk(b)))) {
+    const z = r.floor * ST + it.z0, top = z + it.h;
+    const parts = buildItem(it, r.floor * ST, isDesk(it) ? occupied.filter(b => b.min.y < top + 0.17 && b.max.y > top) : []);
+    const bounds = new THREE.Box3();
+    for (const { key, geo } of parts) {
+      geo.computeBoundingBox();
+      bounds.union(geo.boundingBox);
+      add(`f${r.floor}`, key, geo);
+    }
+    occupied.push(bounds);
+    picks.push({ box: bounds, name: it.name, room: r.name, floor: r.floor });
+  }
 }
 
 // ---------------------------------------------------------------- merge
@@ -516,10 +637,14 @@ const sun = new THREE.DirectionalLight(0xffffff, 3); sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun, sun.target);
 sun.target.position.set(W / 2, 3, -D / 2);
-const lamps = [];
-for (const r of mill.rooms) {   // one light per room, at its (first) pendant
-  const pd = pendants.find((q) => q.room === r), l = new THREE.PointLight(0xffd6a0, 0, 0, 2);
-  l.position.set(pd.x, pd.z, -pd.y); scene.add(l); lamps.push(l);
+const lamps = pendants.map(pd => {
+  const light = new THREE.PointLight(0xffd6a0, 0, 0, 2);
+  light.position.set(pd.x, pd.z, -pd.y);
+  scene.add(light);
+  return { light, count: pendants.filter(q => q.room === pd.room).length };
+});
+function setLampOutput(output) {
+  for (const { light, count } of lamps) light.intensity = output / count;
 }
 const LIGHTS = {
   dawn: { sky: 0xd9c2b0, sun: [0xffc79a, 2.4], el: 10, az: 80, hemi: 0.4, env: 0.3, lamps: 0, glow: 0 },
@@ -534,7 +659,7 @@ function setLight(k) {
   const el = THREE.MathUtils.degToRad(L.el), az = THREE.MathUtils.degToRad(L.az), r = 60;   // az: compass bearing the sun is in
   sun.position.set(W / 2 + r * Math.cos(el) * Math.sin(az), r * Math.sin(el), -D / 2 - r * Math.cos(el) * Math.cos(az));
   sun.color.set(L.sun[0]); sun.intensity = L.sun[1]; hemi.intensity = L.hemi; scene.environmentIntensity = L.env;
-  for (const l of lamps) l.intensity = L.lamps;
+  setLampOutput(L.lamps);
   mat('opal').emissiveIntensity = mat('lampshade').emissiveIntensity = L.lamps > 0 ? 2.5 : 0; mat('lantern').emissiveIntensity = L.glow * 3;
   for (let i = 0; i < 5; i++) mat(`bulb${i}`).emissiveIntensity = L.glow * 4;
   const g = mat('glass'); g.emissive = new THREE.Color(0xffb35c); g.emissiveIntensity = L.glow; g.opacity = 0.22 + 0.35 * L.glow;
@@ -640,7 +765,7 @@ const n = renderer.info;
 // a fixed view for stills: { show, light, pos: plan [x, y, z], at: plan [x, y, z], fov, lamps, exposure }
 function frame(v) {
   flight = null; show(v.show ?? 'all'); setLight(v.light ?? 'day');
-  if (v.lamps != null) { for (const l of lamps) l.intensity = v.lamps; mat('opal').emissiveIntensity = v.lamps > 0 ? 2.5 : 0; }
+  if (v.lamps != null) { setLampOutput(v.lamps); mat('opal').emissiveIntensity = v.lamps > 0 ? 2.5 : 0; }
   renderer.toneMappingExposure = v.exposure ?? 1;
   if (v.env != null) scene.environmentIntensity = v.env;
   camera.fov = v.fov ?? 45; camera.updateProjectionMatrix();
