@@ -45,6 +45,11 @@ const rug = (color, layer) => new THREE.MeshStandardMaterial({
 const MATERIALS = {
   rugBorder: () => rug(0x2a2030, 1), rugField: () => rug(0x7a2026, 2),
   rugPattern: () => rug(0x2a2030, 3), rugCentre: () => rug(0xd9c9a0, 4),
+  infill: () => tex(TEX.brick, { color: 0xffe9b0, emissive: 0x20180a }),   // later, yellower brick in the old openings
+  rust: () => new THREE.MeshStandardMaterial({ color: 0x4a2c1e, roughness: 0.8, metalness: 0.3 }), hole: () => new THREE.MeshStandardMaterial({ color: 0x0d0906, roughness: 1 }),
+  halo: () => new THREE.MeshStandardMaterial({ color: 0x33210f, roughness: 0.9 }), scar: () => new THREE.MeshStandardMaterial({ color: 0x9a7a55, roughness: 0.9 }),
+  patch: () => new THREE.MeshStandardMaterial({ color: 0x6b4a2c, roughness: 0.85 }), bedstone: () => new THREE.MeshStandardMaterial({ color: 0x77736a, roughness: 0.9 }),
+  stain: () => new THREE.MeshStandardMaterial({ color: 0x1c130b, roughness: 0.55, transparent: true, opacity: 0.5, depthWrite: false }), plug: () => new THREE.MeshStandardMaterial({ color: 0xb08a5a, roughness: 0.8 }),
   brick: () => tex(TEX.brick), boards: () => tex(TEX.boards), slate: () => tex(TEX.slate), cobbles: () => tex(TEX.cobbles),
   setts: () => tex(TEX.setts), lawn: () => tex(TEX.lawn), flags: () => tex(TEX.flags), tarmac: () => tex(TEX.tarmac),
   plaster: () => new THREE.MeshStandardMaterial({ color: 0xd8d0bf, roughness: 0.95 }),
@@ -138,6 +143,10 @@ function lights(o) {
   return Array.from({ length: n }, (_, k) => ({ ...o, a: o.a + k * (w + pier), b: o.a + k * (w + pier) + w }));
 }
 const LW = mill.light_well;
+// what the working mill left behind (mill.past): its openings go through the wall, and its infill is a separate brick
+const PAST = mill.past;
+const pastOpenings = (face, f) => face === 'e' ? PAST.taking_in.filter((o) => o.floor === f).map((o) => ({ a: o.y0, b: o.y1, z0: f * ST + o.z0, z1: f * ST + o.z1 }))
+  : face === 'w' ? PAST.wall_boxes.filter((o) => o.floor === f).map((o) => ({ a: o.y - 0.18, b: o.y + 0.18, z0: f * ST + o.z - 0.18, z1: f * ST + o.z + 0.18 })) : [];
 for (let f = 0; f < B.floors; f++) {
   const z = f * ST, L = `f${f}`;
   // floor and the ceiling of the storey below
@@ -160,10 +169,11 @@ for (let f = 0; f < B.floors; f++) {
       box(L, 'outframe', vent.a, vent.b, -T - 0.045, -T - 0.02, height, height + 0.014);
     }
   }
-  wall(L, 'brick', 'x', -T, 0, -T, W + T, z, z1, ops('s').concat(vents));
-  wall(L, 'brick', 'x', D, D + T, -T, W + T, z, z1, ops('n'));
-  wall(L, 'brick', 'y', -T, 0, 0, D, z, z1, ops('w'));
-  wall(L, 'brick', 'y', W, W + T, 0, D, z, z1, ops('e'));
+  wall(L, 'brick', 'x', -T, 0, -T, W + T, z, z1, ops('s', true).concat(vents));
+  wall(L, 'brick', 'x', D, D + T, -T, W + T, z, z1, ops('n', true));
+  wall(L, 'brick', 'y', -T, 0, 0, D, z, z1, ops('w', true).concat(pastOpenings('w', f)));
+  wall(L, 'brick', 'y', W, W + T, 0, D, z, z1, ops('e', true).concat(pastOpenings('e', f)));
+  blocked(f, z);
   // a sooted skin on the outer faces, so the rooms keep their cleaned brick
   // (a bricked-up window keeps its hole in the skin: its newer, cleaner brick shows set back behind it)
   wall(L, 'soot', 'x', -T - 0.01, -T, -T - 0.01, W + T + 0.01, z, z1, ops('s', true).concat(vents)); wall(L, 'soot', 'x', D + T, D + T + 0.01, -T - 0.01, W + T + 0.01, z, z1, ops('n', true));
@@ -186,6 +196,44 @@ for (let f = 0; f < B.floors; f++) {
     // Transverse headers carry the cut ends onto full-depth trimmers.
     for (const x of [h.x0 - 0.15, h.x1]) beam(x, x + 0.15, 0, D);
     for (const y of [h.y0 - 0.15, h.y1]) beam(h.x0, h.x1, y, y + 0.15);
+  }
+}
+// The marks of the line shafts, belts and machines (doc: README, "What the working mill left"). Sources: Oxford
+// Archaeology's surveys of Kirk Mill, Chipping (paired bolt holes and drum scars on the beams) and of the Gun Street
+// buildings, Ancoats (hangers on one side of each beam, a bearing box in the end wall, an opening for the belt), and the
+// HAER photograph of boarded-over belt holes in a mill ceiling at Prattville. The machines' own marks are judgement.
+{
+  const disc = (L, key, x, y, z, r, seg = 10) => { const g = new THREE.CircleGeometry(r, seg); g.rotateY(-Math.PI / 2); g.translate(x, z, -y); add(L, key, g); };
+  for (const s of PAST.shafts) for (let x = 1.6; x < W; x += 2.2) {
+    const L = `beams${s.floor}`, z = s.floor * ST + B.ceiling, face = x - 0.1;
+    for (const [dy, dz, r] of [[-0.178, 0.07, 0.013], [0.178, 0.07, 0.013], [-0.127, 0.19, 0.01], [0.127, 0.19, 0.01]]) {
+      disc(L, 'halo', face - 0.001, s.y + dy, z - dz, r * 2.6);
+      if (PAST.bolts_left.some(([f, n]) => f === s.floor && Math.abs(1.6 + 2.2 * n - x) < 0.01) && dy > 0) box(L, 'rust', face - 0.018, face, s.y + dy - 0.018, s.y + dy + 0.018, z - dz - 0.018, z - dz + 0.018);   // a square nut still on
+      else disc(L, 'hole', face - 0.002, s.y + dy, z - dz, r);
+    }
+  }
+  for (const c of PAST.drum_scars) {   // the rim of a drum, rubbed into the side of the beam
+    const zb = c.floor * ST + B.ceiling, R = c.r, up = Math.acos(Math.min(1, (zb - 0.28 - (c.floor * ST + c.z)) / R));
+    for (const [a, b, key] of [[R - 0.012, R + 0.004, 'scar'], [R - 0.05, R - 0.034, 'scar']]) {
+      const g = new THREE.RingGeometry(a, b, 28, 1, Math.PI / 2 - up, 2 * up);   // as much of the rim as stood above the beam's underside
+      g.rotateY(-Math.PI / 2); g.translate(c.x - 0.1015, c.floor * ST + c.z, -c.y); add(`beams${c.floor}`, key, g);
+    }
+  }
+  for (const h of PAST.belt_holes) {   // boarded over: across the floorboards above, and framed in the ceiling below
+    const z = h.floor * ST, x0 = h.x - h.w / 2, x1 = h.x + h.w / 2, y0 = h.y - h.d / 2, y1 = h.y + h.d / 2, n = 6;
+    for (let k = 0; k < n; k++) box(`f${h.floor}`, 'patch', x0, x1, y0 + (h.d * k) / n + 0.003, y0 + (h.d * (k + 1)) / n - 0.003, z, z + 0.004);
+    const c = z - (ST - B.ceiling), L = `beams${h.floor - 1}`;
+    for (let k = 0; k < n; k++) box(L, 'patch', x0, x1, y0 + (h.d * k) / n + 0.003, y0 + (h.d * (k + 1)) / n - 0.003, c - 0.006, c);
+    for (const [a, b, p, q] of [[x0 - 0.05, x0, y0 - 0.05, y1 + 0.05], [x1, x1 + 0.05, y0 - 0.05, y1 + 0.05], [x0, x1, y0 - 0.05, y0], [x0, x1, y1, y1 + 0.05]]) box(L, 'timber', a, b, p, q, c - 0.03, c);
+  }
+  const e = PAST.engine_bed;
+  box('f0', 'bedstone', e.x0, e.x1, e.y0, e.y1, 0, 0.006);
+  for (const x of [e.x0 + 0.14, e.x1 - 0.14]) for (const y of [e.y0 + 0.2, (e.y0 + e.y1) / 2, e.y1 - 0.2]) { const g = new THREE.CylinderGeometry(0.022, 0.022, 0.012, 10); g.translate(x, 0.008, -y); add('f0', 'rust', g); }
+  for (let f = 0; f < B.floors; f++) { const g = new THREE.CylinderGeometry(PAST.flue.r + 0.07, PAST.flue.r + 0.07, 0.008, 20); g.translate(PAST.flue.x, f * ST + B.ceiling - 0.004, -PAST.flue.y); add(f === 2 ? 'roof' : `beams${f}`, 'rust', g); }
+  for (const r of PAST.machine_rows) for (let k = 0; k < r.n; k++) {   // where each machine stood: an oil stain and its two plugged bolt holes
+    const x = r.x0 + r.step * k, z = r.floor * ST; if (mill.stair.some((q) => q.floor + 1 === r.floor && x > Math.min(q.x0, q.x1) && x < Math.max(q.x0, q.x1) && r.y > q.y0 - 0.3 && r.y < q.y1 + 0.3)) continue;
+    const g = new THREE.CircleGeometry(0.2 + 0.05 * Math.sin(k * 7.3), 14); g.rotateX(-Math.PI / 2); g.scale(1, 1, 0.8 + 0.2 * Math.cos(k * 3.1)); g.translate(x, z + 0.0015, -r.y); add(`f${r.floor}`, 'stain', g);
+    for (const dx of [-0.17, 0.17]) { const h = new THREE.CircleGeometry(0.012, 8); h.rotateX(-Math.PI / 2); h.translate(x + dx, z + 0.0022, -r.y); add(`f${r.floor}`, 'plug', h); }
   }
 }
 for (const p of mill.partitions) {
@@ -327,6 +375,24 @@ function takingIn(L, z) {
     box('roof', 'timber', W + T, W + T + 1.15, yc - 0.11, yc + 0.11, TOP + 0.55, TOP + 0.8);   // the beam, through the gable over the top door
     const hook = new THREE.TorusGeometry(0.06, 0.012, 6, 12, Math.PI * 1.4); hook.rotateY(Math.PI / 2); hook.translate(W + T + 1.0, TOP + 0.38, -yc); add('roof', 'iron', hook);
     const ch = new THREE.CylinderGeometry(0.008, 0.008, 0.12, 6); ch.translate(W + T + 1.0, TOP + 0.49, -yc); add('roof', 'iron', ch);
+  }
+}
+// The openings the working mill had and the offices don't, filled with later brick set 25 mm back from the old face.
+// Inside, each keeps its timber lintel; the end of the overhead shaft ran in the iron-framed box in the west gable.
+function blocked(f, z) {
+  const L = `f${f}`, lintel = 0.16;
+  for (const w of mill.windows.filter((q) => q.floor === f && q.blind)) {
+    const s = w.face === 's', [t0, t1] = s ? [-T, -0.025] : [D + 0.025, D + T], [l0, l1] = s ? [-0.1, 0.004] : [D - 0.004, D + 0.1];
+    box(L, 'infill', w.a, w.b, t0, t1, z + w.z0, z + w.z1);
+    box(L, 'timber', w.a - 0.12, w.b + 0.12, l0, l1, z + w.z1, z + w.z1 + lintel);
+  }
+  for (const o of pastOpenings('e', f)) {
+    box(L, 'infill', W + 0.025, W + T, o.a, o.b, o.z0, o.z1);
+    box(L, 'timber', W - 0.004, W + 0.1, o.a - 0.15, o.b + 0.15, o.z1, o.z1 + lintel);
+  }
+  for (const o of pastOpenings('w', f)) {
+    box(L, 'infill', -T, -0.06, o.a, o.b, o.z0, o.z1);
+    for (const [a, b, c, d] of [[o.a - 0.03, o.a + 0.03, o.z0 - 0.03, o.z1 + 0.03], [o.b - 0.03, o.b + 0.03, o.z0 - 0.03, o.z1 + 0.03], [o.a, o.b, o.z0 - 0.03, o.z0 + 0.03], [o.a, o.b, o.z1 - 0.03, o.z1 + 0.03]]) box(L, 'rust', -0.1, 0.012, a, b, c, d);
   }
 }
 // a bricked-up window's stone sill, left in place

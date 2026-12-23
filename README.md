@@ -50,6 +50,25 @@ well.
 
 ![Production at eye height, the stair up to the first floor at the back](docs/images/mill-production.jpg)
 
+## What the working mill left
+
+It was a mill before it was an office, so the building still shows it. The mill is made up, so this is how it could have
+been: a small works making braid and boot laces in about 1895, with a gas engine on the ground floor and a shaft turning
+under the beams of every floor. The machines have gone and the marks have not. Everything lines up: the holes in one beam
+are the same height and distance as the holes in the next, and the belt went through the floor beside them.
+
+| Look for | Where | What it was | Copied from |
+| --- | --- | --- | --- |
+| Bolt holes in pairs, and a nut still on here and there | West side of every ceiling beam, 4.5 m from the south wall (also 1.9 m on the first floor) | Brackets for the overhead shaft | [Kirk Mill, Chipping](https://eprints.oxfordarchaeology.com/4403/): pairs 14 in and 10 in apart; [Gun Street, Ancoats](https://eprints.oxfordarchaeology.com/5205/): hangers on one side of each beam |
+| Two curved scrapes on a beam | Next to those holes, one or two on each floor | The rim of a drum on the shaft | Kirk Mill |
+| A bricked-up iron box high in the west wall | Every floor, in line with the holes | The bearing for the end of the shaft | Gun Street |
+| Boards across the grain, and a framed patch in the ceiling below | In line with the holes: 3.4 m from the west wall under the first floor, 2.9 m under the second | The belt that carried the power up | [Boarded belt holes at Prattville](https://commons.wikimedia.org/wiki/File:PRIMARY_POWER_TRANSMISSION_BELT_HOLES_IN_1st_FLOOR_MILL_NO._1_CEILING._WATER-POWERED_MACHINERY_LOCATED_IN_BASEMENT_RAN_LEATHER_BELTS_THROUGH_THESE_HOLES._POWER_WAS_THEN_HAER_ALA,1-PRAVI,5-25.tif); Gun Street |
+| A timber lintel over newer brick | East wall, first and second floors, behind the black doors outside | The loading doors, under the lifting beam | Kirk Mill; the Ancoats photographs in the model's reference sheet |
+| Old window openings, from inside | The bricked-up windows | Windows | The model already showed them outside |
+| A big flat stone with six cut-off bolts | Production, by the west wall | The bed of the gas engine | Judgement |
+| Round iron plates on the ceilings | Under the chimney stack | A stove's flue, up through every floor | Judgement |
+| Stains and plugged holes, 72 cm apart | First-floor boards | Four rows of braiding machines | Judgement |
+
 ## Run it yourself
 
 The page is plain HTML and JavaScript with three.js included, so there is nothing to install or build. Serve the
@@ -69,8 +88,8 @@ not work, because browsers will not load the model file from `file://`.
 Nothing is a downloaded model or a photograph. The browser builds the whole mill when the page opens:
 
 - **`data/mill.json`** is the building: the size of every room and where it is, the partitions and their doors, the
-  windows, the stair, the light well, the courtyard and the garden, and every item with its size, place and the way it
-  faces. Positions are in metres from the south-west inside corner of the ground floor, x east, y north, z up.
+  windows, the stair, the light well, the courtyard and the garden, the marks the working mill left (`past`), and every
+  item with its size, place and the way it faces. Positions are in metres from the south-west inside corner of the ground floor, x east, y north, z up.
 - **`src/main.js`** turns it into geometry: walls with their window and door openings cut out, floor slabs with the
   stairwell cut through, ceiling beams, the slate roof, glazing bars and sills. It merges everything into one mesh
   per material and per floor, so the whole mill draws in about 900 calls with its shadows, and lifting a floor off is one switch.
