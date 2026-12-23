@@ -584,7 +584,7 @@ for (let f = 1; f < B.floors; f++) {
   guard(L, z, h.x0, h.y0, h.x1, h.y0); guard(L, z, h.x0, h.y1, h.x1, h.y1);
   const closed = Math.abs(arrive - h.x0) < 0.01 ? h.x1 : h.x0; guard(L, z, closed, h.y0, closed, h.y1);
   // the hole's edges trimmed with a nosing board
-  box(L, 'timber', h.x0, h.x1, h.y0 - 0.03, h.y0, z - 0.3, z + 0.02); box(L, 'timber', h.x0, h.x1, h.y1, h.y1 + 0.03, z - 0.3, z + 0.02);
+  box(L, 'timber', h.x0, h.x1, h.y0 - 0.03, h.y0 + 0.006, z - 0.3, z + 0.02); box(L, 'timber', h.x0, h.x1, h.y1 - 0.006, h.y1 + 0.03, z - 0.3, z + 0.02);   // proud of the slab's edge: flush, the two flickered
 }
 // the light well: a brick shaft from the second floor up through the roof, under a glazed lantern
 {
